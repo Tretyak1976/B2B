@@ -1,5 +1,19 @@
 [
   {
+    "id": "1y9lpXxvIkVcWg4dUqXTy-f7IC0NL_g2B",
+    "name": "Bakery M. + K. Horsthemke GmbH",
+    "niche": "Пекарня и кондитерская",
+    "country": "Германия",
+    "city": "Oberhausen",
+    "address": "Германия, Oberhausen, Kirchhellener Str. 140-142",
+    "website": "https://www.baeckerei-horsthemke.de/shops-oberhausen.html",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=baeckerei-horsthemke.de",
+    "rating": "4.1/5.0",
+    "score": 60,
+    "schemaVersion": "12.0",
+    "createdAt": "2026-11-29T09:39:58.036Z"
+  },
+  {
     "id": "1D2dGZDM7Z6SZF8Ju6fvBcxt3-oKK870G",
     "name": "dm-drogerie markt",
     "niche": "Аптека",
@@ -690,20 +704,5 @@
     "modelsUsed": 8,
     "schemaVersion": "8.8.8",
     "createdAt": "2026-11-27T08:12:57.887Z"
-  },
-  {
-    "id": "1my_hlcjLhhOKS4t28SC_6fducT8heV4w",
-    "name": "Marani",
-    "niche": "Грузинская кухня в ресторане",
-    "country": "Германия",
-    "city": "Kleve",
-    "street": "Materborner Allee 26",
-    "website": "https://restaurantmarani.de",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=restaurantmarani.de",
-    "rating": "4.9/5.0",
-    "score": 79,
-    "modelsUsed": 8,
-    "schemaVersion": "8.8.8",
-    "createdAt": "2026-11-27T08:07:27.739Z"
   }
 ]

@@ -1,5 +1,19 @@
 [
   {
+    "id": "1D_hYCaj-qCVQeBS8kczaU7uQh3BA-nQB",
+    "name": "KB-GRAPHIX",
+    "niche": "Веб‑дизайн",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Ackerstraße 39",
+    "website": "https://kb-graphix.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kb-graphix.de",
+    "rating": "5.0/5.0",
+    "score": 68,
+    "schemaVersion": "12.2",
+    "createdAt": "2026-11-29T11:05:02.555Z"
+  },
+  {
     "id": "1__-TBgQeTJbM5JTfGq6LO0QG5-Z3ub05",
     "name": "Rübo-Gas",
     "niche": "газовый магазин",
@@ -684,20 +698,5 @@
     "modelsUsed": 8,
     "schemaVersion": "8.8.9",
     "createdAt": "2026-11-27T09:03:39.755Z"
-  },
-  {
-    "id": "1y49nxdj6ceKEw7BtTbTJmp3fMl0YNZis",
-    "name": "AZS",
-    "niche": "Топливно‑заправочная станция",
-    "country": "Украина",
-    "city": "Poltava",
-    "street": "Космічний провулок",
-    "website": "",
-    "logoUrl": "",
-    "rating": "3.6/5.0",
-    "score": 62,
-    "modelsUsed": 8,
-    "schemaVersion": "8.8.9",
-    "createdAt": "2026-11-27T08:57:59.854Z"
   }
 ]

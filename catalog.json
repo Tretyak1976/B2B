@@ -1,5 +1,19 @@
 [
   {
+    "id": "10zHuPZCYng63CJ_B4w8v7TtrVFoJGdDz",
+    "name": "Museum Kurhaus Kleve",
+    "niche": "искусство и музейный сектор",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Tiergartenstraße 41",
+    "website": "http://www.museumkurhaus.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=museumkurhaus.de",
+    "rating": "4.4/5.0",
+    "score": 68,
+    "schemaVersion": "12.2",
+    "createdAt": "2026-11-29T11:17:30.703Z"
+  },
+  {
     "id": "1oAa80unp9NAscZ0mChCJbIe8NvUHCSYW",
     "name": "Vergölst Reifen+Autoservice Struth",
     "niche": "Автосервис и шины",
@@ -680,20 +694,5 @@
     "score": 71,
     "schemaVersion": "10.0",
     "createdAt": "2026-11-27T14:19:38.499Z"
-  },
-  {
-    "id": "1d9xdqDdauMZa9L2G4QmNBx6cp8uVbtkN",
-    "name": "Konomine Castle Ruins",
-    "niche": "Исторический памятник и туристическая достопримечательность",
-    "country": "Япония",
-    "city": "Yamaguchi 758, 0057",
-    "street": "",
-    "website": "http://www.oidemase.or.jp/tourism-information/spots/12372",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=oidemase.or.jp",
-    "rating": "4.1/5.0",
-    "score": 67,
-    "modelsUsed": 8,
-    "schemaVersion": "8.8.9",
-    "createdAt": "2026-11-27T11:26:07.042Z"
   }
 ]

@@ -1,5 +1,19 @@
 [
   {
+    "id": "1QxVIZo2-_uRPAj5LvGlhbc3R3XcIqiAy",
+    "name": "Planungsbüro",
+    "niche": "Holzwerkstoffhandel",
+    "country": "Deutschland",
+    "city": "Kleve",
+    "address": "Deutschland, Kleve, Schweizer Str. 45",
+    "website": "",
+    "logoUrl": "",
+    "rating": "4.5/5.0",
+    "score": 55,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-29T13:06:52.885Z"
+  },
+  {
     "id": "1jPY4iYS10iFoTWjt0s3wCzD3RaRgj39K",
     "name": "Kück Stephan Kälte & Klima-Technik Kück",
     "niche": "Heizungs‑ und Klimatechnik",
@@ -684,19 +698,5 @@
     "score": 38,
     "schemaVersion": "10.1",
     "createdAt": "2026-11-27T15:09:55.240Z"
-  },
-  {
-    "id": "1v7ZgAvBy8Whp6yl07rRwzvne9wz34lxA",
-    "name": "MediaMarkt Kleve",
-    "niche": "Электронный магазин и бытовая техника",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Stechbahn 19-23",
-    "website": "https://www.mediamarkt.de/de/store/kleve-79",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=mediamarkt.de",
-    "rating": "4.0/5.0",
-    "score": 58,
-    "schemaVersion": "10.1",
-    "createdAt": "2026-11-27T15:07:32.269Z"
   }
 ]

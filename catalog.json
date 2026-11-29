@@ -1,5 +1,19 @@
 [
   {
+    "id": "1jPY4iYS10iFoTWjt0s3wCzD3RaRgj39K",
+    "name": "Kück Stephan Kälte & Klima-Technik Kück",
+    "niche": "Heizungs‑ und Klimatechnik",
+    "country": "Deutschland",
+    "city": "Kleve",
+    "address": "Deutschland, Kleve, In de Kamp 17 A",
+    "website": "https://kueck-kaelte.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kueck-kaelte.de",
+    "rating": "4.9/5.0",
+    "score": 78,
+    "schemaVersion": "12.3",
+    "createdAt": "2026-11-29T12:57:22.844Z"
+  },
+  {
     "id": "1klCrM8uFlsXKeuRiEAga1WyWggM5_Xip",
     "name": "BHU Brinkmann Hermanns Ulrich PartG mbB Steuerberatungsgesellschaft",
     "niche": "Налоговое консультирование",
@@ -684,19 +698,5 @@
     "score": 58,
     "schemaVersion": "10.1",
     "createdAt": "2026-11-27T15:07:32.269Z"
-  },
-  {
-    "id": "1G-88VPd0DLTnWD2IVLJI59GA6enulgTB",
-    "name": "Pesami Kleve",
-    "niche": "Ресторан",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Hafenstraße 2",
-    "website": "https://pesami.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=pesami.de",
-    "rating": "4.7/5.0",
-    "score": 78,
-    "schemaVersion": "10.1",
-    "createdAt": "2026-11-27T15:03:47.638Z"
   }
 ]

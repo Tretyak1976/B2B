@@ -1,5 +1,19 @@
 [
   {
+    "id": "1tzI1sS2TNmveaRjg3Kz-NxRwbOKn0dPQ",
+    "name": "ATU Kleve",
+    "niche": "Автосервис",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Str. 62",
+    "website": "https://autowerkstatt.atu.de/nordrhein-westfalen/kleve/emmericher-strasse-62",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=autowerkstatt.atu.de",
+    "rating": "4.2/5.0",
+    "score": 68,
+    "schemaVersion": "12.3",
+    "createdAt": "2026-11-29T11:27:34.134Z"
+  },
+  {
     "id": "1-GYR-sKQnHg8vr3F56ol5-SwU4KgNQGv",
     "name": "Cafe Moritz",
     "niche": "Кафе и завтрак",
@@ -110,20 +124,6 @@
     "score": 58,
     "schemaVersion": "12.2",
     "createdAt": "2026-11-29T10:57:52.968Z"
-  },
-  {
-    "id": "12zfHErK7Hq9_ms4g4WjLGZLjoalrkI8U",
-    "name": "ATU Kleve",
-    "niche": "Автосервис и ремонт автомобилей",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 62",
-    "website": "https://autowerkstatt.atu.de/nordrhein-westfalen/kleve/emmericher-strasse-62",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=autowerkstatt.atu.de",
-    "rating": "4.2/5.0",
-    "score": 68,
-    "schemaVersion": "12.2",
-    "createdAt": "2026-11-29T10:48:28.364Z"
   },
   {
     "id": "1Hff-sCt-E9UkaTPBoIF5A_HzfXMVm9V6",

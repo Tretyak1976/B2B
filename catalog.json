@@ -1,5 +1,19 @@
 [
   {
+    "id": "1IbF5W1Ll4UbbAvC-T2Wj4RTVVp4pPAcl",
+    "name": "Faas Audiovisuele Dienstverlening BV",
+    "niche": "Аудио‑визуальное оборудование для бизнеса",
+    "country": "Нидерланды",
+    "city": "Westervoort",
+    "address": "Нидерланды, Westervoort, Het Ambacht 6",
+    "website": "http://www.jfad.nl/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=jfad.nl",
+    "rating": "N/A",
+    "score": 62,
+    "schemaVersion": "12.3",
+    "createdAt": "2026-11-29T12:28:16.319Z"
+  },
+  {
     "id": "1MJuCQrHXJq8pZyBY351Y0LQ1P5t79496",
     "name": "Keuken Studio Peter Boekesteijn (KSPB)",
     "niche": "Кухонные студии и мебель",
@@ -683,18 +697,5 @@
     "score": 78,
     "schemaVersion": "10.0",
     "createdAt": "2026-11-27T14:36:55.235Z"
-  },
-  {
-    "id": "1CwIckM3_0PrOKfZ4B04cP8FxHX4U-9HJ",
-    "name": "Frau Emma - Drinks Snacks Food",
-    "niche": "Кав'ярня‑закусочна",
-    "country": "Німеччина",
-    "city": "Kleve",
-    "website": "",
-    "logoUrl": "",
-    "rating": "1.0/5.0",
-    "score": 45,
-    "schemaVersion": "10.0",
-    "createdAt": "2026-11-27T14:34:38.674Z"
   }
 ]

@@ -1,5 +1,19 @@
 [
   {
+    "id": "14rJV3furFTVQrGCoazA9u3El0r7cNIBl",
+    "name": "Küchen Studio Peter Boekesteijn",
+    "niche": "Мебель и кухни",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Str. 88",
+    "website": "http://www.kspb.nl/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
+    "rating": "4.9/5.0",
+    "score": 58,
+    "schemaVersion": "12.1",
+    "createdAt": "2026-11-29T10:27:43.214Z"
+  },
+  {
     "id": "1DlsOot7a2cVoCBPpJK6U5ZrNaHH2Qoew",
     "name": "Bäckerei Horsthemke",
     "niche": "Пекарня и кондитерская",
@@ -82,20 +96,6 @@
     "score": 68,
     "schemaVersion": "11.4",
     "createdAt": "2026-11-28T10:01:35.645Z"
-  },
-  {
-    "id": "1hdoJaxTKNEogmIZGJZ5b3Zg3Azj0aCkw",
-    "name": "Küchen Studio Peter Boekesteijn",
-    "niche": "Мебель и кухни",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 88",
-    "website": "http://www.kspb.nl/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
-    "rating": "4.9/5.0",
-    "score": 62,
-    "schemaVersion": "11.3",
-    "createdAt": "2026-11-28T09:39:15.790Z"
   },
   {
     "id": "1xz0frAivof2Me-2-vRUMPv_KU3x-fOxS",

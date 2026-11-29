@@ -1,5 +1,19 @@
 [
   {
+    "id": "1eaokVI6TB2oSr99Jr5vhv1XzYMLWpodr",
+    "name": "NIEDERRHEIN.IT – Systemhaus Niederrhein GmbH",
+    "niche": "Поддержка и обслуживание компьютеров для бизнеса",
+    "country": "Германия",
+    "city": "Rees",
+    "address": "Германия, Rees, Empeler Str. 122",
+    "website": "https://www.niederrhein.it/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=niederrhein.it",
+    "rating": "4.9/5.0",
+    "score": 78,
+    "schemaVersion": "12.3",
+    "createdAt": "2026-11-29T11:32:40.075Z"
+  },
+  {
     "id": "1tzI1sS2TNmveaRjg3Kz-NxRwbOKn0dPQ",
     "name": "ATU Kleve",
     "niche": "Автосервис",
@@ -682,18 +696,5 @@
     "score": 45,
     "schemaVersion": "10.0",
     "createdAt": "2026-11-27T14:34:38.674Z"
-  },
-  {
-    "id": "1gHbSqRr6EWs67hh1zrivaEedp42H2W1j",
-    "name": "Total",
-    "niche": "АЗС та продаж пального",
-    "country": "Німеччина",
-    "city": "",
-    "website": "",
-    "logoUrl": "",
-    "rating": "3.7/5.0",
-    "score": 68,
-    "schemaVersion": "10.0",
-    "createdAt": "2026-11-27T14:29:38.292Z"
   }
 ]

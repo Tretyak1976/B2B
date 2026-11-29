@@ -678,7 +678,7 @@ button, input, select { font-family: inherit; }
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v12.2 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v12.3 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -1841,13 +1841,16 @@ function openSpecialistMailByIdx(idx) {
   const item = window._B2B_SPEC_REG[idx];
   if (!item) return;
   const sp = item.sp || {};
-  const bizName = item.bizName || ((STATE.v10 && STATE.v10.business && STATE.v10.business.name) || (STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "");
-  const bizCity = item.city || ((STATE.v10 && STATE.v10.business && STATE.v10.business.city) || (STATE.startupData && STATE.startupData.location && STATE.startupData.location.city) || "");
-  const bizSite = (STATE.v10 && STATE.v10.business && STATE.v10.business.website) || "";
-  const bizPhone = (STATE.v10 && STATE.v10.business && STATE.v10.business.phone) || "";
+  const isAuditActive = !document.getElementById("auditView").classList.contains("hidden");
+  const curAuditBiz = (isAuditActive && STATE.v10 && STATE.v10.business) ? STATE.v10.business : null;
+  const curStLoc = (!isAuditActive && STATE.startupData && STATE.startupData.location) ? STATE.startupData.location : null;
+  const bizName = item.bizName || ((curAuditBiz && curAuditBiz.name) || (STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "");
+  const bizCity = (curAuditBiz && curAuditBiz.city) || (curStLoc && curStLoc.city) || item.city || "";
+  const bizSite = (curAuditBiz && curAuditBiz.website) || "";
+  const bizPhone = (curAuditBiz && curAuditBiz.phone) || "";
   const stepTitle = item.stepTitle || "";
   const taskText = item.taskText || "";
-  const savedContact = localStorage.getItem("b2b_v12_sender_contact") || ((STATE.v10 && STATE.v10.business && STATE.v10.business.email) || bizPhone || "");
+  const savedContact = localStorage.getItem("b2b_v12_sender_contact") || (curAuditBiz ? (curAuditBiz.email || bizPhone) : "");
   const defSubj = t("mail_subj_prefix") + (stepTitle ? (": " + stepTitle) : "") + (bizName ? (" — " + bizName + (bizCity ? (" (" + bizCity + ")") : "")) : "");
   const defBody = (taskText ? (taskText + "\n\n") : "") +
     (bizName ? ("Business: " + bizName + (bizCity ? (", " + bizCity) : "") + "\n") : "") +
@@ -3228,7 +3231,9 @@ function clearAdvisorChat() {
 }
 
 function formatAdvisorText(raw) {
-  return esc(raw || "")
+  const pre = String(raw || "").replace(/<br\s*\/?>/gi, "\n");
+  return esc(pre)
+    .replace(/^#{2,4}\s+(.+)$/gm, "<strong>$1</strong>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\n/g, "<br>");
 }
@@ -3355,7 +3360,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v12.2 Pro",
+  openModal("Панель владельца B2B Nexus v12.3 Pro",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">' +

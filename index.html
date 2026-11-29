@@ -672,7 +672,7 @@ button, input, select { font-family: inherit; }
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v12.0 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v12.1 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -2628,7 +2628,7 @@ async function runStartupPlan() {
 
   const parts = locRaw.split(",").map(function(x) { return x.trim(); }).filter(Boolean);
   const city = parts[0] || "";
-  const country = parts.length >= 2 ? parts[parts.length - 1] : locRaw;
+  const country = parts.length >= 2 ? parts[parts.length - 1] : "";
 
   showLoader(niche, locRaw || "...");
   document.getElementById("loaderBar").style.width = "45%";
@@ -3113,7 +3113,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v12.0 Pro",
+  openModal("Панель владельца B2B Nexus v12.1 Pro",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">' +

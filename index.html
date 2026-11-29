@@ -666,13 +666,19 @@ button, input, select { font-family: inherit; }
   .search-card { flex-direction: column; padding: 12px; align-items: stretch; }
   .hero { margin-top: 18px; }
 }
+
+.spec-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.peer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-mini-scan { padding: 4px 9px !important; font-size: 11.5px !important; border-radius: 8px !important; white-space: nowrap; }
+.back-trail-btn { background: #eff6ff !important; color: #1d4ed8 !important; border: 1px solid #bfdbfe !important; font-weight: 700 !important; }
+.back-trail-btn:hover { background: #dbeafe !important; }
 </style>
 </head>
 <body>
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v12.1 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v12.2 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -805,6 +811,7 @@ button, input, select { font-family: inherit; }
         </div>
       </div>
       <div class="biz-badges">
+        <button id="backTrailBtn" class="btn btn-sm back-trail-btn hidden" onclick="goBackTrail()"></button>
         <span id="bizRatingBadge" class="pill"></span>
         <span id="bizScoreBadge" class="pill pill-green"></span>
         <span id="bizCacheBadge" class="pill hidden"></span>
@@ -1154,7 +1161,16 @@ const I18N = {
     btn_spec: "Передать специалисту",
     btn_explain: "Объясни подробнее для новичка ?",
     btn_copy: "Скопировать",
-    btn_send_task: "Отправить задание",
+    btn_send_task: "Написать письмо",
+    btn_scan_biz: "🔍 Сканировать", btn_scan_short: "🔍 Скан", btn_back_to: "← Назад: ",
+    mail_modal_title: "✉️ Письмо интегратору", mail_to_lbl: "Кому (Email специалиста)",
+    mail_from_lbl: "Ваш Email или телефон для ответа", mail_from_ph: "email@company.de или +49...",
+    mail_subj_lbl: "Тема письма", mail_body_lbl: "Текст сообщения",
+    mail_btn_send: "✉️ Отправить письмо", mail_sending: "Отправляем...",
+    mail_sent_ok: "✓ Письмо отправлено! Копия сохранена в почте.",
+    mail_err_to: "Укажите корректный Email получателя", mail_err_body: "Введите текст сообщения",
+    mail_no_email_hint: "Email не найден — скопируйте адрес с сайта специалиста или откройте сайт ↗",
+    mail_subj_prefix: "Запрос по проекту",
     btn_partner_idea: "Идея партнёрства",
     trust_1: "Честные факты",
     trust_2: "Инструкция шаг за шагом",
@@ -1296,7 +1312,16 @@ const I18N = {
     btn_spec: "Передати спеціалісту",
     btn_explain: "Поясни детальніше для новачка ?",
     btn_copy: "Скопіювати",
-    btn_send_task: "Надіслати завдання",
+    btn_send_task: "Написати лист",
+    btn_scan_biz: "🔍 Сканувати", btn_scan_short: "🔍 Скан", btn_back_to: "← Назад: ",
+    mail_modal_title: "✉️ Лист інтегратору", mail_to_lbl: "Кому (Email спеціаліста)",
+    mail_from_lbl: "Ваш Email або телефон для відповіді", mail_from_ph: "email@company.ua або +380...",
+    mail_subj_lbl: "Тема листа", mail_body_lbl: "Текст повідомлення",
+    mail_btn_send: "✉️ Надіслати лист", mail_sending: "Надсилаємо...",
+    mail_sent_ok: "✓ Лист надіслано! Копія збережена в пошті.",
+    mail_err_to: "Вкажіть коректний Email отримувача", mail_err_body: "Введіть текст повідомлення",
+    mail_no_email_hint: "Email не знайдено — вставте адресу із сайту спеціаліста ↗",
+    mail_subj_prefix: "Запит щодо проєкту",
     btn_partner_idea: "Ідея партнерства",
     trust_1: "Чесні факти",
     trust_2: "Інструкція крок за кроком",
@@ -1438,7 +1463,16 @@ const I18N = {
     btn_spec: "An Spezialisten abgeben",
     btn_explain: "Genauer für Einsteiger erklären ?",
     btn_copy: "Kopieren",
-    btn_send_task: "Auftrag senden",
+    btn_send_task: "E-Mail schreiben",
+    btn_scan_biz: "🔍 Scannen", btn_scan_short: "🔍 Scan", btn_back_to: "← Zurück: ",
+    mail_modal_title: "✉️ Anfrage an Spezialist", mail_to_lbl: "An (E-Mail des Anbieters)",
+    mail_from_lbl: "Ihre E-Mail oder Telefonnummer für Antworten", mail_from_ph: "name@firma.de oder +49...",
+    mail_subj_lbl: "Betreff", mail_body_lbl: "Nachricht",
+    mail_btn_send: "✉️ E-Mail senden", mail_sending: "Wird gesendet...",
+    mail_sent_ok: "✓ E-Mail erfolgreich gesendet!",
+    mail_err_to: "Bitte gültige Empfänger-E-Mail eingeben", mail_err_body: "Bitte Nachricht eingeben",
+    mail_no_email_hint: "Keine E-Mail hinterlegt — bitte E-Mail von der Website übernehmen ↗",
+    mail_subj_prefix: "Projektanfrage",
     btn_partner_idea: "Partner-Idee",
     trust_1: "Ehrliche Fakten",
     trust_2: "Schritt-für-Schritt",
@@ -1580,7 +1614,16 @@ const I18N = {
     btn_spec: "Hire a specialist",
     btn_explain: "Explain in detail for beginners ?",
     btn_copy: "Copy",
-    btn_send_task: "Send brief",
+    btn_send_task: "Send email",
+    btn_scan_biz: "🔍 Scan Business", btn_scan_short: "🔍 Scan", btn_back_to: "← Back: ",
+    mail_modal_title: "✉️ Email Specialist", mail_to_lbl: "To (Specialist Email)",
+    mail_from_lbl: "Your Email or Phone for Reply", mail_from_ph: "name@company.com or +1...",
+    mail_subj_lbl: "Subject", mail_body_lbl: "Message",
+    mail_btn_send: "✉️ Send Email", mail_sending: "Sending...",
+    mail_sent_ok: "✓ Email sent! Copy archived to Gmail.",
+    mail_err_to: "Please enter a valid recipient email", mail_err_body: "Please enter a message",
+    mail_no_email_hint: "Email not detected — paste an email from their website ↗",
+    mail_subj_prefix: "Project inquiry",
     btn_partner_idea: "Partnership idea",
     trust_1: "Verified facts",
     trust_2: "Step-by-step guide",
@@ -1724,8 +1767,179 @@ const STATE = {
   mktPack: null,
   mktLoading: false,
   advisorMsgs: [],
-  advisorBusy: false
+  advisorBusy: false,
+  scanTrail: []
 };
+window._B2B_SCAN_REG = [];
+window._B2B_SPEC_REG = [];
+
+function regScanEntity(obj) {
+  window._B2B_SCAN_REG.push(obj || {});
+  return window._B2B_SCAN_REG.length - 1;
+}
+
+function regSpecialistItem(obj) {
+  window._B2B_SPEC_REG.push(obj || {});
+  return window._B2B_SPEC_REG.length - 1;
+}
+
+function updateBackTrailUI() {
+  const btn = document.getElementById("backTrailBtn");
+  if (!btn) return;
+  if (STATE.scanTrail && STATE.scanTrail.length > 0) {
+    const prev = STATE.scanTrail[STATE.scanTrail.length - 1];
+    btn.textContent = t("btn_back_to") + String(prev.name || "").slice(0, 28);
+    btn.classList.remove("hidden");
+  } else {
+    btn.classList.add("hidden");
+  }
+}
+
+function goBackTrail() {
+  if (!STATE.scanTrail || !STATE.scanTrail.length) return;
+  const prev = STATE.scanTrail.pop();
+  if (prev.mode === "startup" && prev.startupData) {
+    STATE.fileId = prev.fileId || "";
+    STATE.startupData = prev.startupData;
+    initAdvisorForCurrentContext();
+    renderStartupAll();
+    showOnlySection("startupView");
+  } else if (prev.report) {
+    openAuditResult(prev.fileId || "", prev.report, true);
+  }
+  updateBackTrailUI();
+}
+
+function scanEntityByIdx(idx) {
+  const ent = window._B2B_SCAN_REG[idx];
+  if (!ent || !ent.name) return;
+  if (STATE.report && !document.getElementById("auditView").classList.contains("hidden")) {
+    STATE.scanTrail.push({
+      mode: "audit",
+      fileId: STATE.fileId,
+      name: (STATE.v10 && STATE.v10.business && STATE.v10.business.name) || "Business",
+      report: STATE.report
+    });
+  } else if (STATE.startupData && !document.getElementById("startupView").classList.contains("hidden")) {
+    STATE.scanTrail.push({
+      mode: "startup",
+      fileId: STATE.fileId,
+      name: STATE.startupData.headline || STATE.startupData.niche || "Startup",
+      startupData: STATE.startupData
+    });
+  }
+  if (STATE.scanTrail.length > 8) STATE.scanTrail.shift();
+  const city = String(ent.city || "").trim();
+  const country = String(ent.country || "").trim();
+  const qText = city ? (ent.name + ", " + city) : ent.name;
+  searchInputEl.value = qText;
+  STATE.selectedSuggestion = { name: ent.name, city: city, country: country };
+  startAudit();
+}
+
+function openSpecialistMailByIdx(idx) {
+  const item = window._B2B_SPEC_REG[idx];
+  if (!item) return;
+  const sp = item.sp || {};
+  const bizName = item.bizName || ((STATE.v10 && STATE.v10.business && STATE.v10.business.name) || (STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "");
+  const bizCity = item.city || ((STATE.v10 && STATE.v10.business && STATE.v10.business.city) || (STATE.startupData && STATE.startupData.location && STATE.startupData.location.city) || "");
+  const bizSite = (STATE.v10 && STATE.v10.business && STATE.v10.business.website) || "";
+  const bizPhone = (STATE.v10 && STATE.v10.business && STATE.v10.business.phone) || "";
+  const stepTitle = item.stepTitle || "";
+  const taskText = item.taskText || "";
+  const savedContact = localStorage.getItem("b2b_v12_sender_contact") || ((STATE.v10 && STATE.v10.business && STATE.v10.business.email) || bizPhone || "");
+  const defSubj = t("mail_subj_prefix") + (stepTitle ? (": " + stepTitle) : "") + (bizName ? (" — " + bizName + (bizCity ? (" (" + bizCity + ")") : "")) : "");
+  const defBody = (taskText ? (taskText + "\n\n") : "") +
+    (bizName ? ("Business: " + bizName + (bizCity ? (", " + bizCity) : "") + "\n") : "") +
+    (bizSite ? ("Website: " + bizSite + "\n") : "") +
+    (bizPhone ? ("Phone: " + bizPhone + "\n") : "");
+
+  const fullAddr = sp.address || [sp.country, sp.city || bizCity].filter(Boolean).join(", ");
+  window._ACTIVE_MAIL_ITEM = { sp: sp, bizName: bizName, stepTitle: stepTitle };
+
+  const bodyHtml =
+    '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;margin-bottom:14px;">' +
+      logoBadgeHtml(sp.logoUrl, sp.name || "S", "") +
+      '<div style="min-width:0;flex:1;">' +
+        '<div style="font-weight:800;font-size:15px;">' + esc(sp.name || "") + '</div>' +
+        (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
+        '<div style="font-size:12.5px;margin-top:2px;">' +
+          (sp.website ? ('<a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>') : '') +
+          (sp.phone ? (' · 📞 ' + esc(sp.phone)) : '') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    (!sp.email ? ('<div style="font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-bottom:12px;">' + esc(t("mail_no_email_hint")) + '</div>') : '') +
+    '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_to_lbl")) + '</strong></label>' +
+      '<input id="spMailTo" type="email" class="field-input" value="' + esc(sp.email || "") + '" placeholder="info@agency.de"></div>' +
+    '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_from_lbl")) + '</strong></label>' +
+      '<input id="spMailFrom" type="text" class="field-input" value="' + esc(savedContact) + '" placeholder="' + esc(t("mail_from_ph")) + '"></div>' +
+    '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_subj_lbl")) + '</strong></label>' +
+      '<input id="spMailSubj" type="text" class="field-input" value="' + esc(defSubj) + '"></div>' +
+    '<div class="admin-field" style="margin-bottom:14px;"><label><strong>' + esc(t("mail_body_lbl")) + '</strong></label>' +
+      '<textarea id="spMailBody" class="field-input" rows="6" style="height:auto;resize:vertical;font-family:inherit;line-height:1.5;">' + esc(defBody.trim()) + '</textarea></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+      '<button id="spMailSendBtn" class="btn btn-primary btn-sm" onclick="submitSpecialistMail()">' + esc(t("mail_btn_send")) + '</button>' +
+      '<button class="btn btn-outline btn-sm" onclick="copyText(document.getElementById(\'spMailBody\').value)">' + esc(t("btn_copy")) + '</button>' +
+    '</div>' +
+    '<div id="spMailStatus" style="margin-top:10px;font-size:13px;font-weight:600;"></div>';
+
+  openModal(t("mail_modal_title") + ": " + (sp.name || ""), bodyHtml);
+}
+
+async function submitSpecialistMail() {
+  const toVal = (document.getElementById("spMailTo").value || "").trim();
+  const fromVal = (document.getElementById("spMailFrom").value || "").trim();
+  const subjVal = (document.getElementById("spMailSubj").value || "").trim();
+  const bodyVal = (document.getElementById("spMailBody").value || "").trim();
+  const stEl = document.getElementById("spMailStatus");
+  const btn = document.getElementById("spMailSendBtn");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(toVal)) {
+    stEl.style.color = "#dc2626"; stEl.textContent = t("mail_err_to"); return;
+  }
+  if (bodyVal.length < 5) {
+    stEl.style.color = "#dc2626"; stEl.textContent = t("mail_err_body"); return;
+  }
+  if (fromVal) { try { localStorage.setItem("b2b_v12_sender_contact", fromVal); } catch (e) {} }
+  btn.disabled = true;
+  btn.textContent = t("mail_sending");
+  stEl.style.color = "#475569"; stEl.textContent = "";
+  const ctx = window._ACTIVE_MAIL_ITEM || {};
+  try {
+    const r = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "sendProposal",
+        toEmail: toVal,
+        subject: subjVal,
+        messageBody: bodyVal,
+        senderContact: fromVal,
+        specialistName: (ctx.sp && ctx.sp.name) || toVal,
+        businessName: ctx.bizName || "",
+        stepTitle: ctx.stepTitle || "",
+        fileId: STATE.fileId || "",
+        language: t("langCode"),
+        clientId: getClientId()
+      })
+    });
+    const j = await r.json();
+    if (j.status === "success") {
+      showToast(t("mail_sent_ok"));
+      closeModal();
+    } else {
+      stEl.style.color = "#dc2626";
+      stEl.textContent = j.message || "Error sending email";
+      btn.disabled = false;
+      btn.textContent = t("mail_btn_send");
+    }
+  } catch (err) {
+    stEl.style.color = "#dc2626";
+    stEl.textContent = "Network error: " + err.message;
+    btn.disabled = false;
+    btn.textContent = t("mail_btn_send");
+  }
+}
 
 function t(k) { return (I18N[STATE.lang] && I18N[STATE.lang][k]) || I18N.ru[k] || k; }
 function esc(s) {
@@ -1946,7 +2160,10 @@ function openAuditResult(fileId, rawReport, isCached) {
     u.searchParams.set("id", fileId);
     window.history.replaceState({}, "", u.toString());
   }
+  window._B2B_SCAN_REG = [];
+  window._B2B_SPEC_REG = [];
   renderAuditAll(isCached);
+  updateBackTrailUI();
   showOnlySection("auditView");
   switchAuditTab("diagnosis");
 }
@@ -2252,6 +2469,12 @@ async function runClientPageSpeed(manual) {
           score: Math.round(sc * 100),
           lcpSec: lcpMs ? Number((Number(lcpMs) / 1000).toFixed(1)) : null
         };
+        if (targetFileId) {
+          fetch(GAS_URL, {
+            method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "save_client_psi", fileId: targetFileId, mobileScore: STATE.clientPsi.score, lcpSec: STATE.clientPsi.lcpSec })
+          }).catch(function() {});
+        }
       }
     } else if (manual) {
       showToast("PageSpeed HTTP " + resp.status);
@@ -2448,16 +2671,21 @@ function renderSpecialistBlock(taskText, specs, isPrimary, city) {
       '<div class="ready-text-body">' + esc(taskText) + '</div></div>';
   }
   if (list.length) {
+    const curBizName = (STATE.v10 && STATE.v10.business && STATE.v10.business.name) || (STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "";
+    const curCountry = (STATE.v10 && STATE.v10.business && STATE.v10.business.country) || (STATE.startupData && STATE.startupData.location && STATE.startupData.location.country) || "";
+    const curStepTitle = (STATE.v10 && STATE.v10.plan && STATE.v10.plan[STATE.activeStepIdx] && STATE.v10.plan[STATE.activeStepIdx].title) || (STATE.startupData && STATE.startupData.steps && STATE.startupData.steps[STATE.activeStIdx] && STATE.startupData.steps[STATE.activeStIdx].title) || "";
     h += '<div class="spec-grid">' + list.map(function(sp) {
-      const subj = encodeURIComponent("B2B Nexus inquiry");
-      const body = encodeURIComponent(taskText || "");
-      const mailHref = sp.email ? ("mailto:" + encodeURIComponent(sp.email) + "?subject=" + subj + "&body=" + body) : (sp.website || "#");
       const fullAddr = sp.address || [sp.country, sp.city || city].filter(Boolean).join(", ");
+      const mIdx = regSpecialistItem({ sp: sp, taskText: taskText || "", bizName: curBizName, city: sp.city || city || "", stepTitle: curStepTitle });
+      const sIdx = regScanEntity({ name: sp.name, city: sp.city || city || "", country: sp.country || curCountry, website: sp.website || "" });
       return '<div class="spec-card"><div class="spec-head">' + logoBadgeHtml(sp.logoUrl, sp.name, "") +
         '<div style="min-width:0;flex:1;"><div class="spec-name">' + esc(sp.name) + '</div>' +
         (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
-        (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + '</div>') : '') +
-        '</div></div><div><a class="btn btn-outline btn-sm" href="' + esc(mailHref) + '" target="_blank" rel="noopener">' + esc(t("btn_send_task")) + '</a></div></div>';
+        (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ' + esc(sp.email)) : '') + '</div>') : '') +
+        '</div></div><div class="spec-actions">' +
+        '<button class="btn btn-primary btn-sm" onclick="openSpecialistMailByIdx(' + mIdx + ')">✉️ ' + esc(t("btn_send_task")) + '</button>' +
+        '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + sIdx + ')">' + esc(t("btn_scan_biz")) + '</button>' +
+        '</div></div>';
     }).join("") + '</div>';
   }
   return h;
@@ -2513,8 +2741,10 @@ function renderCompetitorsTab() {
       '</div>' + tag +
       '<div class="complaint-quote">«' + esc(k.quote) + '»</div>' +
       '<div class="chance-box"><strong>' + esc(t("lbl_your_chance")) + ':</strong> ' + esc(k.chance) + '</div>' +
-      (k.mapsUrl ? ('<div style="margin-top:10px;font-size:13px;"><a href="' + esc(k.mapsUrl) + '" target="_blank" rel="noopener">' + esc(t("lbl_open_maps")) + '</a></div>') : '') +
-      '</div>';
+      '<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;">' +
+      (k.mapsUrl ? ('<a href="' + esc(k.mapsUrl) + '" target="_blank" rel="noopener">' + esc(t("lbl_open_maps")) + '</a>') : '<span></span>') +
+      '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + regScanEntity({ name: k.competitor, city: b.city || "", country: b.country || "", website: k.website || "" }) + ')">' + esc(t("btn_scan_biz")) + '</button>' +
+      '</div></div>';
   }).join("") : '<div class="card"><p class="diag-note">—</p></div>';
 
   const adSpyList = (v.osint && v.osint.adSpy) || [];
@@ -2533,10 +2763,12 @@ function renderCompetitorsTab() {
     '</div></div><span style="white-space:nowrap;">' + (b.rating > 0 ? ('★ ' + b.rating.toFixed(1)) : '—') + '</span></div>';
 
   cmpHtml += peers.map(function(c) {
+    const sIdx = regScanEntity({ name: c.name, city: b.city || "", country: b.country || "", website: c.website || "" });
     return '<div class="peer-row"><div class="peer-left">' + logoBadgeHtml(c.logoUrl, c.name, "sm") +
       '<div style="min-width:0;"><div style="font-weight:600;">' + esc(c.name) + '</div>' +
       (c.address ? ('<div class="addr-line">📍 ' + esc(c.address) + '</div>') : '') +
-      '</div></div><span style="color:var(--text-muted);white-space:nowrap;">' + (c.rating > 0 ? ('★ ' + c.rating.toFixed(1)) : '—') + '</span></div>';
+      '</div></div><div class="peer-actions"><span style="color:var(--text-muted);white-space:nowrap;">' + (c.rating > 0 ? ('★ ' + c.rating.toFixed(1)) : '—') + '</span>' +
+      '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + sIdx + ')">' + esc(t("btn_scan_short")) + '</button></div></div>';
   }).join("");
   document.getElementById("compCompareList").innerHTML = cmpHtml;
 
@@ -2547,7 +2779,8 @@ function renderCompetitorsTab() {
       '<div class="peer-left">' + logoBadgeHtml(n.logoUrl, n.name, "sm") +
       '<div><strong>' + esc(n.name) + '</strong> <span style="color:var(--text-muted);font-size:13px;">· ' + (n.distanceM || 200) + ' m</span>' +
       (n.address ? ('<div class="addr-line">📍 ' + esc(n.address) + '</div>') : '') + '</div></div>' +
-      '<button class="btn btn-soft btn-sm" onclick="document.getElementById(\'nbIdea_' + idx + '\').classList.toggle(\'hidden\')">' + esc(t("btn_partner_idea")) + '</button></div>' +
+      '<div class="peer-actions"><button class="btn btn-soft btn-sm" onclick="document.getElementById(\'nbIdea_' + idx + '\').classList.toggle(\'hidden\')">' + esc(t("btn_partner_idea")) + '</button>' +
+      '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + regScanEntity({ name: n.name, city: b.city || "", country: b.country || "", website: n.website || "" }) + ')">' + esc(t("btn_scan_short")) + '</button></div></div>' +
       '<div id="nbIdea_' + idx + '" class="neighbor-idea hidden">' + esc(n.idea) + '</div></div>';
   }).join("") : '<p class="diag-note" style="margin-top:8px;">—</p>';
 }
@@ -2680,13 +2913,19 @@ function renderStartupAll() {
     sc.classList.remove("hidden");
     document.getElementById("stSpecHeading").textContent = t("lbl_local_specs") + (d.location && d.location.city ? (" · " + d.location.city) : "");
     document.getElementById("stSpecGrid").innerHTML = specs.map(function(sp) {
-      const href = sp.email ? ("mailto:" + encodeURIComponent(sp.email) + "?subject=" + encodeURIComponent("Startup inquiry: " + d.niche)) : (sp.website || "#");
       const fullAddr = sp.address || [sp.country, sp.city].filter(Boolean).join(", ");
+      const stCity = (d.location && d.location.city) || "";
+      const stCountry = (d.location && d.location.country) || "";
+      const mIdx = regSpecialistItem({ sp: sp, taskText: "Startup launch inquiry (" + (d.niche || "") + ", " + [stCity, stCountry].filter(Boolean).join(", ") + ")", bizName: d.headline || d.niche || "Startup", city: sp.city || stCity, stepTitle: d.niche || "Startup" });
+      const sIdx = regScanEntity({ name: sp.name, city: sp.city || stCity, country: sp.country || stCountry, website: sp.website || "" });
       return '<div class="spec-card"><div class="spec-head">' + logoBadgeHtml(sp.logoUrl, sp.name, "") +
         '<div style="min-width:0;flex:1;"><div class="spec-name">' + esc(sp.name) + '</div>' +
         (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
-        (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a></div>') : '') +
-        '</div></div><div><a class="btn btn-outline btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(t("btn_send_task")) + '</a></div></div>';
+        (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ' + esc(sp.email)) : '') + '</div>') : '') +
+        '</div></div><div class="spec-actions">' +
+        '<button class="btn btn-primary btn-sm" onclick="openSpecialistMailByIdx(' + mIdx + ')">✉️ ' + esc(t("btn_send_task")) + '</button>' +
+        '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + sIdx + ')">' + esc(t("btn_scan_biz")) + '</button>' +
+        '</div></div>';
     }).join("");
   } else sc.classList.add("hidden");
 
@@ -2825,9 +3064,12 @@ function renderMarketingTab() {
   html += '<div class="card"><div class="mkt-section-head"><h3 class="mkt-section-title">' + esc(t("mkt_serp_hdr")) + '</h3>' + top10Badge + '</div>' +
     (serp.query ? ('<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Google: <strong>«' + esc(serp.query) + '»</strong></div>') : '') +
     ((serp.topOrganic && serp.topOrganic.length) ? serp.topOrganic.map(function(o) {
+      const scanBtn = (!o.isDirectory && !o.isTarget)
+        ? ('<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + regScanEntity({ name: String(o.title || o.domain).split(/[|\-–—»]/)[0].trim() || o.domain, city: (STATE.v10 && STATE.v10.business && STATE.v10.business.city) || "", country: (STATE.v10 && STATE.v10.business && STATE.v10.business.country) || "", website: o.url || "" }) + ')">' + esc(t("btn_scan_short")) + '</button>')
+        : '';
       return '<div class="serp-row"><span class="serp-pos' + (o.isTarget ? ' is-you' : '') + '">' + o.pos + '</span>' +
         '<div style="min-width:0;flex:1;"><div><a href="' + esc(o.url) + '" target="_blank" rel="noopener" style="font-weight:700;">' + esc(o.title) + '</a></div>' +
-        '<div style="font-size:12px;color:var(--text-muted);">' + esc(o.domain) + (o.isDirectory ? ' · directory' : '') + '</div></div></div>';
+        '<div style="font-size:12px;color:var(--text-muted);">' + esc(o.domain) + (o.isDirectory ? ' · directory' : '') + '</div></div>' + scanBtn + '</div>';
     }).join("") : '<div style="font-size:13px;color:var(--text-muted);">—</div>');
   if (serp.relatedSearches && serp.relatedSearches.length) {
     html += '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bg);">' +
@@ -3113,7 +3355,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v12.1 Pro",
+  openModal("Панель владельца B2B Nexus v12.2 Pro",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">' +

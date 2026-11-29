@@ -1,5 +1,19 @@
 [
   {
+    "id": "1nxsOKAq_FX5e94ltnkMhRSpe3Js5idul",
+    "name": "Andris-IT Systemhaus",
+    "niche": "Компьютерный магазин",
+    "country": "Германия",
+    "city": "Kevelaer-Wetten",
+    "address": "Германия, Kevelaer-Wetten, Friedenspl. 2",
+    "website": "http://www.andris.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=andris.de",
+    "rating": "3.8/5.0",
+    "score": 58,
+    "schemaVersion": "12.2",
+    "createdAt": "2026-11-29T10:57:52.968Z"
+  },
+  {
     "id": "12zfHErK7Hq9_ms4g4WjLGZLjoalrkI8U",
     "name": "ATU Kleve",
     "niche": "Автосервис и ремонт автомобилей",
@@ -686,20 +700,5 @@
     "modelsUsed": 8,
     "schemaVersion": "8.8.9",
     "createdAt": "2026-11-27T08:51:07.490Z"
-  },
-  {
-    "id": "1O8WI8PMPb9Z4gLZru1AdXU1-yeKBUP0M",
-    "name": "Peppes Pizza",
-    "niche": "пицца‑ресторан быстрого обслуживания",
-    "country": "Норвегия",
-    "city": "Bergen",
-    "street": "Ådnavegen 63",
-    "website": "https://www.peppes.no",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=peppes.no",
-    "rating": "3.2/5.0",
-    "score": 60,
-    "modelsUsed": 8,
-    "schemaVersion": "8.8.8",
-    "createdAt": "2026-11-27T08:22:49.711Z"
   }
 ]

@@ -1,5 +1,19 @@
 [
   {
+    "id": "11unQ0q7jDzgBeuR9rc61PczPiwFF8qH_",
+    "name": "Lunca Gallery Bar",
+    "niche": "Бар",
+    "country": "Украина",
+    "city": "Kyiv",
+    "address": "Украина, Kyiv, Yaroslaviv Val St",
+    "website": "https://mssg.me/lunca",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=mssg.me",
+    "rating": "4.6/5.0",
+    "score": 78,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-29T15:48:25.589Z"
+  },
+  {
     "id": "12DtH2yIuSBUyIbrD-18rzp-hk4An8rgr",
     "name": "Sublime Surface",
     "niche": "Салон красоты",
@@ -684,19 +698,5 @@
     "score": 60,
     "schemaVersion": "10.3",
     "createdAt": "2026-11-27T18:32:06.830Z"
-  },
-  {
-    "id": "1nxE9xq8e7l_B3Od1vSYA0QdBZ9TzSTjo",
-    "name": "GALERIA Kleve",
-    "niche": "Department store",
-    "country": "Germany",
-    "city": "Kleve",
-    "address": "Germany, Kleve, Große Str. 42-46",
-    "website": "https://www.galeria.de/filialen/l/kleve/grosse-strasse-42-46/001508",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=galeria.de",
-    "rating": "4.1/5.0",
-    "score": 78,
-    "schemaVersion": "10.2",
-    "createdAt": "2026-11-27T15:22:14.454Z"
   }
 ]

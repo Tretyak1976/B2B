@@ -1,5 +1,19 @@
 [
   {
+    "id": "12DtH2yIuSBUyIbrD-18rzp-hk4An8rgr",
+    "name": "Sublime Surface",
+    "niche": "Салон красоты",
+    "country": "Франция",
+    "city": "Paris",
+    "address": "Франция, Paris, 30 Bd Saint-Germain",
+    "website": "https://www.sublimesurface.fr/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=sublimesurface.fr",
+    "rating": "N/A",
+    "score": 58,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-29T14:53:28.355Z"
+  },
+  {
     "id": "1QxVIZo2-_uRPAj5LvGlhbc3R3XcIqiAy",
     "name": "Planungsbüro",
     "niche": "Holzwerkstoffhandel",
@@ -684,19 +698,5 @@
     "score": 78,
     "schemaVersion": "10.2",
     "createdAt": "2026-11-27T15:22:14.454Z"
-  },
-  {
-    "id": "1PgDeGgfCuvFvYwK8lz9SlmY8ejfUtG_8",
-    "name": "7MVGFJJJ+HFF",
-    "niche": "Местный розничный магазин",
-    "country": "",
-    "city": "Bhutan",
-    "address": "Bhutan, 7MVGFJJJ+HFF",
-    "website": "",
-    "logoUrl": "",
-    "rating": "N/A",
-    "score": 38,
-    "schemaVersion": "10.1",
-    "createdAt": "2026-11-27T15:09:55.240Z"
   }
 ]

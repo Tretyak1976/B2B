@@ -1,5 +1,19 @@
 [
   {
+    "id": "1DlsOot7a2cVoCBPpJK6U5ZrNaHH2Qoew",
+    "name": "Bäckerei Horsthemke",
+    "niche": "Пекарня и кондитерская",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Str. 107",
+    "website": "https://www.baeckerei-horsthemke.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=baeckerei-horsthemke.de",
+    "rating": "4.3/5.0",
+    "score": 68,
+    "schemaVersion": "12.0",
+    "createdAt": "2026-11-29T09:48:15.090Z"
+  },
+  {
     "id": "1y9lpXxvIkVcWg4dUqXTy-f7IC0NL_g2B",
     "name": "Bakery M. + K. Horsthemke GmbH",
     "niche": "Пекарня и кондитерская",
@@ -689,20 +703,5 @@
     "modelsUsed": 8,
     "schemaVersion": "8.8.8",
     "createdAt": "2026-11-27T08:17:10.758Z"
-  },
-  {
-    "id": "1ToTx8nnXqPzCrX4mpjUaFbNA4xD9DR0Z",
-    "name": "Tichelpark Cinemas",
-    "niche": "Кинотеатры и развлекательные центры",
-    "country": "Германия",
-    "city": "Kleve",
-    "street": "Tichelstraße 12",
-    "website": "https://www.kleverkinos.de/index.php?show=week&targetkino=kontakt",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kleverkinos.de",
-    "rating": "4.4/5.0",
-    "score": 73,
-    "modelsUsed": 8,
-    "schemaVersion": "8.8.8",
-    "createdAt": "2026-11-27T08:12:57.887Z"
   }
 ]

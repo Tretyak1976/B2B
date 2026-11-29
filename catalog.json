@@ -1,5 +1,19 @@
 [
   {
+    "id": "1MJuCQrHXJq8pZyBY351Y0LQ1P5t79496",
+    "name": "Keuken Studio Peter Boekesteijn (KSPB)",
+    "niche": "Кухонные студии и мебель",
+    "country": "Нидерланды",
+    "city": "Westervoort",
+    "address": "Нидерланды, Westervoort, Het Vergun 30",
+    "website": "http://www.kspb.nl/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
+    "rating": "4.9/5.0",
+    "score": 68,
+    "schemaVersion": "12.3",
+    "createdAt": "2026-11-29T11:35:44.487Z"
+  },
+  {
     "id": "1eaokVI6TB2oSr99Jr5vhv1XzYMLWpodr",
     "name": "NIEDERRHEIN.IT – Systemhaus Niederrhein GmbH",
     "niche": "Поддержка и обслуживание компьютеров для бизнеса",
@@ -250,20 +264,6 @@
     "score": 68,
     "schemaVersion": "11.4",
     "createdAt": "2026-11-28T10:01:35.645Z"
-  },
-  {
-    "id": "1xz0frAivof2Me-2-vRUMPv_KU3x-fOxS",
-    "name": "Keuken Studio Peter Boekesteijn (KSPB)",
-    "niche": "Кухонный дизайн и мебель",
-    "country": "Нидерланды",
-    "city": "Westervoort",
-    "address": "Нидерланды, Westervoort, Het Vergun 30",
-    "website": "http://www.kspb.nl/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
-    "rating": "4.9/5.0",
-    "score": 70,
-    "schemaVersion": "11.2",
-    "createdAt": "2026-11-28T09:29:57.891Z"
   },
   {
     "id": "1J91zWlf7MY7b0USOVMsBxJrowXTBYCI8",

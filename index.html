@@ -672,13 +672,118 @@ button, input, select { font-family: inherit; }
 .btn-mini-scan { padding: 4px 9px !important; font-size: 11.5px !important; border-radius: 8px !important; white-space: nowrap; }
 .back-trail-btn { background: #eff6ff !important; color: #1d4ed8 !important; border: 1px solid #bfdbfe !important; font-weight: 700 !important; }
 .back-trail-btn:hover { background: #dbeafe !important; }
+
+/* ===== v13.0 PRO: LIVING TEXTBOOK UX, COMPACT HEADER, QR STAND, HISTORY & CONTENT CARDS ===== */
+.biz-bar { align-items: flex-start; gap: 12px; padding-bottom: 14px; margin-bottom: 18px; }
+.biz-title-wrap { flex: 1; min-width: 260px; align-items: flex-start; gap: 12px; }
+.biz-head-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.biz-name { font-size: 20px; line-height: 1.2; }
+.biz-sub-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 5px; font-size: 13px; color: var(--text-muted); }
+.biz-niche-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 700; border: 1px solid var(--border); }
+.biz-contacts-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 12.5px; color: var(--text-muted); }
+.biz-actions-right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+
+.tab-guide {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+  border: 1px solid #bae6fd; border-left: 4px solid #0284c7;
+  border-radius: 12px; padding: 11px 15px; margin-bottom: 18px;
+  font-size: 13.8px; color: #0f172a; line-height: 1.45;
+}
+.tab-guide-icon { font-size: 18px; flex-shrink: 0; }
+
+.help-q {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; margin-left: 5px;
+  background: #e2e8f0; color: #334155; border: none; cursor: pointer;
+  font-size: 11px; font-weight: 800; line-height: 1; vertical-align: middle;
+  transition: all 0.14s;
+}
+.help-q:hover { background: var(--accent); color: #ffffff; transform: scale(1.1); }
+
+/* Homepage 3-step strip + Recent Scans */
+.how3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; text-align: left; }
+.how3-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.how3-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font-weight: 800; font-size: 12.5px; margin-bottom: 6px; border: 1px solid var(--accent-border); }
+.how3-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.how3-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+
+.history-section { margin-top: 34px; text-align: left; }
+.history-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+.history-title { font-size: 16px; font-weight: 800; color: var(--text); }
+.history-sub { font-size: 12.5px; color: var(--text-muted); }
+.history-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.history-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 14px; cursor: pointer; transition: all 0.16s; box-shadow: var(--shadow-sm);
+  text-align: left; width: 100%;
+}
+.history-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.history-card-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.history-name { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+
+/* Plan Progress Textbook Bar */
+.plan-progress-card {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+}
+.plan-prog-track { flex: 1; min-width: 180px; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.plan-prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); border-radius: 999px; transition: width 0.3s ease; }
+
+/* QR Review Stand Card */
+.qr-stand-card {
+  display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border: 1.5px solid var(--accent-border); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.qr-preview-box {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px; text-align: center; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.qr-img { width: 150px; height: 150px; display: block; margin: 0 auto 6px; border-radius: 8px; }
+.qr-tent-cap { font-size: 11px; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Human-Friendly Content Plan Cards */
+.cp-post-card {
+  background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 13px; margin-top: 10px;
+}
+.cp-top-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.cp-title { font-size: 14.5px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.cp-detail { font-size: 13px; color: var(--text); margin-bottom: 5px; line-height: 1.45; }
+.cp-detail b { color: #334155; }
+.cp-caption-box {
+  background: #ffffff; border: 1px dashed var(--border-strong); border-radius: 9px;
+  padding: 9px 11px; margin: 7px 0; font-size: 12.8px; color: #0f172a; line-height: 1.45;
+}
+.cp-caption-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 11.5px; font-weight: 700; color: var(--accent-text); }
+.cp-why { font-size: 12px; color: var(--text-muted); }
+
+/* Role/Niche Badges */
+.role-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; background: #f1f5f9; color: #334155; border: 1px solid var(--border);
+}
+.role-badge.you { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-border); }
+.role-badge.dir { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.role-badge.comp { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+@media (max-width: 760px) {
+  .how3-grid, .history-grid, .qr-stand-card { grid-template-columns: 1fr; }
+  .qr-preview-box { max-width: 220px; margin: 0 auto; }
+}
 </style>
 </head>
 <body>
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v12.3 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v13.0 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -785,6 +890,34 @@ button, input, select { font-family: inherit; }
       <span class="trust-item"><span class="trust-icon">✓</span> <span data-i18n="trust_2">Инструкция шаг за шагом</span></span>
       <span class="trust-item"><span class="trust-icon">✓</span> <span data-i18n="trust_3">Местные специалисты</span></span>
     </div>
+
+    <div class="how3-grid">
+      <div class="how3-card">
+        <div class="how3-num">1</div>
+        <div class="how3-title" data-i18n="how1_t">Введите компанию</div>
+        <div class="how3-desc" data-i18n="how1_d">Название и город — без регистрации и паролей.</div>
+      </div>
+      <div class="how3-card">
+        <div class="how3-num">2</div>
+        <div class="how3-title" data-i18n="how2_t">Увидите реальную картину</div>
+        <div class="how3-desc" data-i18n="how2_d">За 20 сек проверим карты, сайт, отзывы и конкурентов.</div>
+      </div>
+      <div class="how3-card">
+        <div class="how3-num">3</div>
+        <div class="how3-title" data-i18n="how3_t">Заберите готовые инструменты</div>
+        <div class="how3-desc" data-i18n="how3_d">Пошаговый план, QR-код на кассу, рекламу и письма мастерам.</div>
+      </div>
+    </div>
+
+    <div id="homeHistoryWrap" class="history-section hidden">
+      <div class="history-head">
+        <div>
+          <div class="history-title" data-i18n="hist_title">🕘 Недавние проверки</div>
+          <div class="history-sub" data-i18n="hist_sub">Нажмите на любую компанию — готовый разбор откроется мгновенно</div>
+        </div>
+      </div>
+      <div id="homeHistoryGrid" class="history-grid"></div>
+    </div>
   </section>
 
   <!-- LOADER -->
@@ -801,26 +934,31 @@ button, input, select { font-family: inherit; }
     <div class="biz-bar">
       <div class="biz-title-wrap">
         <div id="bizLogoSlot"></div>
-        <div>
-          <div id="bizTitle" class="biz-name"></div>
-          <div id="bizSubtitle" class="biz-loc"></div>
-          <div id="bizFullAddr" class="addr-line"></div>
-          <div id="bizContactsRow" class="biz-meta-row hidden"></div>
-          <div id="bizHoursRow" class="hidden"></div>
+        <div style="min-width:0;flex:1;">
+          <div class="biz-head-line">
+            <div id="bizTitle" class="biz-name"></div>
+            <span id="bizRatingBadge" class="pill" style="padding:3px 10px;font-size:12.5px;"></span>
+            <span id="bizScoreBadge" class="pill pill-green" style="padding:3px 10px;font-size:12.5px;"></span>
+            <span id="bizCacheBadge" class="pill hidden" style="padding:3px 9px;font-size:11.5px;"></span>
+          </div>
+          <div class="biz-sub-line">
+            <span id="bizNichePill" class="biz-niche-pill hidden"></span>
+            <span id="bizFullAddr"></span>
+          </div>
+          <div id="bizContactsRow" class="biz-contacts-strip hidden"></div>
           <div id="bizSocialsRow" class="biz-socials-row hidden"></div>
         </div>
       </div>
-      <div class="biz-badges">
+      <div class="biz-actions-right">
         <button id="backTrailBtn" class="btn btn-sm back-trail-btn hidden" onclick="goBackTrail()"></button>
-        <span id="bizRatingBadge" class="pill"></span>
-        <span id="bizScoreBadge" class="pill pill-green"></span>
-        <span id="bizCacheBadge" class="pill hidden"></span>
+        <button class="btn btn-soft btn-sm" onclick="scrollToQrStand()" data-i18n="btn_qr_jump">📱 QR-отзывы</button>
         <button class="btn btn-outline btn-sm" onclick="goHome('audit')" data-i18n="btn_new_search">Новый поиск</button>
       </div>
     </div>
 
     <!-- TAB 1: DIAGNOSIS -->
     <div id="tabDiagnosis">
+      <div class="tab-guide"><span class="tab-guide-icon">🩺</span><span data-i18n="guide_diag">Быстрый медосмотр вашего бизнеса: зелёным — сильные стороны, красным и жёлтым — где прямо сейчас утекают клиенты.</span></div>
       <div id="ghostModeBanner" class="ghost-banner hidden">
         <div class="ghost-banner-body">
           <div class="ghost-icon">🚨</div>
@@ -890,7 +1028,7 @@ button, input, select { font-family: inherit; }
           </div>
           <div id="diagOsintList" class="osint-list"></div>
           <div id="diagAdSpyWrap" class="adspy-strip hidden">
-            <div class="adspy-title" data-i18n="hdr_adspy">📢 Проверка рекламы конкурентов (Ad Spy · 1 клик)</div>
+            <div class="adspy-title"><span data-i18n="hdr_adspy">📢 Проверка рекламы конкурентов (Ad Spy · 1 клик)</span><button type="button" class="help-q" onclick="showHelpTip('adspy')">?</button></div>
             <div id="diagAdSpyList"></div>
           </div>
         </div>
@@ -915,6 +1053,7 @@ button, input, select { font-family: inherit; }
         </div>
       </div>
 
+      <div id="qrStandWrap" class="qr-stand-card hidden"></div>
       <div id="diagRisksWrap" class="card hidden" style="margin-bottom:20px;">
         <h3 style="font-size:16px;margin-bottom:12px;" data-i18n="hdr_risks">На что обратить внимание по законам и рискам</h3>
         <div id="diagRisksList"></div>
@@ -927,7 +1066,9 @@ button, input, select { font-family: inherit; }
 
     <!-- TAB 2: PLAN -->
     <div id="tabPlan" class="hidden">
-      <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:18px;" data-i18n="hdr_plan">Шаг за шагом · План действий</h2>
+      <div class="tab-guide"><span class="tab-guide-icon">🧭</span><span data-i18n="guide_plan">Ваш пошаговый учебник от самого срочного. Ставьте галочки, нажимайте «Объясни для новичка» или отправляйте готовый запрос мастеру.</span></div>
+      <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;" data-i18n="hdr_plan">Шаг за шагом · План действий</h2>
+      <div id="planProgressCard" class="plan-progress-card hidden"></div>
       <div class="plan-layout">
         <aside class="card step-list-card">
           <div class="step-list-heading" data-i18n="lbl_steps">Порядок действий</div>
@@ -939,6 +1080,7 @@ button, input, select { font-family: inherit; }
 
     <!-- TAB 3: COMPETITORS -->
     <div id="tabCompetitors" class="hidden">
+      <div class="tab-guide"><span class="tab-guide-icon">🔍</span><span data-i18n="guide_comp">Живые жалобы клиентов ваших конкурентов и полезные соседи рядом. Любую компанию можно просканировать в 1 клик.</span></div>
       <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
         <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;" data-i18n="hdr_comp">Конкуренты рядом и их слабые места</h2>
         <span class="pill pill-green" data-i18n="badge_verified">Проверенные факты</span>
@@ -967,6 +1109,7 @@ button, input, select { font-family: inherit; }
 
     <!-- TAB 4: NUMBERS -->
     <div id="tabNumbers" class="hidden">
+      <div class="tab-guide"><span class="tab-guide-icon">🧮</span><span data-i18n="guide_nums">Личный калькулятор прибыли (данные остаются только у вас в браузере). Подвигайте ползунки и проверьте запас прочности.</span></div>
       <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:18px;" data-i18n="hdr_numbers">Мои цифры · Калькулятор и вторая точка</h2>
       <div class="two-col-equal">
         <div class="card">
@@ -1001,7 +1144,7 @@ button, input, select { font-family: inherit; }
         <div class="card">
           <h3 style="font-size:18px;font-weight:800;margin-bottom:10px;" data-i18n="hdr_forecast">Прогноз и вторая точка</h3>
           <div class="metric-row"><span data-i18n="lbl_net_profit">Чистая прибыль в месяц</span><span id="outProfit" class="metric-val emerald">—</span></div>
-          <div class="metric-row"><span data-i18n="lbl_cushion">Запас прочности</span><span id="outCushion" class="metric-val">—</span></div>
+          <div class="metric-row"><span><span data-i18n="lbl_cushion">Запас прочности</span><button type="button" class="help-q" onclick="showHelpTip('runway')">?</button></span><span id="outCushion" class="metric-val">—</span></div>
           <div class="metric-row"><span data-i18n="lbl_clients_mo">Клиентов в месяц</span><span id="outClients" class="metric-val">—</span></div>
           <div class="readiness-box">
             <div style="font-weight:700;font-size:15px;" data-i18n="hdr_second_pt">Готовность ко второй точке</div>
@@ -1015,6 +1158,7 @@ button, input, select { font-family: inherit; }
 
     <!-- TAB 5: DEEP MARKETING & SEO BATTLE PACK (v12 PRO) -->
     <div id="tabMarketing" class="hidden">
+      <div class="tab-guide"><span class="tab-guide-icon">🚀</span><span data-i18n="guide_mkt">Готовые тексты рекламы, поиск Google в вашем городе, понятный план постов на месяц и скрипты ответов — берите и используйте.</span></div>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;" data-i18n="hdr_mkt_pack">Боевой пакет маркетинга и SEO</h2>
@@ -1171,6 +1315,33 @@ const I18N = {
     mail_err_to: "Укажите корректный Email получателя", mail_err_body: "Введите текст сообщения",
     mail_no_email_hint: "Email не найден — скопируйте адрес с сайта специалиста или откройте сайт ↗",
     mail_subj_prefix: "Запрос по проекту",
+    btn_qr_jump: "📱 QR-отзывы",
+    how1_t: "Введите компанию", how1_d: "Название и город — без регистрации и паролей.",
+    how2_t: "Увидите реальную картину", how2_d: "За 20 сек проверим карты, сайт, отзывы и конкурентов.",
+    how3_t: "Заберите готовые инструменты", how3_d: "Пошаговый план, QR-код на кассу, рекламу и письма мастерам.",
+    hist_title: "🕘 Недавние проверки", hist_sub: "Нажмите на любую компанию — готовый разбор откроется мгновенно",
+    guide_diag: "Быстрый медосмотр вашего бизнеса: зелёным — сильные стороны, красным и жёлтым — где прямо сейчас утекают клиенты.",
+    guide_plan: "Ваш пошаговый учебник от самого срочного. Ставьте галочки, нажимайте «Объясни для новичка» или отправляйте готовый запрос мастеру.",
+    guide_comp: "Живые жалобы клиентов ваших конкурентов и полезные соседи рядом. Любую компанию можно просканировать в 1 клик.",
+    guide_nums: "Личный калькулятор прибыли (данные остаются только у вас в браузере). Подвигайте ползунки и проверьте запас прочности.",
+    guide_mkt: "Готовые тексты рекламы, поиск Google в вашем городе, понятный план постов на месяц и скрипты ответов — берите и используйте.",
+    qr_title: "📱 Готовый QR-стенд для сбора отзывов 5★ на Google Maps",
+    qr_desc: "Распечатайте эту карточку и поставьте на стойку, стол или вложите в заказ. Клиент наводит камеру телефона — и сразу попадает на вашу страницу Google Maps. Вежливо и на 100% по закону (без запрещённых скидок за отзывы).",
+    qr_btn_print: "🖨️ Распечатать на кассу", qr_btn_dl: "⬇️ Скачать QR (PNG)", qr_btn_open: "Открыть ссылку ↗",
+    plan_prog_lbl: "Прогресс плана:", plan_prog_of: "из", plan_prog_steps: "шагов выполнено", plan_prog_pot: "Потенциал роста:",
+    mail_lang_note: "💡 Письмо автоматически составлено на языке страны специалиста ({lang}) с полным описанием задачи и запросом коммерческого предложения. Вы можете отредактировать любой текст перед отправкой.",
+    role_web: "Веб-студия / Сайт", role_ads: "Реклама и SEO", role_it: "IT-интегратор", role_legal: "Юрист / Бухгалтер",
+    serp_you: "Ваш сайт", serp_dir: "Справочник / каталог", serp_comp: "Конкурент",
+    cp_shoot: "🎬 Что снять на телефон:", cp_caption: "✍️ Готовый текст под постом (на языке клиентов)", cp_why: "💡 Зачем это нужно:",
+    help_title: "💡 Простыми словами",
+    help_dns: "SPF и DMARC — это как официальная печать на конверте вашей почты. Без них письма клиентам чаще попадают в Спам, а мошенники могут слать письма от имени вашей компании.",
+    help_speed: "Скорость загрузки на телефоне (Mobile PageSpeed и TTFB). Если сайт открывается дольше 3 секунд, каждый второй клиент с телефона просто закрывает вкладку и уходит к конкуренту.",
+    help_reg: "Официальная форма компании из открытых реестров. Если это ИП / Einzelunternehmen — владелец отвечает личным имуществом, поэтому важно вовремя обсудить защиту рисков с налоговым консультантом.",
+    help_adspy: "Бесплатные официальные библиотеки рекламы Google и Facebook/Instagram. В 1 клик можно подсмотреть, какие объявления прямо сейчас крутят ваши конкуренты.",
+    help_serp: "Живая выдача Google в вашем городе — именно эти компании первыми видит клиент, когда ищет ваши услуги. Нажмите «🔍 Скан» на любом конкуренте, чтобы разобрать его целиком.",
+    help_meta: "Title, Description и H1 — это «вывеска» вашего сайта в поиске Google. Чем понятнее вывеска и город на ней, тем чаще люди кликают именно на вас.",
+    help_negkw: "Минус-слова — это стоп-список для Google Ads. Вы запрещаете показывать рекламу тем, кто ищет «бесплатно», «вакансии» или «своими руками», чтобы не сливать бюджет впустую.",
+    help_runway: "Запас прочности показывает, сколько месяцев бизнес сможет спокойно оплачивать аренду и обязательные расходы, если выручка временно просядет.",
     btn_partner_idea: "Идея партнёрства",
     trust_1: "Честные факты",
     trust_2: "Инструкция шаг за шагом",
@@ -1322,6 +1493,33 @@ const I18N = {
     mail_err_to: "Вкажіть коректний Email отримувача", mail_err_body: "Введіть текст повідомлення",
     mail_no_email_hint: "Email не знайдено — вставте адресу із сайту спеціаліста ↗",
     mail_subj_prefix: "Запит щодо проєкту",
+    btn_qr_jump: "📱 QR-відгуки",
+    how1_t: "Введіть компанію", how1_d: "Назва і місто — без реєстрації та паролів.",
+    how2_t: "Побачите реальну картину", how2_d: "За 20 сек перевіримо карти, сайт, відгуки та конкурентів.",
+    how3_t: "Заберіть готові інструменти", how3_d: "Покроковий план, QR-код на касу, рекламу та листи майстрам.",
+    hist_title: "🕘 Нещодавні перевірки", hist_sub: "Натисніть на будь-яку компанію — готовий розбір відкриється миттєво",
+    guide_diag: "Швидкий медогляд вашого бізнесу: зеленим — сильні сторони, червоним і жовтим — де просто зараз втрачаються клієнти.",
+    guide_plan: "Ваш покроковий підручник від найтерміновішого. Ставте галочки, тисніть «Поясни для новачка» або надсилайте готовий запит майстру.",
+    guide_comp: "Живі скарги клієнтів ваших конкурентів і корисні сусіди поруч. Будь-яку компанію можна просканувати в 1 клік.",
+    guide_nums: "Особистий калькулятор прибутку (дані залишаються лише у вашому браузері). Порухайте повзунки та перевірте запас міцності.",
+    guide_mkt: "Готові тексти реклами, пошук Google у вашому місті, зрозумілий план постів на місяць і скрипти відповідей.",
+    qr_title: "📱 Готовий QR-стенд для збору відгуків 5★ на Google Maps",
+    qr_desc: "Роздрукуйте цю картку і поставте на стійку або вкладіть у замовлення. Клієнт наводить камеру телефону — і одразу потрапляє на вашу сторінку Google Maps. Ввічливо та на 100% законно.",
+    qr_btn_print: "🖨️ Роздрукувати на касу", qr_btn_dl: "⬇️ Завантажити QR (PNG)", qr_btn_open: "Відкрити посилання ↗",
+    plan_prog_lbl: "Прогрес плану:", plan_prog_of: "з", plan_prog_steps: "кроків виконано", plan_prog_pot: "Потенціал росту:",
+    mail_lang_note: "💡 Лист автоматично складено мовою країни спеціаліста ({lang}) із повним описом завдання та запитом комерційної пропозиції.",
+    role_web: "Веб-студія / Сайт", role_ads: "Реклама та SEO", role_it: "IT-інтегратор", role_legal: "Юрист / Бухгалтер",
+    serp_you: "Ваш сайт", serp_dir: "Довідник / каталог", serp_comp: "Конкурент",
+    cp_shoot: "🎬 Що зняти на телефон:", cp_caption: "✍️ Готовий текст під постом (мовою клієнтів)", cp_why: "💡 Навіщо це потрібно:",
+    help_title: "💡 Простими словами",
+    help_dns: "SPF і DMARC — це як офіційна печатка на конверті вашої пошти. Без них листи частіше потрапляють у Спам.",
+    help_speed: "Швидкість завантаження на телефоні. Якщо сайт відкривається довше 3 секунд, половина клієнтів закриває сторінку.",
+    help_reg: "Юридична форма з відкритих реєстрів — підказує, чи несе власник особисту майнову відповідальність.",
+    help_adspy: "Офіційні бібліотеки реклами Google і Facebook/Instagram — у 1 клік видно, яку рекламу крутять конкуренти.",
+    help_serp: "Жива видача Google у вашому місті — перші компанії, які бачить клієнт у пошуку.",
+    help_meta: "Title, Description і H1 — це «вивіска» вашого сайту в Google. Чим вона зрозуміліша, тим більше кліків.",
+    help_negkw: "Мінус-слова — стоп-список для реклами, щоб не витрачати бюджет на запити «безкоштовно» чи «вакансії».",
+    help_runway: "Запас міцності показує, скільки місяців бізнес зможе сплачувати постійні витрати, якщо продажі тимчасово впадуть.",
     btn_partner_idea: "Ідея партнерства",
     trust_1: "Чесні факти",
     trust_2: "Інструкція крок за кроком",
@@ -1473,6 +1671,33 @@ const I18N = {
     mail_err_to: "Bitte gültige Empfänger-E-Mail eingeben", mail_err_body: "Bitte Nachricht eingeben",
     mail_no_email_hint: "Keine E-Mail hinterlegt — bitte E-Mail von der Website übernehmen ↗",
     mail_subj_prefix: "Projektanfrage",
+    btn_qr_jump: "📱 QR-Bewertungen",
+    how1_t: "Firma eingeben", how1_d: "Name und Stadt — ohne Anmeldung und Passwort.",
+    how2_t: "Klare Diagnose", how2_d: "In 20 Sek. prüfen wir Maps, Website, Bewertungen & Konkurrenz.",
+    how3_t: "Sofort umsetzen", how3_d: "Schritt-für-Schritt-Plan, QR-Aufsteller, Werbung & fertige Anfragen.",
+    hist_title: "🕘 Kürzliche Prüfungen", hist_sub: "Klicken Sie auf ein Unternehmen — der fertige Bericht öffnet sofort",
+    guide_diag: "Schnell-Check Ihres Geschäfts: Grün = Stärken, Rot & Gelb = wo aktuell Kunden oder Umsatz verloren gehen.",
+    guide_plan: "Ihr Schritt-für-Schritt-Leitfaden. Haken Sie erledigte Schritte ab oder senden Sie eine fertige Angebotsanfrage an lokale Experten.",
+    guide_comp: "Echte Kundenbeschwerden Ihrer Wettbewerber und nützliche Nachbarn. Jedes Unternehmen lässt sich mit 1 Klick scannen.",
+    guide_nums: "Ihr privater Gewinnrechner (bleibt nur in Ihrem Browser). Bewegen Sie die Regler und prüfen Sie Ihre Sicherheitsreserve.",
+    guide_mkt: "Fertige Werbetexte, lokale Google-Suche, verständlicher 30-Tage-Post-Plan und Verkaufsleitfäden zum direkten Kopieren.",
+    qr_title: "📱 Fertiger QR-Aufsteller für 5★ Google-Bewertungen",
+    qr_desc: "Drucken Sie diese Karte für Theke, Tisch oder Rechnung aus. Kunden scannen mit dem Handy und landen direkt auf Ihrem Google-Profil — höflich und 100% UWG-konform (ohne Rabatt-Anreiz).",
+    qr_btn_print: "🖨️ Aufsteller drucken", qr_btn_dl: "⬇️ QR laden (PNG)", qr_btn_open: "Link öffnen ↗",
+    plan_prog_lbl: "Plan-Fortschritt:", plan_prog_of: "von", plan_prog_steps: "Schritten erledigt", plan_prog_pot: "Wachstumspotenzial:",
+    mail_lang_note: "💡 Die Anfrage wurde automatisch in der Landessprache des Anbieters ({lang}) inkl. Projektumfang und Bitte um ein Angebot erstellt.",
+    role_web: "Webdesign / Website", role_ads: "Werbung & SEO", role_it: "IT-Dienstleister", role_legal: "Steuer / Recht",
+    serp_you: "Ihre Website", serp_dir: "Branchenbuch / Portal", serp_comp: "Wettbewerber",
+    cp_shoot: "🎬 Was Sie mit dem Handy filmen/fotografieren:", cp_caption: "✍️ Fertiger Beitragstext (Kundensprache)", cp_why: "💡 Warum das Kunden bringt:",
+    help_title: "💡 Einfach erklärt",
+    help_dns: "SPF und DMARC sind wie ein Echtheitssiegel für Ihre E-Mails. Ohne sie landen Angebote oft im Spam.",
+    help_speed: "Ladezeit auf dem Smartphone. Dauert die Website länger als 3 Sekunden, springt jeder zweite Besucher sofort ab.",
+    help_reg: "Rechtsform aus öffentlichen Registern — zeigt u. a., ob Sie privat haften.",
+    help_adspy: "Offizielle Werbebibliotheken von Google und Meta — mit 1 Klick sehen Sie aktive Anzeigen der Konkurrenz.",
+    help_serp: "Echte Google-Suchergebnisse in Ihrer Stadt — diese Anbieter sehen Kunden zuerst.",
+    help_meta: "Title, Description und H1 sind das Schaufenster Ihrer Website bei Google.",
+    help_negkw: "Auszuschließende Wörter verhindern, dass Ihr Werbebudget für irrelevante Suchen wie „kostenlos“ oder „Jobs“ verbrannt wird.",
+    help_runway: "Zeigt, wie viele Monate Ihr Geschäft Fixkosten tragen kann, falls der Umsatz kurzfristig sinkt.",
     btn_partner_idea: "Partner-Idee",
     trust_1: "Ehrliche Fakten",
     trust_2: "Schritt-für-Schritt",
@@ -1624,6 +1849,33 @@ const I18N = {
     mail_err_to: "Please enter a valid recipient email", mail_err_body: "Please enter a message",
     mail_no_email_hint: "Email not detected — paste an email from their website ↗",
     mail_subj_prefix: "Project inquiry",
+    btn_qr_jump: "📱 Review QR",
+    how1_t: "Enter any business", how1_d: "Name and city — no signup or passwords required.",
+    how2_t: "See the real picture", how2_d: "In 20s we check Maps, website, reviews, and local competitors.",
+    how3_t: "Grab ready tools", how3_d: "Step-by-step plan, counter QR stand, ads, and specialist briefs.",
+    hist_title: "🕘 Recent Audits", hist_sub: "Click any business card to open its full roadmap instantly",
+    guide_diag: "Quick health check: green shows what works well, red & yellow show where customers are leaking right now.",
+    guide_plan: "Your step-by-step playbook from most urgent first. Check off tasks, ask for beginner guides, or email a local pro.",
+    guide_comp: "Real customer complaints about your local rivals and nearby partners. Click Scan on any company to audit it.",
+    guide_nums: "Your private profit calculator (stays strictly in your browser). Adjust sliders to test safety runway.",
+    guide_mkt: "Ready-to-launch Google & Meta ads, local search winners, a plain 30-day post plan, and sales scripts.",
+    qr_title: "📱 Ready Google Maps 5★ Review QR Stand",
+    qr_desc: "Print this card for your counter, desk, or receipt. Customers point their phone camera and land straight on your Google Maps page — polite and 100% policy-compliant.",
+    qr_btn_print: "🖨️ Print Counter Card", qr_btn_dl: "⬇️ Download QR (PNG)", qr_btn_open: "Open Link ↗",
+    plan_prog_lbl: "Plan Progress:", plan_prog_of: "of", plan_prog_steps: "steps done", plan_prog_pot: "Growth potential:",
+    mail_lang_note: "💡 This RFP email is automatically written in the specialist's local language ({lang}) with full scope & quote request. Feel free to edit before sending.",
+    role_web: "Web / Design", role_ads: "Ads & SEO", role_it: "IT Specialist", role_legal: "Legal / Tax",
+    serp_you: "Your website", serp_dir: "Directory / listing", serp_comp: "Competitor",
+    cp_shoot: "🎬 What to film / shoot on phone:", cp_caption: "✍️ Ready post caption (customer language)", cp_why: "💡 Why this works:",
+    help_title: "💡 In Plain English",
+    help_dns: "SPF & DMARC act like an official seal on your emails. Without them, quotes to customers land in Spam.",
+    help_speed: "Mobile loading speed. If your site takes more than 3 seconds, half of phone visitors leave for a competitor.",
+    help_reg: "Legal form from public registries — highlights whether the owner carries personal liability.",
+    help_adspy: "Official public ad libraries of Google & Meta — 1 click reveals active competitor ads.",
+    help_serp: "Live Google search winners in your city — the exact businesses customers see first.",
+    help_meta: "Title, Description & H1 are your website's storefront sign in Google Search.",
+    help_negkw: "Negative keywords tell Google Ads NOT to waste budget on searches like 'free' or 'jobs'.",
+    help_runway: "Shows how many months your business can cover fixed costs if revenue temporarily dips.",
     btn_partner_idea: "Partnership idea",
     trust_1: "Verified facts",
     trust_2: "Step-by-step guide",
@@ -1837,6 +2089,150 @@ function scanEntityByIdx(idx) {
   startAudit();
 }
 
+function showHelpTip(key) {
+  const txt = t("help_" + key);
+  if (!txt || txt === ("help_" + key)) return;
+  openModal(t("help_title"), '<p style="font-size:15px;color:var(--text);line-height:1.6;">' + esc(txt) + '</p>');
+}
+
+function getSpecRoleLabel(role) {
+  const r = String(role || "").toLowerCase();
+  if (r === "web") return t("role_web");
+  if (r === "ads") return t("role_ads");
+  if (r === "it") return t("role_it");
+  if (r === "legal") return t("role_legal");
+  return "";
+}
+
+function scrollToQrStand() {
+  switchAuditTab("diagnosis");
+  setTimeout(function() {
+    const el = document.getElementById("qrStandWrap");
+    if (el && !el.classList.contains("hidden")) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 80);
+}
+
+function inferLetterLang(countryCode, countryStr, cityStr) {
+  const cc = String(countryCode || "").toUpperCase();
+  const blob = (String(countryStr || "") + " " + String(cityStr || "")).toLowerCase();
+  if (/^(DE|AT|CH|LI)$/.test(cc) || /(germany|deutschland|герман|німечч|austria|österreich|австр|schweiz|швейцар)/i.test(blob)) return "de";
+  if (cc === "NL" || /(netherlands|nederland|нидерланд|нідерланд|holland)/i.test(blob)) return "nl";
+  if (/^(FR|MC|LU)$/.test(cc) || /(france|франц|monaco|монако)/i.test(blob)) return "fr";
+  if (cc === "UA" || /(ukraine|украин|україн)/i.test(blob)) return "uk";
+  if (cc === "PL" || /(poland|polska|польш|польщ)/i.test(blob)) return "pl";
+  if (/^(ES|MX|AR|CL|CO|PE)$/.test(cc) || /(spain|españa|испан|mexico|мексик)/i.test(blob)) return "es";
+  return "en";
+}
+
+function buildProfessionalInquiry(opts) {
+  const sp = opts.sp || {};
+  const spName = sp.name || "Team";
+  const lCode = inferLetterLang(opts.countryCode, opts.country, opts.city);
+  const langLabelMap = { de: "Deutsch", nl: "Nederlands", fr: "Français", uk: "Українська", pl: "Polski", es: "Español", en: "English" };
+  const bizName = opts.bizName || "Unser Unternehmen";
+  const loc = [opts.city, opts.country].filter(Boolean).join(", ");
+  const stepTitle = opts.stepTitle || opts.niche || "Digital / Business Projekt";
+  const taskList = Array.isArray(opts.diySteps) ? opts.diySteps.filter(Boolean).slice(0, 4) : [];
+  const scopeSummary = opts.taskText || opts.why || "";
+  const budgetTxt = opts.budgetLabel || "";
+  const timeTxt = opts.timeLabel || "";
+
+  const bulletBlock = taskList.length
+    ? taskList.map(function(x) { return "- " + x; }).join("\n")
+    : (scopeSummary ? ("- " + scopeSummary) : "");
+
+  const companyLines = [
+    bizName + (opts.niche ? (" (" + opts.niche + ")") : ""),
+    opts.address ? ("Adresse / Address: " + opts.address) : (loc ? ("Standort / Location: " + loc) : ""),
+    opts.website ? ("Website: " + opts.website) : "",
+    opts.phone ? ("Telefon / Phone: " + opts.phone) : ""
+  ].filter(Boolean).join("\n");
+
+  let subj = "", body = "";
+  if (lCode === "de") {
+    subj = "Angebotsanfrage: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
+    body = "Sehr geehrtes Team von " + spName + ",\n\n" +
+      "wir planen aktuell eine konkrete Maßnahme für unser Unternehmen " + bizName + (loc ? (" in " + loc) : "") +
+      " und möchten hierfür ein unverbindliches Angebot bei Ihnen anfragen.\n\n" +
+      "1. Ziel & Projektumfang:\n" +
+      "Aufgabe: " + stepTitle + "\n" +
+      (scopeSummary ? ("Hintergrund: " + scopeSummary + "\n") : "") +
+      (bulletBlock ? ("\nGeplante Arbeitsschritte:\n" + bulletBlock + "\n") : "") + "\n" +
+      "2. Angaben zu unserem Unternehmen:\n" + companyLines + "\n\n" +
+      "3. Rahmen & Anfrage:\n" +
+      (timeTxt ? ("- Gewünschter Zeitrahmen: " + timeTxt + "\n") : "") +
+      (budgetTxt ? ("- Orientierungsbudget: " + budgetTxt + "\n") : "") +
+      "- Bitte senden Sie uns eine kurze Einschätzung zu Preisrahmen, Umsetzungsdauer sowie 1–2 passende Referenzen.\n" +
+      "- Gerne können wir die Details in einem kurzen 15-minütigen Telefonat besprechen.\n\n" +
+      "Vielen Dank im Voraus und freundliche Grüße,\n" + bizName;
+  } else if (lCode === "nl") {
+    subj = "Offerteaanvraag: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
+    body = "Geacht team van " + spName + ",\n\n" +
+      "wij zijn op zoek naar een betrouwbare partner voor een concreet project voor ons bedrijf " + bizName + (loc ? (" in " + loc) : "") +
+      " en ontvangen graag een vrijblijvende offerte.\n\n" +
+      "1. Doel & projectomvang:\n" +
+      "Project: " + stepTitle + "\n" +
+      (scopeSummary ? ("Toelichting: " + scopeSummary + "\n") : "") +
+      (bulletBlock ? ("\nGewenste werkzaamheden:\n" + bulletBlock + "\n") : "") + "\n" +
+      "2. Bedrijfsgegevens:\n" + companyLines + "\n\n" +
+      "3. Planning & verzoek:\n" +
+      (timeTxt ? ("- Gewenste doorlooptijd: " + timeTxt + "\n") : "") +
+      (budgetTxt ? ("- Richtbudget: " + budgetTxt + "\n") : "") +
+      "- Kunt u een indicatie geven van de kosten, planning en 1–2 vergelijkbare projecten?\n" +
+      "- We bespreken de details graag tijdens een kort kennismakingsgesprek.\n\n" +
+      "Alvast hartelijk dank en met vriendelijke groet,\n" + bizName;
+  } else if (lCode === "uk") {
+    subj = "Запит комерційної пропозиції: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
+    body = "Доброго дня, командо " + spName + "!\n\n" +
+      "Ми плануємо реалізувати задачу для нашого бізнесу " + bizName + (loc ? (" (" + loc + ")") : "") +
+      " і хотіли б отримати від вас комерційну пропозицію.\n\n" +
+      "1. Суть проєкту:\n" +
+      "Задача: " + stepTitle + "\n" +
+      (scopeSummary ? ("Контекст: " + scopeSummary + "\n") : "") +
+      (bulletBlock ? ("\nОчікуваний обсяг робіт:\n" + bulletBlock + "\n") : "") + "\n" +
+      "2. Інформація про компанію:\n" + companyLines + "\n\n" +
+      "3. Що нам потрібно для старту:\n" +
+      (timeTxt ? ("- Бажані терміни: " + timeTxt + "\n") : "") +
+      (budgetTxt ? ("- Орієнтир бюджету: " + budgetTxt + "\n") : "") +
+      "- Орієнтовна вартість, терміни виконання та 1–2 приклади схожих робіт.\n" +
+      "- Готові обговорити деталі на короткому дзвінку (15 хв).\n\n" +
+      "Дякуємо за відповідь! З повагою,\n" + bizName;
+  } else if (lCode === "fr") {
+    subj = "Demande de devis : " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
+    body = "Bonjour l'équipe de " + spName + ",\n\n" +
+      "Nous souhaitons réaliser un projet concret pour notre entreprise " + bizName + (loc ? (" à " + loc) : "") +
+      " et aimerions recevoir un devis.\n\n" +
+      "1. Objectif et périmètre :\n" +
+      "Projet : " + stepTitle + "\n" +
+      (scopeSummary ? ("Contexte : " + scopeSummary + "\n") : "") +
+      (bulletBlock ? ("\nLivrables souhaités :\n" + bulletBlock + "\n") : "") + "\n" +
+      "2. Notre entreprise :\n" + companyLines + "\n\n" +
+      "3. Demande :\n" +
+      (timeTxt ? ("- Délai souhaité : " + timeTxt + "\n") : "") +
+      (budgetTxt ? ("- Budget indicatif : " + budgetTxt + "\n") : "") +
+      "- Merci de nous communiquer une estimation tarifaire, vos délais ainsi que 1 à 2 références.\n\n" +
+      "Cordialement,\n" + bizName;
+  } else {
+    subj = "Project Quote Request: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
+    body = "Hello " + spName + " team,\n\n" +
+      "We are planning a focused improvement project for our business " + bizName + (loc ? (" in " + loc) : "") +
+      " and would appreciate a quote and timeline from your team.\n\n" +
+      "1. Project Scope & Goals:\n" +
+      "Task: " + stepTitle + "\n" +
+      (scopeSummary ? ("Context: " + scopeSummary + "\n") : "") +
+      (bulletBlock ? ("\nKey deliverables:\n" + bulletBlock + "\n") : "") + "\n" +
+      "2. About Our Business:\n" + companyLines + "\n\n" +
+      "3. Request:\n" +
+      (timeTxt ? ("- Target timeline: " + timeTxt + "\n") : "") +
+      (budgetTxt ? ("- Estimated budget range: " + budgetTxt + "\n") : "") +
+      "- Please share an estimated price range, turnaround time, and 1–2 relevant examples.\n" +
+      "- Happy to jump on a quick 15-minute call to clarify details.\n\n" +
+      "Thank you in advance,\n" + bizName;
+  }
+
+  return { subject: subj, body: body, langLabel: langLabelMap[lCode] || "English" };
+}
+
 function openSpecialistMailByIdx(idx) {
   const item = window._B2B_SPEC_REG[idx];
   if (!item) return;
@@ -1846,25 +2242,33 @@ function openSpecialistMailByIdx(idx) {
   const curStLoc = (!isAuditActive && STATE.startupData && STATE.startupData.location) ? STATE.startupData.location : null;
   const bizName = item.bizName || ((curAuditBiz && curAuditBiz.name) || (STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "");
   const bizCity = (curAuditBiz && curAuditBiz.city) || (curStLoc && curStLoc.city) || item.city || "";
+  const bizCountry = (curAuditBiz && curAuditBiz.country) || (curStLoc && curStLoc.country) || item.country || "";
+  const bizCC = (curAuditBiz && curAuditBiz.countryCode) || (curStLoc && curStLoc.countryCode) || "";
+  const bizNiche = (curAuditBiz && curAuditBiz.niche) || (STATE.startupData && STATE.startupData.niche) || "";
+  const bizAddress = (curAuditBiz && curAuditBiz.address) || "";
   const bizSite = (curAuditBiz && curAuditBiz.website) || "";
   const bizPhone = (curAuditBiz && curAuditBiz.phone) || "";
-  const stepTitle = item.stepTitle || "";
-  const taskText = item.taskText || "";
-  const savedContact = localStorage.getItem("b2b_v12_sender_contact") || (curAuditBiz ? (curAuditBiz.email || bizPhone) : "");
-  const defSubj = t("mail_subj_prefix") + (stepTitle ? (": " + stepTitle) : "") + (bizName ? (" — " + bizName + (bizCity ? (" (" + bizCity + ")") : "")) : "");
-  const defBody = (taskText ? (taskText + "\n\n") : "") +
-    (bizName ? ("Business: " + bizName + (bizCity ? (", " + bizCity) : "") + "\n") : "") +
-    (bizSite ? ("Website: " + bizSite + "\n") : "") +
-    (bizPhone ? ("Phone: " + bizPhone + "\n") : "");
 
+  const rfp = buildProfessionalInquiry({
+    sp: sp, bizName: bizName, niche: bizNiche, city: bizCity, country: bizCountry, countryCode: bizCC,
+    address: bizAddress, website: bizSite, phone: bizPhone,
+    stepTitle: item.stepTitle || "", taskText: item.taskText || "",
+    why: item.why || "", diySteps: item.diySteps || [],
+    budgetLabel: item.budgetLabel || "", timeLabel: item.timeLabel || ""
+  });
+
+  // Never inherit another scanned company's phone! Use only explicitly typed user contact (v13 key).
+  const savedUserContact = localStorage.getItem("b2b_v13_user_contact") || "";
   const fullAddr = sp.address || [sp.country, sp.city || bizCity].filter(Boolean).join(", ");
-  window._ACTIVE_MAIL_ITEM = { sp: sp, bizName: bizName, stepTitle: stepTitle };
+  const roleLbl = getSpecRoleLabel(sp.role);
+  window._ACTIVE_MAIL_ITEM = { sp: sp, bizName: bizName, stepTitle: item.stepTitle || "" };
 
   const bodyHtml =
-    '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;margin-bottom:14px;">' +
+    '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;margin-bottom:12px;">' +
       logoBadgeHtml(sp.logoUrl, sp.name || "S", "") +
       '<div style="min-width:0;flex:1;">' +
-        '<div style="font-weight:800;font-size:15px;">' + esc(sp.name || "") + '</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:15px;">' + esc(sp.name || "") + '</strong>' +
+        (roleLbl ? ('<span class="role-badge">' + esc(roleLbl) + '</span>') : '') + '</div>' +
         (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
         '<div style="font-size:12.5px;margin-top:2px;">' +
           (sp.website ? ('<a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>') : '') +
@@ -1872,15 +2276,16 @@ function openSpecialistMailByIdx(idx) {
         '</div>' +
       '</div>' +
     '</div>' +
+    '<div style="font-size:12.5px;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 10px;margin-bottom:12px;">' + esc(t("mail_lang_note").replace("{lang}", rfp.langLabel)) + '</div>' +
     (!sp.email ? ('<div style="font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-bottom:12px;">' + esc(t("mail_no_email_hint")) + '</div>') : '') +
     '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_to_lbl")) + '</strong></label>' +
       '<input id="spMailTo" type="email" class="field-input" value="' + esc(sp.email || "") + '" placeholder="info@agency.de"></div>' +
     '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_from_lbl")) + '</strong></label>' +
-      '<input id="spMailFrom" type="text" class="field-input" value="' + esc(savedContact) + '" placeholder="' + esc(t("mail_from_ph")) + '"></div>' +
+      '<input id="spMailFrom" type="text" class="field-input" value="' + esc(savedUserContact) + '" placeholder="' + esc(t("mail_from_ph")) + '" oninput="try{localStorage.setItem(\'b2b_v13_user_contact\', this.value.trim());}catch(e){}"></div>' +
     '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_subj_lbl")) + '</strong></label>' +
-      '<input id="spMailSubj" type="text" class="field-input" value="' + esc(defSubj) + '"></div>' +
+      '<input id="spMailSubj" type="text" class="field-input" value="' + esc(rfp.subject) + '"></div>' +
     '<div class="admin-field" style="margin-bottom:14px;"><label><strong>' + esc(t("mail_body_lbl")) + '</strong></label>' +
-      '<textarea id="spMailBody" class="field-input" rows="6" style="height:auto;resize:vertical;font-family:inherit;line-height:1.5;">' + esc(defBody.trim()) + '</textarea></div>' +
+      '<textarea id="spMailBody" class="field-input" rows="10" style="height:auto;resize:vertical;font-family:inherit;line-height:1.5;">' + esc(rfp.body) + '</textarea></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
       '<button id="spMailSendBtn" class="btn btn-primary btn-sm" onclick="submitSpecialistMail()">' + esc(t("mail_btn_send")) + '</button>' +
       '<button class="btn btn-outline btn-sm" onclick="copyText(document.getElementById(\'spMailBody\').value)">' + esc(t("btn_copy")) + '</button>' +
@@ -1903,7 +2308,7 @@ async function submitSpecialistMail() {
   if (bodyVal.length < 5) {
     stEl.style.color = "#dc2626"; stEl.textContent = t("mail_err_body"); return;
   }
-  if (fromVal) { try { localStorage.setItem("b2b_v12_sender_contact", fromVal); } catch (e) {} }
+  if (fromVal) { try { localStorage.setItem("b2b_v13_user_contact", fromVal); } catch (e) {} }
   btn.disabled = true;
   btn.textContent = t("mail_sending");
   stEl.style.color = "#475569"; stEl.textContent = "";
@@ -1942,6 +2347,164 @@ async function submitSpecialistMail() {
     btn.disabled = false;
     btn.textContent = t("mail_btn_send");
   }
+}
+
+function getReviewQrInfo(b) {
+  const mapsUrl = (b && b.mapsUrl)
+    ? b.mapsUrl
+    : ((b && b.cid) ? ("https://maps.google.com/?cid=" + encodeURIComponent(b.cid))
+    : ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([b && b.name, b && b.address || (b && b.city)].filter(Boolean).join(" "))));
+  const qrImg = "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=10&data=" + encodeURIComponent(mapsUrl);
+  const cc = String((b && b.countryCode) || "").toUpperCase();
+  let cardHead = "Enjoyed our service? Leave a quick Google review!";
+  let cardSub = "Point your phone camera at the QR code — thank you!";
+  if (/^(DE|AT|CH|LI)$/.test(cc)) {
+    cardHead = "Zufrieden mit uns? Wir freuen uns über Ihr Feedback!";
+    cardSub = "Einfach QR-Code mit der Handykamera scannen — vielen Dank!";
+  } else if (cc === "NL") {
+    cardHead = "Tevreden over onze service? Deel uw ervaring!";
+    cardSub = "Scan de QR-code met uw telefooncamera — hartelijk dank!";
+  } else if (cc === "UA") {
+    cardHead = "Сподобався наш сервіс? Поділіться враженнями!";
+    cardSub = "Наведіть камеру телефону на QR-код — щиро дякуємо!";
+  } else if (/^(FR|MC)$/.test(cc)) {
+    cardHead = "Satisfait de notre service ? Laissez-nous un avis !";
+    cardSub = "Scannez simplement ce QR code avec votre téléphone — merci !";
+  }
+  return { mapsUrl: mapsUrl, qrImg: qrImg, cardHead: cardHead, cardSub: cardSub };
+}
+
+function renderQrStandCard(v) {
+  const wrap = document.getElementById("qrStandWrap");
+  if (!wrap) return;
+  const b = v && v.business;
+  if (!b || !b.name) { wrap.classList.add("hidden"); return; }
+  const q = getReviewQrInfo(b);
+  wrap.classList.remove("hidden");
+  wrap.innerHTML =
+    '<div class="qr-preview-box">' +
+      '<img class="qr-img" src="' + esc(q.qrImg) + '" alt="Google Maps QR">' +
+      '<div class="qr-tent-cap">★ Google Maps · ' + esc(String(b.name).slice(0, 26)) + '</div>' +
+    '</div>' +
+    '<div>' +
+      '<h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">' + esc(t("qr_title")) + '</h3>' +
+      '<p style="font-size:13.8px;color:var(--text-muted);margin-bottom:10px;">' + esc(t("qr_desc")) + '</p>' +
+      '<div style="font-size:12.5px;background:#ffffff;border:1px dashed var(--border-strong);border-radius:9px;padding:8px 11px;margin-bottom:12px;">' +
+        '<strong>' + esc(q.cardHead) + '</strong><br><span style="color:var(--text-muted);">' + esc(q.cardSub) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button class="btn btn-primary btn-sm" onclick="printQrStand()">' + esc(t("qr_btn_print")) + '</button>' +
+        '<a class="btn btn-outline btn-sm" href="' + esc(q.qrImg) + '" download="qr-reviews.png" target="_blank" rel="noopener">' + esc(t("qr_btn_dl")) + '</a>' +
+        '<a class="btn btn-soft btn-sm" href="' + esc(q.mapsUrl) + '" target="_blank" rel="noopener">' + esc(t("qr_btn_open")) + '</a>' +
+      '</div>' +
+    '</div>';
+}
+
+function printQrStand() {
+  if (!STATE.v10 || !STATE.v10.business) return;
+  const b = STATE.v10.business;
+  const q = getReviewQrInfo(b);
+  const sheet = document.getElementById("printSheet");
+  sheet.innerHTML =
+    '<div style="max-width:440px;margin:24px auto;border:2px solid #0f172a;border-radius:20px;padding:30px 26px;text-align:center;font-family:-apple-system,Segoe UI,Roboto,sans-serif;">' +
+      (b.logoUrl ? ('<img src="' + esc(b.logoUrl) + '" style="width:56px;height:56px;border-radius:12px;object-fit:contain;margin-bottom:10px;">') : '') +
+      '<h1 style="font-size:24px;margin:0 0 6px;color:#0f172a;">' + esc(b.name) + '</h1>' +
+      (b.address ? ('<div style="font-size:12px;color:#64748b;margin-bottom:18px;">' + esc(b.address) + '</div>') : '') +
+      '<div style="font-size:22px;color:#f59e0b;letter-spacing:4px;margin-bottom:10px;">★★★★★</div>' +
+      '<div style="font-size:18px;font-weight:800;color:#0f172a;margin-bottom:8px;">' + esc(q.cardHead) + '</div>' +
+      '<img src="' + esc(q.qrImg) + '" style="width:240px;height:240px;margin:14px auto;display:block;border:1px solid #e2e8f0;border-radius:14px;padding:8px;">' +
+      '<div style="font-size:14px;color:#334155;margin-top:8px;">' + esc(q.cardSub) + '</div>' +
+      '<div style="font-size:11px;color:#94a3b8;margin-top:20px;">Google Maps · ' + esc(b.name) + '</div>' +
+    '</div>';
+  window.print();
+}
+
+function saveLocalHistoryEntry(entry) {
+  if (!entry || !entry.id || !entry.name) return;
+  try {
+    let list = JSON.parse(localStorage.getItem("b2b_v13_history") || "[]");
+    if (!Array.isArray(list)) list = [];
+    list = list.filter(function(x) { return x && x.id !== entry.id && String(x.name || "").toLowerCase() !== String(entry.name || "").toLowerCase(); });
+    list.unshift(entry);
+    localStorage.setItem("b2b_v13_history", JSON.stringify(list.slice(0, 12)));
+  } catch (e) {}
+}
+
+async function loadAndRenderHomeHistory() {
+  const wrap = document.getElementById("homeHistoryWrap");
+  const grid = document.getElementById("homeHistoryGrid");
+  if (!wrap || !grid) return;
+  let items = [];
+  try {
+    const loc = JSON.parse(localStorage.getItem("b2b_v13_history") || "[]");
+    if (Array.isArray(loc)) items = loc.slice();
+  } catch (e) {}
+
+  try {
+    let remote = [];
+    const r1 = await fetch("catalog.json?t=" + Math.floor(Date.now() / 60000));
+    if (r1.ok) {
+      const j1 = await r1.json();
+      if (Array.isArray(j1)) remote = j1;
+    }
+    if (!remote.length) {
+      const r2 = await fetch(GAS_URL + "?action=public_catalog");
+      if (r2.ok) {
+        const j2 = await r2.json();
+        if (j2 && Array.isArray(j2.items)) remote = j2.items;
+      }
+    }
+    const seenIds = new Set(items.map(function(x) { return x.id; }));
+    const seenNames = new Set(items.map(function(x) { return String(x.name || "").toLowerCase() + "|" + String(x.city || "").toLowerCase(); }));
+    remote.forEach(function(it) {
+      if (!it || !it.id || !it.name) return;
+      const nk = String(it.name || "").toLowerCase() + "|" + String(it.city || "").toLowerCase();
+      if (seenIds.has(it.id) || seenNames.has(nk)) return;
+      seenIds.add(it.id); seenNames.add(nk);
+      items.push(it);
+    });
+  } catch (e) {}
+
+  if (!items.length) { wrap.classList.add("hidden"); return; }
+  wrap.classList.remove("hidden");
+  grid.innerHTML = items.slice(0, 8).map(function(it) {
+    const sc = Number(it.score) || 0;
+    const scCls = sc >= 75 ? "pill-green" : (sc >= 50 ? "pill-amber" : "pill-red");
+    const rTxt = it.rating && it.rating !== "N/A" ? ("★ " + String(it.rating).replace("/5.0", "")) : "";
+    return '<button type="button" class="history-card" onclick="openHistoryReport(\'' + esc(it.id) + '\',\'' + esc(it.name) + '\')">' +
+      '<div class="history-card-left">' +
+        logoBadgeHtml(it.logoUrl, it.name, "") +
+        '<div style="min-width:0;flex:1;">' +
+          '<div class="history-name">' + esc(it.name) + '</div>' +
+          '<div class="history-meta">' + esc([it.niche, [it.city, it.country].filter(Boolean).join(", ")].filter(Boolean).join(" · ")) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="history-right">' +
+        (sc > 0 ? ('<span class="pill ' + scCls + '" style="padding:2px 8px;font-size:11.5px;">' + sc + '/100</span>') : '') +
+        (rTxt ? ('<span style="font-size:11.5px;font-weight:700;color:var(--amber-text);">' + esc(rTxt) + '</span>') : '') +
+      '</div>' +
+    '</button>';
+  }).join("");
+}
+
+async function openHistoryReport(fileId, bizName) {
+  if (!fileId) return;
+  showLoader(bizName || "B2B Nexus", "Loading...");
+  try {
+    const r = await fetch(GAS_URL + "?id=" + encodeURIComponent(fileId));
+    const j = await r.json();
+    if (j.status === "success" && j.data) {
+      if (j.data.mode === "startup") {
+        STATE.fileId = fileId; STATE.startupData = j.data;
+        initAdvisorForCurrentContext(); renderStartupAll(); showOnlySection("startupView");
+      } else {
+        openAuditResult(fileId, j.data, true);
+      }
+      return;
+    }
+  } catch (e) {}
+  goHome("audit");
+  showToast("Report unavailable");
 }
 
 function t(k) { return (I18N[STATE.lang] && I18N[STATE.lang][k]) || I18N.ru[k] || k; }
@@ -2008,7 +2571,7 @@ function showOnlySection(id) {
   if (fab) fab.classList.toggle("hidden", id !== "auditView" && id !== "startupView");
 }
 
-function goHome(mode) { if (mode) setHomeMode(mode); showOnlySection("homeView"); }
+function goHome(mode) { if (mode) setHomeMode(mode); showOnlySection("homeView"); loadAndRenderHomeHistory(); }
 function showStartupView() { if (STATE.startupData) showOnlySection("startupView"); else goHome("startup"); }
 
 // AUTOCOMPLETE (with logo + full address)
@@ -2165,6 +2728,10 @@ function openAuditResult(fileId, rawReport, isCached) {
   }
   window._B2B_SCAN_REG = [];
   window._B2B_SPEC_REG = [];
+  if (fileId && STATE.v10 && STATE.v10.business) {
+    const hb = STATE.v10.business;
+    saveLocalHistoryEntry({ id: fileId, name: hb.name, niche: hb.niche || "", city: hb.city || "", country: hb.country || "", logoUrl: hb.logoUrl || "", rating: hb.rating > 0 ? hb.rating.toFixed(1) : "", score: hb.healthScore || 0 });
+  }
   renderAuditAll(isCached);
   updateBackTrailUI();
   showOnlySection("auditView");
@@ -2185,22 +2752,30 @@ function renderAuditAll(isCached) {
 
   document.getElementById("bizLogoSlot").innerHTML = logoBadgeHtml(b.logoUrl, b.name, "lg");
   document.getElementById("bizTitle").textContent = b.name;
-  document.getElementById("bizSubtitle").textContent = [b.niche, b.website ? b.website.replace(/^https?:\/\/(www\.)?/i, "") : ""].filter(Boolean).join(" · ");
+  const nPill = document.getElementById("bizNichePill");
+  if (b.niche) { nPill.textContent = "🏷️ " + b.niche; nPill.classList.remove("hidden"); } else nPill.classList.add("hidden");
   document.getElementById("bizFullAddr").textContent = b.address ? ("📍 " + b.address) : "";
+
+  const rBadge = document.getElementById("bizRatingBadge");
+  rBadge.textContent = b.rating > 0 ? ("★ " + b.rating.toFixed(1) + " (" + b.reviewCount + ")") : "★ —";
+  rBadge.className = "pill " + (b.rating >= 4.4 ? "pill-green" : (b.rating >= 3.7 ? "pill-amber" : (b.rating > 0 ? "pill-red" : "")));
+
+  const sBadge = document.getElementById("bizScoreBadge");
+  const scVal = Number(b.healthScore) || 0;
+  sBadge.textContent = t("lbl_score") + ": " + scVal + " / 100";
+  sBadge.className = "pill " + (scVal >= 75 ? "pill-green" : (scVal >= 50 ? "pill-amber" : "pill-red"));
+
   const cRow = document.getElementById("bizContactsRow");
   const cItems = [];
+  if (b.website) cItems.push('<a class="biz-meta-item" href="' + esc(b.website) + '" target="_blank" rel="noopener">🌐 ' + esc(b.website.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")) + ' ↗</a>');
   if (b.phone) cItems.push('<a class="biz-meta-item" href="tel:' + esc(b.phone.replace(/[^+\d]/g, "")) + '">📞 ' + esc(b.phone) + '</a>');
   if (b.email) cItems.push('<a class="biz-meta-item" href="mailto:' + esc(b.email) + '">✉️ ' + esc(b.email) + '</a>');
-  if (b.website) cItems.push('<a class="biz-meta-item" href="' + esc(b.website) + '" target="_blank" rel="noopener">🌐 ' + esc(b.website.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")) + ' ↗</a>');
-  if (cItems.length) { cRow.innerHTML = cItems.join(""); cRow.classList.remove("hidden"); } else cRow.classList.add("hidden");
-
-  const hRow = document.getElementById("bizHoursRow");
   if (b.hours) {
     const isGhost = Boolean(v.osint && v.osint.hoursAudit && v.osint.hoursAudit.isGhostMode);
     const cleanHrs = humanizeHoursClient(b.hours);
-    hRow.innerHTML = '<span class="biz-hours-line' + (isGhost ? ' ghost' : '') + '">🕒 <span>' + esc(t("hdr_hours_lbl")) + ':</span> ' + esc(cleanHrs) + '</span>';
-    hRow.classList.remove("hidden");
-  } else hRow.classList.add("hidden");
+    cItems.push('<span class="biz-hours-line' + (isGhost ? ' ghost' : '') + '" style="margin-top:0;">🕒 ' + esc(cleanHrs) + '</span>');
+  }
+  if (cItems.length) { cRow.innerHTML = cItems.join(""); cRow.classList.remove("hidden"); } else cRow.classList.add("hidden");
 
   const sRow = document.getElementById("bizSocialsRow");
   const socList = Array.isArray(b.socials) ? b.socials.filter(function(s) { return s && s.url && s.label; }) : [];
@@ -2212,8 +2787,6 @@ function renderAuditAll(isCached) {
     }).join("");
     sRow.classList.remove("hidden");
   } else sRow.classList.add("hidden");
-  document.getElementById("bizRatingBadge").textContent = b.rating > 0 ? ("★ " + b.rating.toFixed(1) + " (" + b.reviewCount + ")") : "★ —";
-  document.getElementById("bizScoreBadge").textContent = t("lbl_score") + ": " + b.healthScore + " / 100";
   const cb = document.getElementById("bizCacheBadge");
   if (isCached) { cb.textContent = "⚡ Cache"; cb.classList.remove("hidden"); } else cb.classList.add("hidden");
 
@@ -2253,6 +2826,7 @@ function renderAuditAll(isCached) {
   } else rw.classList.add("hidden");
 
   renderDeep360Panel(v);
+  renderQrStandCard(v);
   renderPlanSidebar();
   renderPlanDetail();
   renderCompetitorsTab();
@@ -2510,7 +3084,7 @@ function renderDeep360Panel(v) {
   const rows = [];
   if (os.registry && (os.registry.legalForm || os.registry.registryId)) {
     const regDom = os.registry.sourceUrl ? os.registry.sourceUrl.replace(/^https?:\/\/(www\.)?/i, "").split("/")[0] : "";
-    rows.push('<div class="osint-row"><span class="osint-k">' + esc(t("osint_reg")) + '</span><span class="osint-v"><strong>' +
+    rows.push('<div class="osint-row"><span class="osint-k">' + esc(t("osint_reg")) + '<button type="button" class="help-q" onclick="showHelpTip(\'reg\')">?</button></span><span class="osint-v"><strong>' +
       esc(os.registry.legalForm || "—") + (os.registry.registryId ? (' · ' + esc(os.registry.registryId)) : '') + '</strong>' +
       (os.registry.personalLiabilityRisk ? (' <span class="pill pill-red" style="padding:2px 8px;font-size:11px;">' + esc(t("osint_personal_liab")) + '</span>') : '') +
       (os.registry.sourceUrl ? (' · <a href="' + esc(os.registry.sourceUrl) + '" target="_blank" rel="noopener">' + esc(regDom) + ' ↗</a>') : '') +
@@ -2519,14 +3093,14 @@ function renderDeep360Panel(v) {
   if (os.dns && os.dns.checked) {
     const spfCls = os.dns.hasSpf ? "pill-green" : "pill-red";
     const dmarcCls = os.dns.hasDmarc ? "pill-green" : "pill-red";
-    rows.push('<div class="osint-row"><span class="osint-k">' + esc(t("osint_dns")) + '</span><span class="osint-v">' +
+    rows.push('<div class="osint-row"><span class="osint-k">' + esc(t("osint_dns")) + '<button type="button" class="help-q" onclick="showHelpTip(\'dns\')">?</button></span><span class="osint-v">' +
       '<span class="pill ' + spfCls + '" style="padding:2px 8px;font-size:11.5px;margin-right:4px;">SPF: ' + (os.dns.hasSpf ? "OK" : "NO") + '</span>' +
       '<span class="pill ' + dmarcCls + '" style="padding:2px 8px;font-size:11.5px;margin-right:4px;">DMARC: ' + (os.dns.hasDmarc ? "OK" : "NO") + '</span>' +
       (os.dns.mailProvider ? ('<span style="font-size:12.5px;color:var(--text-muted);">' + esc(os.dns.mailProvider) + '</span>') : '') +
       '</span></div>');
   }
   if (b.website && !b.isNetwork) {
-    rows.push('<div class="osint-row"><span class="osint-k">' + esc(t("osint_speed")) + '</span><span class="osint-v" id="osintPsiSlot">' + buildPsiDisplayHtml(v) + '</span></div>');
+    rows.push('<div class="osint-row"><span class="osint-k">' + esc(t("osint_speed")) + '<button type="button" class="help-q" onclick="showHelpTip(\'speed\')">?</button></span><span class="osint-v" id="osintPsiSlot">' + buildPsiDisplayHtml(v) + '</span></div>');
   }
   if (os.hoursAudit && os.hoursAudit.hasData) {
     const hCls = os.hoursAudit.isGhostMode ? "pill-red" : "pill-green";
@@ -2588,6 +3162,17 @@ function renderPlanSidebar() {
       '<span class="step-nav-left"><span>' + st.id + '.</span><span class="step-nav-text">' + esc(st.title) + '</span></span>' +
       '<span class="dot ' + dotCls + '" style="margin-top:0;"></span></button>';
   }).join("");
+  const pCard = document.getElementById("planProgressCard");
+  if (pCard && steps.length) {
+    const doneCnt = steps.filter(function(s) { return Boolean(STATE.solvedSteps[s.id]); }).length;
+    const pct = Math.round((doneCnt / steps.length) * 100);
+    const potFmt = (STATE.v10 && STATE.v10.diagnosis && STATE.v10.diagnosis.potential && STATE.v10.diagnosis.potential.formatted) || "";
+    pCard.classList.remove("hidden");
+    pCard.innerHTML =
+      '<div style="font-size:14px;font-weight:800;">🎓 ' + esc(t("plan_prog_lbl")) + ' <span style="color:var(--accent-text);">' + doneCnt + ' ' + esc(t("plan_prog_of")) + ' ' + steps.length + ' ' + esc(t("plan_prog_steps")) + '</span></div>' +
+      '<div class="plan-prog-track"><div class="plan-prog-fill" style="width:' + Math.max(4, pct) + '%;"></div></div>' +
+      (potFmt ? ('<span class="pill pill-green" style="font-size:12.5px;">' + esc(t("plan_prog_pot")) + ' ' + esc(potFmt) + '</span>') : '');
+  } else if (pCard) { pCard.classList.add("hidden"); }
 }
 
 function selectPlanStep(idx) { STATE.activeStepIdx = idx; renderPlanSidebar(); renderPlanDetail(); }
@@ -2674,15 +3259,31 @@ function renderSpecialistBlock(taskText, specs, isPrimary, city) {
       '<div class="ready-text-body">' + esc(taskText) + '</div></div>';
   }
   if (list.length) {
-    const curBizName = (STATE.v10 && STATE.v10.business && STATE.v10.business.name) || (STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "";
-    const curCountry = (STATE.v10 && STATE.v10.business && STATE.v10.business.country) || (STATE.startupData && STATE.startupData.location && STATE.startupData.location.country) || "";
-    const curStepTitle = (STATE.v10 && STATE.v10.plan && STATE.v10.plan[STATE.activeStepIdx] && STATE.v10.plan[STATE.activeStepIdx].title) || (STATE.startupData && STATE.startupData.steps && STATE.startupData.steps[STATE.activeStIdx] && STATE.startupData.steps[STATE.activeStIdx].title) || "";
+    const isAud = !document.getElementById("auditView").classList.contains("hidden");
+    const curStepObj = isAud
+      ? (STATE.v10 && STATE.v10.plan && STATE.v10.plan[STATE.activeStepIdx])
+      : (STATE.startupData && STATE.startupData.steps && STATE.startupData.steps[STATE.activeStIdx]);
+    const curBizName = isAud
+      ? ((STATE.v10 && STATE.v10.business && STATE.v10.business.name) || "")
+      : ((STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "");
+    const curCountry = isAud
+      ? ((STATE.v10 && STATE.v10.business && STATE.v10.business.country) || "")
+      : ((STATE.startupData && STATE.startupData.location && STATE.startupData.location.country) || "");
+    const curStepTitle = (curStepObj && curStepObj.title) || "";
     h += '<div class="spec-grid">' + list.map(function(sp) {
       const fullAddr = sp.address || [sp.country, sp.city || city].filter(Boolean).join(", ");
-      const mIdx = regSpecialistItem({ sp: sp, taskText: taskText || "", bizName: curBizName, city: sp.city || city || "", stepTitle: curStepTitle });
+      const roleLbl = getSpecRoleLabel(sp.role);
+      const mIdx = regSpecialistItem({
+        sp: sp, taskText: taskText || "", bizName: curBizName,
+        city: sp.city || city || "", country: sp.country || curCountry,
+        stepTitle: curStepTitle, why: (curStepObj && curStepObj.why) || "",
+        diySteps: (curStepObj && curStepObj.diySteps) || [],
+        budgetLabel: (curStepObj && (curStepObj.budgetFormatted || curStepObj.costLabel)) || "",
+        timeLabel: (curStepObj && curStepObj.timeLabel) || ""
+      });
       const sIdx = regScanEntity({ name: sp.name, city: sp.city || city || "", country: sp.country || curCountry, website: sp.website || "" });
       return '<div class="spec-card"><div class="spec-head">' + logoBadgeHtml(sp.logoUrl, sp.name, "") +
-        '<div style="min-width:0;flex:1;"><div class="spec-name">' + esc(sp.name) + '</div>' +
+        '<div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><div class="spec-name">' + esc(sp.name) + '</div>' + (roleLbl ? ('<span class="role-badge">' + esc(roleLbl) + '</span>') : '') + '</div>' +
         (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
         (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ' + esc(sp.email)) : '') + '</div>') : '') +
         '</div></div><div class="spec-actions">' +
@@ -2780,7 +3381,7 @@ function renderCompetitorsTab() {
     return '<div class="neighbor-item">' +
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
       '<div class="peer-left">' + logoBadgeHtml(n.logoUrl, n.name, "sm") +
-      '<div><strong>' + esc(n.name) + '</strong> <span style="color:var(--text-muted);font-size:13px;">· ' + (n.distanceM || 200) + ' m</span>' +
+      '<div><strong>' + esc(n.name) + '</strong> <span style="color:var(--text-muted);font-size:13px;">· ' + (n.distanceM || 200) + ' m</span>' + (n.type ? (' <span class="role-badge">' + esc(n.type) + '</span>') : '') +
       (n.address ? ('<div class="addr-line">📍 ' + esc(n.address) + '</div>') : '') + '</div></div>' +
       '<div class="peer-actions"><button class="btn btn-soft btn-sm" onclick="document.getElementById(\'nbIdea_' + idx + '\').classList.toggle(\'hidden\')">' + esc(t("btn_partner_idea")) + '</button>' +
       '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + regScanEntity({ name: n.name, city: b.city || "", country: b.country || "", website: n.website || "" }) + ')">' + esc(t("btn_scan_short")) + '</button></div></div>' +
@@ -2919,10 +3520,11 @@ function renderStartupAll() {
       const fullAddr = sp.address || [sp.country, sp.city].filter(Boolean).join(", ");
       const stCity = (d.location && d.location.city) || "";
       const stCountry = (d.location && d.location.country) || "";
-      const mIdx = regSpecialistItem({ sp: sp, taskText: "Startup launch inquiry (" + (d.niche || "") + ", " + [stCity, stCountry].filter(Boolean).join(", ") + ")", bizName: d.headline || d.niche || "Startup", city: sp.city || stCity, stepTitle: d.niche || "Startup" });
+      const roleLbl = getSpecRoleLabel(sp.role);
+      const mIdx = regSpecialistItem({ sp: sp, taskText: d.summary || ("Startup launch inquiry (" + (d.niche || "") + ")"), bizName: d.headline || d.niche || "Startup", city: sp.city || stCity, country: sp.country || stCountry, stepTitle: d.niche || "Startup", budgetLabel: d.budgetInput || "", diySteps: (d.steps || []).slice(0, 3).map(function(s) { return s.title; }) });
       const sIdx = regScanEntity({ name: sp.name, city: sp.city || stCity, country: sp.country || stCountry, website: sp.website || "" });
       return '<div class="spec-card"><div class="spec-head">' + logoBadgeHtml(sp.logoUrl, sp.name, "") +
-        '<div style="min-width:0;flex:1;"><div class="spec-name">' + esc(sp.name) + '</div>' +
+        '<div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><div class="spec-name">' + esc(sp.name) + '</div>' + (roleLbl ? ('<span class="role-badge">' + esc(roleLbl) + '</span>') : '') + '</div>' +
         (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
         (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ' + esc(sp.email)) : '') + '</div>') : '') +
         '</div></div><div class="spec-actions">' +
@@ -3064,15 +3666,23 @@ function renderMarketingTab() {
   const top10Badge = serp.targetRanksInTop10
     ? '<span class="pill pill-green">' + esc(t("mkt_in_top10").replace("{pos}", serp.targetRankPos)) + '</span>'
     : '<span class="pill pill-red">' + esc(t("mkt_not_top10")) + '</span>';
-  html += '<div class="card"><div class="mkt-section-head"><h3 class="mkt-section-title">' + esc(t("mkt_serp_hdr")) + '</h3>' + top10Badge + '</div>' +
+  html += '<div class="card"><div class="mkt-section-head"><h3 class="mkt-section-title">' + esc(t("mkt_serp_hdr")) + '<button type="button" class="help-q" onclick="showHelpTip(\'serp\')">?</button></h3>' + top10Badge + '</div>' +
     (serp.query ? ('<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Google: <strong>«' + esc(serp.query) + '»</strong></div>') : '') +
     ((serp.topOrganic && serp.topOrganic.length) ? serp.topOrganic.map(function(o) {
+      const curNiche = (STATE.v10 && STATE.v10.business && STATE.v10.business.niche) || "";
+      const oLogo = o.logoUrl || (o.domain ? ("https://www.google.com/s2/favicons?sz=128&domain=" + encodeURIComponent(o.domain)) : "");
+      const rolePill = o.isTarget
+        ? ('<span class="role-badge you">' + esc(t("serp_you")) + '</span>')
+        : (o.isDirectory
+          ? ('<span class="role-badge dir">' + esc(t("serp_dir")) + '</span>')
+          : ('<span class="role-badge comp">' + esc(t("serp_comp")) + (curNiche ? (' · ' + esc(curNiche.slice(0, 22))) : '') + '</span>'));
       const scanBtn = (!o.isDirectory && !o.isTarget)
         ? ('<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + regScanEntity({ name: String(o.title || o.domain).split(/[|\-–—»]/)[0].trim() || o.domain, city: (STATE.v10 && STATE.v10.business && STATE.v10.business.city) || "", country: (STATE.v10 && STATE.v10.business && STATE.v10.business.country) || "", website: o.url || "" }) + ')">' + esc(t("btn_scan_short")) + '</button>')
         : '';
       return '<div class="serp-row"><span class="serp-pos' + (o.isTarget ? ' is-you' : '') + '">' + o.pos + '</span>' +
+        logoBadgeHtml(oLogo, o.title || o.domain, "sm") +
         '<div style="min-width:0;flex:1;"><div><a href="' + esc(o.url) + '" target="_blank" rel="noopener" style="font-weight:700;">' + esc(o.title) + '</a></div>' +
-        '<div style="font-size:12px;color:var(--text-muted);">' + esc(o.domain) + (o.isDirectory ? ' · directory' : '') + '</div></div>' + scanBtn + '</div>';
+        '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:12px;color:var(--text-muted);"><span>' + esc(o.domain) + '</span>' + rolePill + '</div></div>' + scanBtn + '</div>';
     }).join("") : '<div style="font-size:13px;color:var(--text-muted);">—</div>');
   if (serp.relatedSearches && serp.relatedSearches.length) {
     html += '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bg);">' +
@@ -3082,7 +3692,7 @@ function renderMarketingTab() {
 
   // Right: Ready SEO Meta Tags + Local SEO Checklist
   const metaCopyBlob = "Title: " + (meta.titleTag || "") + "\nDescription: " + (meta.metaDescription || "") + "\nH1: " + (meta.h1 || "");
-  html += '<div class="card"><div class="mkt-section-head"><h3 class="mkt-section-title">' + esc(t("mkt_meta_hdr")) + '</h3>' +
+  html += '<div class="card"><div class="mkt-section-head"><h3 class="mkt-section-title">' + esc(t("mkt_meta_hdr")) + '<button type="button" class="help-q" onclick="showHelpTip(\'meta\')">?</button></h3>' +
     '<button class="btn btn-outline btn-sm" onclick="copyText(this.getAttribute(\'data-copy\'))" data-copy="' + esc(metaCopyBlob) + '">' + esc(t("btn_copy")) + '</button></div>' +
     '<div class="ad-card" style="margin-bottom:12px;">' +
       '<div style="font-size:11.5px;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Title</div>' +
@@ -3130,7 +3740,7 @@ function renderMarketingTab() {
       (ad.callout ? ('<div style="font-size:12px;color:var(--accent-text);font-weight:700;">✓ ' + esc(ad.callout) + '</div>') : '') + '</div>';
   }).join("");
   if (gads.negativeKeywords && gads.negativeKeywords.length) {
-    html += '<div style="margin-top:10px;"><div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">' + esc(t("mkt_neg_kw")) + '</div>' +
+    html += '<div style="margin-top:10px;"><div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">' + esc(t("mkt_neg_kw")) + '<button type="button" class="help-q" onclick="showHelpTip(\'negkw\')">?</button></div>' +
       gads.negativeKeywords.map(function(nw) { return '<span class="neg-chip">-' + esc(nw) + '</span>'; }).join("") + '</div>';
   }
   html += '</div>';
@@ -3152,18 +3762,26 @@ function renderMarketingTab() {
   }).join("");
   html += '</div></div>';
 
-  // 4. 30-Day Content Calendar
+  // 4. 30-Day Content Calendar (Plain-Language Textbook Cards)
   if (pk.contentPlan && pk.contentPlan.length) {
     html += '<div class="mkt-section"><h3 class="mkt-section-title" style="margin-bottom:12px;">' + esc(t("mkt_content_hdr")) + '</h3><div class="week-grid">' +
       pk.contentPlan.map(function(wk, wi) {
-        return '<div class="week-card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
-          '<span class="pill pill-green" style="padding:2px 9px;font-size:12px;">' + esc(t("mkt_week")) + ' ' + (wk.week || (wi + 1)) + '</span>' +
-          '<strong style="font-size:14px;">' + esc(wk.theme || "") + '</strong></div>' +
+        return '<div class="week-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+          '<span class="pill pill-green" style="padding:2px 10px;font-size:12px;">' + esc(t("mkt_week")) + ' ' + (wk.week || (wi + 1)) + '</span>' +
+          '<strong style="font-size:14.5px;color:var(--text);">' + esc(wk.theme || "") + '</strong></div>' +
           (wk.posts || []).map(function(p) {
-            return '<div class="week-post"><div style="margin-bottom:3px;"><span class="flag-chip info">' + esc(p.channel || "Post") + '</span>' +
-              (p.format ? ('<span class="flag-chip">' + esc(p.format) + '</span>') : '') + '</div>' +
-              '<div style="font-weight:700;color:var(--text);">' + esc(p.title || "") + '</div>' +
-              (p.hook ? ('<div style="font-size:12.5px;color:var(--accent-text);margin-top:2px;">«' + esc(p.hook) + '»</div>') : '') + '</div>';
+            const capTxt = p.readyCaption || p.hook || "";
+            return '<div class="cp-post-card">' +
+              '<div class="cp-top-pills">' +
+                (p.dayLabel ? ('<span class="role-badge you">🗓️ ' + esc(p.dayLabel) + '</span>') : '') +
+                '<span class="flag-chip info">' + esc(p.channel || "Post") + '</span>' +
+                (p.format ? ('<span class="flag-chip">' + esc(p.format) + '</span>') : '') +
+              '</div>' +
+              '<div class="cp-title">' + esc(p.title || "") + '</div>' +
+              (p.whatToShoot ? ('<div class="cp-detail"><b>' + esc(t("cp_shoot")) + '</b> ' + esc(p.whatToShoot) + '</div>') : '') +
+              (capTxt ? ('<div class="cp-caption-box"><div class="cp-caption-head"><span>' + esc(t("cp_caption")) + '</span><button type="button" class="psi-btn" onclick="copyText(this.getAttribute(\'data-copy\'))" data-copy="' + esc(capTxt) + '">' + esc(t("btn_copy")) + '</button></div><div>' + esc(capTxt) + '</div></div>') : '') +
+              (p.whyItWorks ? ('<div class="cp-why"><b>' + esc(t("cp_why")) + '</b> ' + esc(p.whyItWorks) + '</div>') : '') +
+            '</div>';
           }).join("") + '</div>';
       }).join("") + '</div></div>';
   }
@@ -3360,7 +3978,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v12.3 Pro",
+  openModal("Панель владельца B2B Nexus v13.0 Pro",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">' +
@@ -3404,7 +4022,9 @@ async function adminSaveKeys() {
       }
     } catch (e) {}
     goHome("audit");
+    return;
   }
+  loadAndRenderHomeHistory();
 })();
 </script>
 </body>

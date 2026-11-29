@@ -1,5 +1,19 @@
 [
   {
+    "id": "1__-TBgQeTJbM5JTfGq6LO0QG5-Z3ub05",
+    "name": "Rübo-Gas",
+    "niche": "газовый магазин",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Sommerdeich 41",
+    "website": "https://www.ruebo-gas.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=ruebo-gas.de",
+    "rating": "4.8/5.0",
+    "score": 68,
+    "schemaVersion": "12.2",
+    "createdAt": "2026-11-29T11:02:41.930Z"
+  },
+  {
     "id": "1nxsOKAq_FX5e94ltnkMhRSpe3Js5idul",
     "name": "Andris-IT Systemhaus",
     "niche": "Компьютерный магазин",
@@ -685,20 +699,5 @@
     "modelsUsed": 8,
     "schemaVersion": "8.8.9",
     "createdAt": "2026-11-27T08:57:59.854Z"
-  },
-  {
-    "id": "10Js_5LccRIyrvH1Rnt0okyavHzo3W9Ik",
-    "name": "Нова пошта",
-    "niche": "Курьерская доставка и логистика",
-    "country": "Украина",
-    "city": "Красноград",
-    "street": "вулиця Шиндлера 90",
-    "website": "https://novaposhta.ua/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=novaposhta.ua",
-    "rating": "4.1/5.0",
-    "score": 75,
-    "modelsUsed": 8,
-    "schemaVersion": "8.8.9",
-    "createdAt": "2026-11-27T08:51:07.490Z"
   }
 ]

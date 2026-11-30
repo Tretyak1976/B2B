@@ -1,5 +1,19 @@
 [
   {
+    "id": "1h3ugAwXK3CJYCi5o3A2uDkvlz1ll9SPK",
+    "name": "eoc. Elefanten Oberstadt Centrum",
+    "niche": "Торговый центр",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Hoffmannallee 53",
+    "website": "http://www.eoc-kleve.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=eoc-kleve.de",
+    "rating": "4.3/5.0",
+    "score": 68,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-30T08:28:30.275Z"
+  },
+  {
     "id": "19RFqn4na-1ESiUGg2WY3v-7qHuOqGzYl",
     "name": "Ipsen International GmbH",
     "niche": "Отопление и сантехника",
@@ -684,19 +698,5 @@
     "score": 62,
     "schemaVersion": "10.4",
     "createdAt": "2026-11-28T08:12:57.948Z"
-  },
-  {
-    "id": "1R2sd5MlDroinfdYQfg_t8Rt3NS7Hvt51",
-    "name": "Restaurant universitaire La Roche d'Argent",
-    "niche": "Студенческий столовая",
-    "country": "Франция",
-    "city": "Poitiers",
-    "address": "Франция, Poitiers, 1 Rue Roche-d'Argent",
-    "website": "http://www.crous-poitiers.fr/restaurant/r-u-roche-dargent/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=crous-poitiers.fr",
-    "rating": "4.1/5.0",
-    "score": 68,
-    "schemaVersion": "10.4",
-    "createdAt": "2026-11-28T08:04:06.017Z"
   }
 ]

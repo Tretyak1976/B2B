@@ -777,13 +777,40 @@ button, input, select { font-family: inherit; }
   .how3-grid, .history-grid, .qr-stand-card { grid-template-columns: 1fr; }
   .qr-preview-box { max-width: 220px; margin: 0 auto; }
 }
+
+/* ===== v13.1 PRO: TOP-LEFT BUILD BADGE, GLOBAL SEARCH CARDS & RFP LANG SWITCHER ===== */
+.build-ver-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 7px; margin-left: 4px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em;
+  background: var(--accent-soft); color: var(--accent-text);
+  border: 1px solid var(--accent-border); vertical-align: middle;
+  -webkit-text-fill-color: var(--accent-text);
+}
+.ac-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ac-niche-chip {
+  display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+  background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 700;
+  border: 1px solid var(--border);
+}
+.rfp-lang-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 9px;
+  padding: 8px 11px; margin-bottom: 12px; font-size: 12.5px; color: #0369a1;
+}
+.rfp-lang-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.rfp-lang-btn {
+  padding: 3px 8px; border-radius: 7px; border: 1px solid #bae6fd; background: #ffffff;
+  color: #0369a1; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.rfp-lang-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
 </style>
 </head>
 <body>
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v13.0 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v13.1 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -812,7 +839,7 @@ button, input, select { font-family: inherit; }
         </svg>
       </span>
       <span class="brand-text-wrap">
-        <span class="brand-word">B2B <span>NEXUS</span></span>
+        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v13.1</span></span>
         <span class="brand-sub">Global Business Compass</span>
       </span>
     </div>
@@ -2124,72 +2151,168 @@ function inferLetterLang(countryCode, countryStr, cityStr) {
   return "en";
 }
 
+function getCountryForLetter(cc, fallbackCountry, lCode) {
+  const code = String(cc || "").toUpperCase();
+  const map = {
+    DE: { de: "Deutschland", en: "Germany", nl: "Duitsland", fr: "Allemagne", uk: "Німеччина", ru: "Германия", pl: "Niemcy", es: "Alemania" },
+    AT: { de: "Österreich", en: "Austria", nl: "Oostenrijk", fr: "Autriche", uk: "Австрія", ru: "Австрия", pl: "Austria", es: "Austria" },
+    CH: { de: "Schweiz", en: "Switzerland", nl: "Zwitserland", fr: "Suisse", uk: "Швейцарія", ru: "Швейцария", pl: "Szwajcaria", es: "Suiza" },
+    NL: { de: "Niederlande", en: "Netherlands", nl: "Nederland", fr: "Pays-Bas", uk: "Нідерланди", ru: "Нидерланды", pl: "Holandia", es: "Países Bajos" },
+    BE: { de: "Belgien", en: "Belgium", nl: "België", fr: "Belgique", uk: "Бельгія", ru: "Бельгия", pl: "Belgia", es: "Bélgica" },
+    FR: { de: "Frankreich", en: "France", nl: "Frankrijk", fr: "France", uk: "Франція", ru: "Франция", pl: "Francja", es: "Francia" },
+    UA: { de: "Ukraine", en: "Ukraine", nl: "Oekraïne", fr: "Ukraine", uk: "Україна", ru: "Украина", pl: "Ukraina", es: "Ucrania" },
+    PL: { de: "Polen", en: "Poland", nl: "Polen", fr: "Pologne", uk: "Польща", ru: "Польша", pl: "Polska", es: "Polonia" },
+    ES: { de: "Spanien", en: "Spain", nl: "Spanje", fr: "Espagne", uk: "Іспанія", ru: "Испания", pl: "Hiszpania", es: "España" },
+    CL: { de: "Chile", en: "Chile", nl: "Chili", fr: "Chili", uk: "Чилі", ru: "Чили", pl: "Chile", es: "Chile" },
+    US: { de: "USA", en: "USA", nl: "VS", fr: "États-Unis", uk: "США", ru: "США", pl: "USA", es: "EE. UU." },
+    GB: { de: "Großbritannien", en: "United Kingdom", nl: "Verenigd Koninkrijk", fr: "Royaume-Uni", uk: "Велика Британія", ru: "Великобритания", pl: "Wielka Brytania", es: "Reino Unido" }
+  };
+  if (code && map[code] && map[code][lCode]) return map[code][lCode];
+  return /[а-яёіїєґ]/i.test(String(fallbackCountry || "")) && lCode !== "ru" && lCode !== "uk" ? code : String(fallbackCountry || "");
+}
+
+function getNativeRoleScope(role, lCode) {
+  const r = String(role || "ops").toLowerCase();
+  const dict = {
+    de: {
+      web: { title: "Website-Optimierung & Online-Auftritt", bullets: ["Technische & mobile Optimierung der Website (Ladezeit, Nutzerführung)", "Rechtssichere Struktur inkl. Impressum, Datenschutz & Cookie-Banner", "Klare Kontakt- bzw. Online-Terminbuchungsfunktion für lokale Kunden"] },
+      ads: { title: "Lokale Kundengewinnung (Google Ads, SEO & Maps)", bullets: ["Optimierung des Google-Unternehmensprofils & lokaler Sichtbarkeit", "Aufbau und Betreuung gezielter lokaler Google- / Social-Media-Kampagnen", "Klare Erfolgsmessung für Anfragen und Anrufe"] },
+      it: { title: "IT-Infrastruktur, E-Mail-Sicherheit & Digitalisierung", bullets: ["Prüfung & Absicherung der geschäftlichen E-Mail- und Domain-Konfiguration", "Unterstützung bei zuverlässigen digitalen Abläufen und Systemintegration", "Kurze technische Bestandsaufnahme und konkrete Umsetzungsempfehlung"] },
+      legal: { title: "Steuerliche & rechtliche Beratung für unser Unternehmen", bullets: ["Prüfung der passenden Rechtsform, Haftungsfragen und Pflichtangaben", "Laufende steuerliche Begleitung sowie rechtssichere Vertrags- und Compliance-Prüfung", "Kurzes Erstgespräch zur Einschätzung von Aufwand und Kosten"] },
+      ops: { title: "Projektunterstützung & Umsetzung", bullets: ["Praxisnahe Beratung zur konkreten Umsetzung im Tagesgeschäft", "Einschätzung zu Zeitplan, Ablauf und Kostenrahmen"] }
+    },
+    nl: {
+      web: { title: "Website-optimalisatie & online presentatie", bullets: ["Snelle, mobielvriendelijke website-structuur", "Duidelijke contact- en offerteaanvraag voor lokale klanten", "Technische en AVG-conforme basisinrichting"] },
+      ads: { title: "Lokale marketing (Google Ads, SEO & Google Maps)", bullets: ["Verbetering van lokale vindbaarheid in Google", "Opzetten van gerichte lokale advertentiecampagnes", "Meetbare aanvragen en telefoontjes"] },
+      it: { title: "IT-ondersteuning & digitale processen", bullets: ["Controle van zakelijke e-mailbeveiliging en systemen", "Praktisch advies voor stabiele IT-oplossingen"] },
+      legal: { title: "Fiscale & juridische begeleiding", bullets: ["Advies over rechtsvorm, administratie en regelgeving", "Kennismakingsgesprek voor een kostenindicatie"] },
+      ops: { title: "Projectondersteuning & uitvoering", bullets: ["Praktische begeleiding en planning van het traject", "Indicatie van doorlooptijd en kosten"] }
+    },
+    fr: {
+      web: { title: "Création / optimisation de site web", bullets: ["Optimisation mobile, vitesse et clarté de l'offre", "Conformité RGPD, mentions légales et formulaire de contact", "Accompagnement pour convertir les visiteurs locaux"] },
+      ads: { title: "Acquisition locale (SEO, Google Ads & Réseaux sociaux)", bullets: ["Optimisation de la fiche Google et du référencement local", "Mise en place de campagnes locales ciblées", "Suivi clair des demandes clients"] },
+      it: { title: "Support informatique & sécurité e-mail", bullets: ["Vérification de la sécurité des e-mails et outils numériques", "Conseil pratique pour fiabiliser notre environnement IT"] },
+      legal: { title: "Accompagnement comptable & juridique", bullets: ["Conseil sur la structure juridique, fiscalité et conformité", "Premier échange pour estimer l'accompagnement"] },
+      ops: { title: "Accompagnement projet", bullets: ["Cadrage concret des actions à mener", "Estimation des délais et du budget"] }
+    },
+    uk: {
+      web: { title: "Розробка / оптимізація сайту", bullets: ["Швидка мобільна версія та зрозуміла структура сайту", "Форма заявки / онлайн-запису для локальних клієнтів", "Технічна та правова база сайту"] },
+      ads: { title: "Локальне просування (Google Maps, SEO та реклама)", bullets: ["Оптимізація профілю Google та локального пошуку", "Запуск цільових рекламних кампаній у місті", "Прозорий облік звернень клієнтів"] },
+      it: { title: "IT-підтримка та налаштування систем", bullets: ["Перевірка безпеки пошти, домену та робочих інструментів", "Практичний план впровадження без простоїв"] },
+      legal: { title: "Бухгалтерський та юридичний супровід", bullets: ["Консультація щодо форми ведення бізнесу, податків і документів", "Попередня оцінка вартості супроводу"] },
+      ops: { title: "Підтримка реалізації проєкту", bullets: ["Чіткий план робіт, терміни та оцінка бюджету"] }
+    },
+    ru: {
+      web: { title: "Разработка и оптимизация сайта", bullets: ["Быстрая мобильная версия и понятная структура для клиентов", "Удобная форма заявки или онлайн-записи", "Корректные юридические страницы и базовая SEO-настройка"] },
+      ads: { title: "Привлечение локальных клиентов (Google Maps, SEO, реклама)", bullets: ["Усиление видимости в Google и Google Maps по городу", "Настройка целевой рекламы без слива бюджета", "Прозрачный учёт заявок и звонков"] },
+      it: { title: "IT-поддержка, почта и цифровые процессы", bullets: ["Проверка и защита корпоративной почты и систем", "Понятный план внедрения и сопровождения"] },
+      legal: { title: "Налоговое и юридическое сопровождение", bullets: ["Консультация по правовой форме, рискам и отчётности", "Оценка стоимости и сроков сопровождения"] },
+      ops: { title: "Помощь в реализации задачи", bullets: ["Конкретный план работ, ориентир по срокам и бюджету"] }
+    },
+    en: {
+      web: { title: "Website Optimization & Online Presence", bullets: ["Fast, mobile-friendly website structure and clear offer", "Lead capture / online booking flow for local customers", "Clean technical and legal compliance setup"] },
+      ads: { title: "Local Customer Acquisition (Google Maps, SEO & Ads)", bullets: ["Google Business Profile & local search visibility optimization", "Targeted local Google / Meta ad campaign setup", "Clear tracking of calls and customer inquiries"] },
+      it: { title: "IT Support, Email Security & Digital Systems", bullets: ["Audit and hardening of business email and domain setup", "Reliable practical implementation plan"] },
+      legal: { title: "Tax, Accounting & Legal Consultation", bullets: ["Guidance on business structure, compliance, and taxes", "Brief introductory call to estimate scope and fees"] },
+      ops: { title: "Project Support & Implementation", bullets: ["Clear scope, practical timeline, and cost estimate"] }
+    }
+  };
+  const pack = dict[lCode] || dict.en;
+  return pack[r] || pack.ops;
+}
+
 function buildProfessionalInquiry(opts) {
   const sp = opts.sp || {};
   const spName = sp.name || "Team";
-  const lCode = inferLetterLang(opts.countryCode, opts.country, opts.city);
-  const langLabelMap = { de: "Deutsch", nl: "Nederlands", fr: "Français", uk: "Українська", pl: "Polski", es: "Español", en: "English" };
-  const bizName = opts.bizName || "Unser Unternehmen";
-  const loc = [opts.city, opts.country].filter(Boolean).join(", ");
-  const stepTitle = opts.stepTitle || opts.niche || "Digital / Business Projekt";
-  const taskList = Array.isArray(opts.diySteps) ? opts.diySteps.filter(Boolean).slice(0, 4) : [];
-  const scopeSummary = opts.taskText || opts.why || "";
-  const budgetTxt = opts.budgetLabel || "";
-  const timeTxt = opts.timeLabel || "";
+  const lCode = opts.forceLang || inferLetterLang(opts.countryCode, opts.country, opts.city);
+  const langLabelMap = { de: "Deutsch", nl: "Nederlands", fr: "Français", uk: "Українська", ru: "Русский", pl: "Polski", es: "Español", en: "English" };
+  const uiLang2 = String(STATE.lang || "ru").slice(0, 2).toLowerCase();
+  const sameLang = (uiLang2 === lCode);
+  const roleKey = String(sp.role || opts.stepCategory || "ops").toLowerCase();
+  const nativeScope = getNativeRoleScope(roleKey, lCode);
 
-  const bulletBlock = taskList.length
-    ? taskList.map(function(x) { return "- " + x; }).join("\n")
-    : (scopeSummary ? ("- " + scopeSummary) : "");
+  const isStartup = Boolean(opts.isStartup);
+  const cleanNiche = (!sameLang && /[а-яёіїєґ]/i.test(String(opts.niche || "")) && lCode !== "ru" && lCode !== "uk") ? "" : String(opts.niche || "").trim();
+  const startupCompanyMap = {
+    de: cleanNiche ? ("Neugründung (" + cleanNiche + ")") : "Geplante Unternehmensgründung",
+    nl: cleanNiche ? ("Nieuwe onderneming (" + cleanNiche + ")") : "Startende onderneming",
+    fr: cleanNiche ? ("Projet d'entreprise (" + cleanNiche + ")") : "Nouvelle entreprise en création",
+    uk: cleanNiche ? ("Новий бізнес (" + cleanNiche + ")") : "Запуск нового бізнесу",
+    ru: cleanNiche ? ("Новый бизнес (" + cleanNiche + ")") : "Запуск нового бизнеса",
+    en: cleanNiche ? ("New business launch (" + cleanNiche + ")") : "New Business Launch"
+  };
+  const bizName = isStartup ? (startupCompanyMap[lCode] || startupCompanyMap.en) : (opts.bizName || "Our Business");
+  const letterCountry = getCountryForLetter(opts.countryCode, opts.country, lCode);
+  const loc = [opts.city, letterCountry].filter(Boolean).join(", ");
 
+  // CRITICAL: Never leak untranslated Russian/Ukrainian strings into a German/Dutch/French/English email!
+  const hasForeignCyr = function(s) { return (lCode !== "ru" && lCode !== "uk") && /[а-яёіїєґ]/i.test(String(s || "")); };
+  const rawStepTitle = String(opts.stepTitle || "").trim();
+  const stepTitle = (sameLang && rawStepTitle && !opts.useRoleBrief) ? rawStepTitle : (hasForeignCyr(rawStepTitle) || opts.useRoleBrief || !rawStepTitle ? nativeScope.title : rawStepTitle);
+  const rawScope = String(opts.taskText || opts.why || "").trim();
+  const scopeSummary = (sameLang && rawScope && !opts.useRoleBrief) ? rawScope : (hasForeignCyr(rawScope) || opts.useRoleBrief ? "" : rawScope);
+  const rawTasks = Array.isArray(opts.diySteps) ? opts.diySteps.filter(Boolean).slice(0, 4) : [];
+  const taskList = (sameLang && rawTasks.length && !opts.useRoleBrief)
+    ? rawTasks
+    : (rawTasks.length && !opts.useRoleBrief && !rawTasks.some(hasForeignCyr) ? rawTasks : nativeScope.bullets);
+
+  const rawBud = String(opts.budgetLabel || "").trim();
+  const cleanBudNum = rawBud.replace(/^(?:от|від|ab|from)\s+/i, "").trim();
+  const budgetTxt = (cleanBudNum && !hasForeignCyr(cleanBudNum)) ? cleanBudNum : "";
+  const rawTime = String(opts.timeLabel || "").trim();
+  const timeTxt = (sameLang && rawTime && !hasForeignCyr(rawTime)) ? rawTime : "";
+
+  const bulletBlock = taskList.map(function(x) { return "- " + x; }).join("\n");
+  const cleanAddr = (opts.address && !hasForeignCyr(opts.address)) ? opts.address : loc;
   const companyLines = [
-    bizName + (opts.niche ? (" (" + opts.niche + ")") : ""),
-    opts.address ? ("Adresse / Address: " + opts.address) : (loc ? ("Standort / Location: " + loc) : ""),
+    bizName + (cleanNiche && !isStartup ? (" (" + cleanNiche + ")") : ""),
+    cleanAddr ? ((lCode === "de" ? "Standort: " : (lCode === "fr" ? "Adresse : " : (lCode === "uk" ? "Локація: " : (lCode === "ru" ? "Локация: " : "Location: ")))) + cleanAddr) : "",
     opts.website ? ("Website: " + opts.website) : "",
-    opts.phone ? ("Telefon / Phone: " + opts.phone) : ""
+    opts.phone ? ((lCode === "de" ? "Telefon: " : (lCode === "uk" || lCode === "ru" ? "Телефон: " : "Phone: ")) + opts.phone) : ""
   ].filter(Boolean).join("\n");
 
   let subj = "", body = "";
   if (lCode === "de") {
     subj = "Angebotsanfrage: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
     body = "Sehr geehrtes Team von " + spName + ",\n\n" +
-      "wir planen aktuell eine konkrete Maßnahme für unser Unternehmen " + bizName + (loc ? (" in " + loc) : "") +
+      "wir planen aktuell eine konkrete Maßnahme für " + bizName + (loc ? (" in " + loc) : "") +
       " und möchten hierfür ein unverbindliches Angebot bei Ihnen anfragen.\n\n" +
       "1. Ziel & Projektumfang:\n" +
       "Aufgabe: " + stepTitle + "\n" +
       (scopeSummary ? ("Hintergrund: " + scopeSummary + "\n") : "") +
-      (bulletBlock ? ("\nGeplante Arbeitsschritte:\n" + bulletBlock + "\n") : "") + "\n" +
+      "\nGewünschte Schwerpunkte:\n" + bulletBlock + "\n\n" +
       "2. Angaben zu unserem Unternehmen:\n" + companyLines + "\n\n" +
       "3. Rahmen & Anfrage:\n" +
       (timeTxt ? ("- Gewünschter Zeitrahmen: " + timeTxt + "\n") : "") +
-      (budgetTxt ? ("- Orientierungsbudget: " + budgetTxt + "\n") : "") +
+      (budgetTxt ? ("- Orientierungsbudget: ca. " + budgetTxt + "\n") : "") +
       "- Bitte senden Sie uns eine kurze Einschätzung zu Preisrahmen, Umsetzungsdauer sowie 1–2 passende Referenzen.\n" +
       "- Gerne können wir die Details in einem kurzen 15-minütigen Telefonat besprechen.\n\n" +
       "Vielen Dank im Voraus und freundliche Grüße,\n" + bizName;
   } else if (lCode === "nl") {
     subj = "Offerteaanvraag: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
     body = "Geacht team van " + spName + ",\n\n" +
-      "wij zijn op zoek naar een betrouwbare partner voor een concreet project voor ons bedrijf " + bizName + (loc ? (" in " + loc) : "") +
+      "wij zoeken een betrouwbare partner voor " + bizName + (loc ? (" in " + loc) : "") +
       " en ontvangen graag een vrijblijvende offerte.\n\n" +
       "1. Doel & projectomvang:\n" +
       "Project: " + stepTitle + "\n" +
       (scopeSummary ? ("Toelichting: " + scopeSummary + "\n") : "") +
-      (bulletBlock ? ("\nGewenste werkzaamheden:\n" + bulletBlock + "\n") : "") + "\n" +
+      "\nGewenste werkzaamheden:\n" + bulletBlock + "\n\n" +
       "2. Bedrijfsgegevens:\n" + companyLines + "\n\n" +
       "3. Planning & verzoek:\n" +
       (timeTxt ? ("- Gewenste doorlooptijd: " + timeTxt + "\n") : "") +
-      (budgetTxt ? ("- Richtbudget: " + budgetTxt + "\n") : "") +
+      (budgetTxt ? ("- Richtbudget: ca. " + budgetTxt + "\n") : "") +
       "- Kunt u een indicatie geven van de kosten, planning en 1–2 vergelijkbare projecten?\n" +
       "- We bespreken de details graag tijdens een kort kennismakingsgesprek.\n\n" +
       "Alvast hartelijk dank en met vriendelijke groet,\n" + bizName;
   } else if (lCode === "uk") {
     subj = "Запит комерційної пропозиції: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
     body = "Доброго дня, командо " + spName + "!\n\n" +
-      "Ми плануємо реалізувати задачу для нашого бізнесу " + bizName + (loc ? (" (" + loc + ")") : "") +
+      "Ми плануємо реалізувати задачу для " + bizName + (loc ? (" (" + loc + ")") : "") +
       " і хотіли б отримати від вас комерційну пропозицію.\n\n" +
       "1. Суть проєкту:\n" +
       "Задача: " + stepTitle + "\n" +
       (scopeSummary ? ("Контекст: " + scopeSummary + "\n") : "") +
-      (bulletBlock ? ("\nОчікуваний обсяг робіт:\n" + bulletBlock + "\n") : "") + "\n" +
+      "\nОчікуваний обсяг робіт:\n" + bulletBlock + "\n\n" +
       "2. Інформація про компанію:\n" + companyLines + "\n\n" +
       "3. Що нам потрібно для старту:\n" +
       (timeTxt ? ("- Бажані терміни: " + timeTxt + "\n") : "") +
@@ -2197,40 +2320,72 @@ function buildProfessionalInquiry(opts) {
       "- Орієнтовна вартість, терміни виконання та 1–2 приклади схожих робіт.\n" +
       "- Готові обговорити деталі на короткому дзвінку (15 хв).\n\n" +
       "Дякуємо за відповідь! З повагою,\n" + bizName;
+  } else if (lCode === "ru") {
+    subj = "Запрос коммерческого предложения: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
+    body = "Здравствуйте, команда " + spName + "!\n\n" +
+      "Мы планируем реализовать задачу для " + bizName + (loc ? (" (" + loc + ")") : "") +
+      " и хотели бы получить от вас коммерческое предложение.\n\n" +
+      "1. Суть проекта:\n" +
+      "Задача: " + stepTitle + "\n" +
+      (scopeSummary ? ("Контекст: " + scopeSummary + "\n") : "") +
+      "\nОжидаемый объём работ:\n" + bulletBlock + "\n\n" +
+      "2. Информация о компании:\n" + companyLines + "\n\n" +
+      "3. Что нужно для старта:\n" +
+      (timeTxt ? ("- Желаемые сроки: " + timeTxt + "\n") : "") +
+      (budgetTxt ? ("- Ориентир бюджета: " + budgetTxt + "\n") : "") +
+      "- Ориентировочная стоимость, сроки реализации и 1–2 примера похожих проектов.\n" +
+      "- Готовы обсудить детали на коротком звонке (15 минут).\n\n" +
+      "Заранее спасибо! С уважением,\n" + bizName;
   } else if (lCode === "fr") {
     subj = "Demande de devis : " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
     body = "Bonjour l'équipe de " + spName + ",\n\n" +
-      "Nous souhaitons réaliser un projet concret pour notre entreprise " + bizName + (loc ? (" à " + loc) : "") +
+      "Nous souhaitons réaliser un projet concret pour " + bizName + (loc ? (" à " + loc) : "") +
       " et aimerions recevoir un devis.\n\n" +
       "1. Objectif et périmètre :\n" +
       "Projet : " + stepTitle + "\n" +
       (scopeSummary ? ("Contexte : " + scopeSummary + "\n") : "") +
-      (bulletBlock ? ("\nLivrables souhaités :\n" + bulletBlock + "\n") : "") + "\n" +
+      "\nLivrables souhaités :\n" + bulletBlock + "\n\n" +
       "2. Notre entreprise :\n" + companyLines + "\n\n" +
       "3. Demande :\n" +
       (timeTxt ? ("- Délai souhaité : " + timeTxt + "\n") : "") +
-      (budgetTxt ? ("- Budget indicatif : " + budgetTxt + "\n") : "") +
+      (budgetTxt ? ("- Budget indicatif : env. " + budgetTxt + "\n") : "") +
       "- Merci de nous communiquer une estimation tarifaire, vos délais ainsi que 1 à 2 références.\n\n" +
       "Cordialement,\n" + bizName;
   } else {
     subj = "Project Quote Request: " + stepTitle + " — " + bizName + (opts.city ? (" (" + opts.city + ")") : "");
     body = "Hello " + spName + " team,\n\n" +
-      "We are planning a focused improvement project for our business " + bizName + (loc ? (" in " + loc) : "") +
+      "We are planning a focused project for " + bizName + (loc ? (" in " + loc) : "") +
       " and would appreciate a quote and timeline from your team.\n\n" +
       "1. Project Scope & Goals:\n" +
       "Task: " + stepTitle + "\n" +
       (scopeSummary ? ("Context: " + scopeSummary + "\n") : "") +
-      (bulletBlock ? ("\nKey deliverables:\n" + bulletBlock + "\n") : "") + "\n" +
+      "\nKey deliverables:\n" + bulletBlock + "\n\n" +
       "2. About Our Business:\n" + companyLines + "\n\n" +
       "3. Request:\n" +
       (timeTxt ? ("- Target timeline: " + timeTxt + "\n") : "") +
-      (budgetTxt ? ("- Estimated budget range: " + budgetTxt + "\n") : "") +
+      (budgetTxt ? ("- Estimated budget range: approx. " + budgetTxt + "\n") : "") +
       "- Please share an estimated price range, turnaround time, and 1–2 relevant examples.\n" +
       "- Happy to jump on a quick 15-minute call to clarify details.\n\n" +
       "Thank you in advance,\n" + bizName;
   }
 
-  return { subject: subj, body: body, langLabel: langLabelMap[lCode] || "English" };
+  return { subject: subj, body: body, langCode: lCode, langLabel: langLabelMap[lCode] || "English" };
+}
+
+function switchRfpLang(newLang) {
+  const opts = window._ACTIVE_RFP_OPTS;
+  if (!opts) return;
+  opts.forceLang = newLang;
+  const rfp = buildProfessionalInquiry(opts);
+  const sEl = document.getElementById("spMailSubj");
+  const bEl = document.getElementById("spMailBody");
+  const nEl = document.getElementById("spMailLangNote");
+  if (sEl) sEl.value = rfp.subject;
+  if (bEl) bEl.value = rfp.body;
+  if (nEl) nEl.textContent = t("mail_lang_note").replace("{lang}", rfp.langLabel);
+  document.querySelectorAll(".rfp-lang-btn").forEach(function(btn) {
+    btn.classList.toggle("active", btn.getAttribute("data-rl") === newLang);
+  });
 }
 
 function openSpecialistMailByIdx(idx) {
@@ -2240,7 +2395,7 @@ function openSpecialistMailByIdx(idx) {
   const isAuditActive = !document.getElementById("auditView").classList.contains("hidden");
   const curAuditBiz = (isAuditActive && STATE.v10 && STATE.v10.business) ? STATE.v10.business : null;
   const curStLoc = (!isAuditActive && STATE.startupData && STATE.startupData.location) ? STATE.startupData.location : null;
-  const bizName = item.bizName || ((curAuditBiz && curAuditBiz.name) || (STATE.startupData && (STATE.startupData.headline || STATE.startupData.niche)) || "");
+  const bizName = isAuditActive ? (item.bizName || (curAuditBiz && curAuditBiz.name) || "") : "";
   const bizCity = (curAuditBiz && curAuditBiz.city) || (curStLoc && curStLoc.city) || item.city || "";
   const bizCountry = (curAuditBiz && curAuditBiz.country) || (curStLoc && curStLoc.country) || item.country || "";
   const bizCC = (curAuditBiz && curAuditBiz.countryCode) || (curStLoc && curStLoc.countryCode) || "";
@@ -2249,19 +2404,25 @@ function openSpecialistMailByIdx(idx) {
   const bizSite = (curAuditBiz && curAuditBiz.website) || "";
   const bizPhone = (curAuditBiz && curAuditBiz.phone) || "";
 
-  const rfp = buildProfessionalInquiry({
-    sp: sp, bizName: bizName, niche: bizNiche, city: bizCity, country: bizCountry, countryCode: bizCC,
+  const rfpOpts = {
+    sp: sp, isStartup: !isAuditActive, useRoleBrief: Boolean(item.useRoleBrief),
+    bizName: bizName, niche: bizNiche, city: bizCity, country: bizCountry, countryCode: bizCC,
     address: bizAddress, website: bizSite, phone: bizPhone,
     stepTitle: item.stepTitle || "", taskText: item.taskText || "",
     why: item.why || "", diySteps: item.diySteps || [],
     budgetLabel: item.budgetLabel || "", timeLabel: item.timeLabel || ""
-  });
+  };
+  window._ACTIVE_RFP_OPTS = rfpOpts;
+  const rfp = buildProfessionalInquiry(rfpOpts);
 
-  // Never inherit another scanned company's phone! Use only explicitly typed user contact (v13 key).
   const savedUserContact = localStorage.getItem("b2b_v13_user_contact") || "";
   const fullAddr = sp.address || [sp.country, sp.city || bizCity].filter(Boolean).join(", ");
   const roleLbl = getSpecRoleLabel(sp.role);
-  window._ACTIVE_MAIL_ITEM = { sp: sp, bizName: bizName, stepTitle: item.stepTitle || "" };
+  window._ACTIVE_MAIL_ITEM = { sp: sp, bizName: bizName || bizNiche, stepTitle: item.stepTitle || "" };
+
+  const langChoices = ["de", "en", "nl", "fr", "uk", "ru"].map(function(lc) {
+    return '<button type="button" class="rfp-lang-btn' + (rfp.langCode === lc ? ' active' : '') + '" data-rl="' + lc + '" onclick="switchRfpLang(\'' + lc + '\')">' + lc.toUpperCase() + '</button>';
+  }).join("");
 
   const bodyHtml =
     '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;margin-bottom:12px;">' +
@@ -2276,7 +2437,7 @@ function openSpecialistMailByIdx(idx) {
         '</div>' +
       '</div>' +
     '</div>' +
-    '<div style="font-size:12.5px;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 10px;margin-bottom:12px;">' + esc(t("mail_lang_note").replace("{lang}", rfp.langLabel)) + '</div>' +
+    '<div class="rfp-lang-bar"><span id="spMailLangNote">' + esc(t("mail_lang_note").replace("{lang}", rfp.langLabel)) + '</span><span class="rfp-lang-pills">' + langChoices + '</span></div>' +
     (!sp.email ? ('<div style="font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-bottom:12px;">' + esc(t("mail_no_email_hint")) + '</div>') : '') +
     '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_to_lbl")) + '</strong></label>' +
       '<input id="spMailTo" type="email" class="field-input" value="' + esc(sp.email || "") + '" placeholder="info@agency.de"></div>' +
@@ -2588,12 +2749,15 @@ searchInputEl.addEventListener("input", function() {
       const j = await r.json();
       const items = (j && j.items) || [];
       if (!items.length) { dd.classList.add("hidden"); return; }
-      dd.innerHTML = items.slice(0, 6).map(function(it, idx) {
+      dd.innerHTML = items.slice(0, 7).map(function(it, idx) {
+        const addrLine = it.formattedAddress || [it.country, it.city, it.street].filter(Boolean).join(", ");
+        const revStr = it.reviewCount ? (' (' + it.reviewCount + ')') : '';
         return '<div class="ac-item" data-idx="' + idx + '">' +
-          '<div class="ac-left">' + logoBadgeHtml(it.logoUrl, it.name, "sm") +
-          '<div><div class="ac-title">' + esc(it.name) + '</div>' +
-          '<div class="ac-sub">📍 ' + esc(it.formattedAddress || [it.country, it.city].filter(Boolean).join(", ")) + '</div></div></div>' +
-          (it.rating ? ('<span class="ac-rating">★ ' + esc(it.rating) + '</span>') : '') + '</div>';
+          '<div class="ac-left">' + logoBadgeHtml(it.logoUrl || it.thumbnailUrl, it.name, "") +
+          '<div style="min-width:0;"><div class="ac-title">' + esc(it.name) + '</div>' +
+          '<div class="ac-meta-row">' + (it.niche ? ('<span class="ac-niche-chip">' + esc(it.niche) + '</span>') : '') + '</div>' +
+          '<div class="ac-sub">📍 ' + esc(addrLine) + '</div></div></div>' +
+          (it.rating ? ('<span class="ac-rating">★ ' + esc(it.rating) + revStr + '</span>') : '') + '</div>';
       }).join("");
       dd.querySelectorAll(".ac-item").forEach(function(row) {
         row.onclick = function() {
@@ -2662,6 +2826,7 @@ async function startAudit() {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         action: "scan", query: q, city: sel.city || "", country: sel.country || "",
+        selectedPoi: (sel && (sel.cid || (sel.lat && sel.lng))) ? sel : null,
         language: t("langCode"), clientId: getClientId(), jobId: jobId,
         forceRefresh: forceRefresh, adminPin: getAdminPin()
       })
@@ -3521,7 +3686,7 @@ function renderStartupAll() {
       const stCity = (d.location && d.location.city) || "";
       const stCountry = (d.location && d.location.country) || "";
       const roleLbl = getSpecRoleLabel(sp.role);
-      const mIdx = regSpecialistItem({ sp: sp, taskText: d.summary || ("Startup launch inquiry (" + (d.niche || "") + ")"), bizName: d.headline || d.niche || "Startup", city: sp.city || stCity, country: sp.country || stCountry, stepTitle: d.niche || "Startup", budgetLabel: d.budgetInput || "", diySteps: (d.steps || []).slice(0, 3).map(function(s) { return s.title; }) });
+      const mIdx = regSpecialistItem({ sp: sp, useRoleBrief: true, taskText: "", bizName: d.niche || "Startup", city: sp.city || stCity, country: sp.country || stCountry, stepTitle: "", budgetLabel: d.budgetInput || "", diySteps: [] });
       const sIdx = regScanEntity({ name: sp.name, city: sp.city || stCity, country: sp.country || stCountry, website: sp.website || "" });
       return '<div class="spec-card"><div class="spec-head">' + logoBadgeHtml(sp.logoUrl, sp.name, "") +
         '<div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><div class="spec-name">' + esc(sp.name) + '</div>' + (roleLbl ? ('<span class="role-badge">' + esc(roleLbl) + '</span>') : '') + '</div>' +
@@ -3978,7 +4143,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v13.0 Pro",
+  openModal("Панель владельца B2B Nexus v13.1 Pro",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">' +

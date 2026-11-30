@@ -810,7 +810,7 @@ button, input, select { font-family: inherit; }
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v13.1 Pro</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v14.0 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -839,7 +839,7 @@ button, input, select { font-family: inherit; }
         </svg>
       </span>
       <span class="brand-text-wrap">
-        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v13.1</span></span>
+        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v14.0</span></span>
         <span class="brand-sub">Global Business Compass</span>
       </span>
     </div>
@@ -3474,6 +3474,12 @@ async function explainCurrentStep(isStartup) {
         action: "explain_step", stepTitle: st.title, stepContext: st.why + " " + (st.diySteps || []).join("; "),
         businessName: isStartup ? STATE.startupData.niche : STATE.v10.business.name,
         city: loc.city || "", country: loc.country || "",
+        countryCode: loc.countryCode || "",
+        address: isStartup ? "" : (STATE.v10.business.address || ""),
+        phone: isStartup ? "" : (STATE.v10.business.phone || ""),
+        website: isStartup ? "" : (STATE.v10.business.website || ""),
+        hours: isStartup ? "" : (STATE.v10.business.hours || ""),
+        isNetwork: isStartup ? false : Boolean(STATE.v10.business.isNetwork),
         niche: isStartup ? STATE.startupData.niche : STATE.v10.business.niche,
         language: t("langCode"), clientId: getClientId()
       })
@@ -4143,24 +4149,59 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v13.1 Pro",
+  openModal("Панель владельца B2B Nexus v14.0 Mega-Swarm",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">' +
     '<button class="btn btn-primary btn-sm" onclick="adminSavePinSession()">Применить PIN</button>' +
-    '<button class="btn btn-outline btn-sm" onclick="adminPing()">Проверить движок</button>' +
-    '<button class="btn btn-soft btn-sm" onclick="adminCleanup()">Убрать дубли на Диске</button>' +
+    '<button class="btn btn-outline btn-sm" onclick="adminPing()">Пинг 12 провайдеров</button>' +
+    '<button class="btn btn-soft btn-sm" onclick="adminTestSwarmLive()">⚡ Живой тест Мега-Роя</button>' +
+    '<button class="btn btn-outline btn-sm" onclick="adminCleanup()">Убрать дубли</button>' +
     '<button class="btn btn-outline btn-sm" onclick="adminDeployNow()">Обновить GitHub</button></div>' +
+    '<div class="divider"></div>' +
+    '<div class="admin-field" style="margin-bottom:10px;">' +
+    '<label><strong>🚀 Умный импорт ключей Мега-Роя (вставьте текст прямо из письма)</strong></label>' +
+    '<textarea id="admSwarmRaw" class="field-input" rows="5" style="height:auto;resize:vertical;font-family:monospace;font-size:12px;" placeholder="Вставьте сюда весь текст письма с ключами (GitHub Models, Cloudflare ID + Token, SambaNova, Z.ai, SiliconFlow, ModelScope, OVH) — парсер сам распознает каждый ключ и сохранит в ScriptProperties!"></textarea>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' +
+    '<button class="btn btn-primary btn-sm" onclick="adminImportSwarmKeys(true)">💾 Сохранить ключи и протестировать весь Рой</button>' +
+    '</div>' +
     '<div class="divider"></div>' +
     '<div class="admin-grid">' +
     '<div class="admin-field"><label>Ключ Serper (на сервере)</label><input id="admSerper" type="password" class="field-input" placeholder="Оставьте пустым чтобы не менять"></div>' +
     '<div class="admin-field"><label>Новый Admin PIN</label><input id="admNewPin" type="password" class="field-input" placeholder="Мин. 4 символа"></div></div>' +
-    '<div style="margin-top:12px;"><button class="btn btn-primary btn-sm" onclick="adminSaveKeys()">Сохранить на сервере</button></div>' +
-    '<pre id="admOutput" style="margin-top:14px;background:#0f172a;color:#34d399;padding:12px;border-radius:10px;font-size:12px;overflow:auto;max-height:200px;">Готов...</pre>');
+    '<div style="margin-top:12px;"><button class="btn btn-outline btn-sm" onclick="adminSaveKeys()">Сохранить Serper / PIN</button></div>' +
+    '<pre id="admOutput" style="margin-top:14px;background:#0f172a;color:#34d399;padding:12px;border-radius:10px;font-size:12px;overflow:auto;max-height:240px;">Готов к запуску Мега-Роя v14.0...</pre>');
 }
 
 function adminSavePinSession() { sessionStorage.setItem("b2b_v10_pin", document.getElementById("admPinInput").value.trim()); showToast("PIN OK"); }
-async function adminPing() { const o = document.getElementById("admOutput"); o.textContent = "ping..."; const r = await fetch(GAS_URL + "?action=ping&refresh=1"); o.textContent = JSON.stringify(await r.json(), null, 2); }
+async function adminPing() { const o = document.getElementById("admOutput"); o.textContent = "pinging 12 providers..."; const r = await fetch(GAS_URL + "?action=ping&refresh=1"); o.textContent = JSON.stringify(await r.json(), null, 2); }
+async function adminTestSwarmLive() {
+  const o = document.getElementById("admOutput");
+  o.textContent = "⚡ Запускаем параллельный боевой тест всех подключённых моделей...";
+  const pin = document.getElementById("admPinInput").value.trim();
+  const r = await fetch(GAS_URL + "?action=test_swarm_live&adminPin=" + encodeURIComponent(pin));
+  o.textContent = JSON.stringify(await r.json(), null, 2);
+}
+async function adminImportSwarmKeys(runTest) {
+  const o = document.getElementById("admOutput");
+  const rawText = (document.getElementById("admSwarmRaw").value || "").trim();
+  const pin = document.getElementById("admPinInput").value.trim();
+  if (!rawText) { showToast("Вставьте текст с ключами"); return; }
+  o.textContent = "💾 Распознаём ключи, сохраняем в ScriptProperties и тестируем Рой...";
+  try {
+    const r = await fetch(GAS_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "save_swarm_keys", rawText: rawText, runLiveTest: Boolean(runTest), adminPin: pin })
+    });
+    const j = await r.json();
+    o.textContent = JSON.stringify(j, null, 2);
+    if (j.status === "success") {
+      document.getElementById("admSwarmRaw").value = "";
+      showToast("✓ Сохранено ключей: " + ((j.savedKeys && j.savedKeys.length) || 0));
+    }
+  } catch (e) { o.textContent = "Ошибка: " + e.message; }
+}
 async function adminCleanup() { const o = document.getElementById("admOutput"); o.textContent = "cleanup..."; const r = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cleanupDuplicates", adminPin: document.getElementById("admPinInput").value.trim() }) }); o.textContent = JSON.stringify(await r.json(), null, 2); }
 async function adminDeployNow() { const o = document.getElementById("admOutput"); o.textContent = "deploy..."; const r = await fetch(GAS_URL + "?action=deploy_now&adminPin=" + encodeURIComponent(document.getElementById("admPinInput").value.trim())); o.textContent = JSON.stringify(await r.json(), null, 2); }
 async function adminSaveKeys() {

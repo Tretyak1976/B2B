@@ -1,5 +1,19 @@
 [
   {
+    "id": "19RFqn4na-1ESiUGg2WY3v-7qHuOqGzYl",
+    "name": "Ipsen International GmbH",
+    "niche": "Отопление и сантехника",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Flutstraße 78",
+    "website": "http://www.ipsenglobal.com/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=ipsenglobal.com",
+    "rating": "4.8/5.0",
+    "score": 68,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-30T08:22:22.708Z"
+  },
+  {
     "id": "11unQ0q7jDzgBeuR9rc61PczPiwFF8qH_",
     "name": "Lunca Gallery Bar",
     "niche": "Бар",
@@ -684,19 +698,5 @@
     "score": 68,
     "schemaVersion": "10.4",
     "createdAt": "2026-11-28T08:04:06.017Z"
-  },
-  {
-    "id": "1a-bU-E5zoQcs_UZovdioGmuFuHe12dGb",
-    "name": "TotalEnergies Tankstelle",
-    "niche": "Заправочная станция",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 99",
-    "website": "https://www.circlek-deutschland.de/tankstellenfinder",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=circlek-deutschland.de",
-    "rating": "4.3/5.0",
-    "score": 60,
-    "schemaVersion": "10.3",
-    "createdAt": "2026-11-27T18:32:06.830Z"
   }
 ]

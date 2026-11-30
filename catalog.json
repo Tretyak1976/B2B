@@ -1,5 +1,19 @@
 [
   {
+    "id": "1h2p6JFxNrR0ZmDiJT5v9tyvZgjKIUjvT",
+    "name": "Bakery M. + K. Horsthemke GmbH",
+    "niche": "Пекарня и кондитерская",
+    "country": "Германия",
+    "city": "Oberhausen",
+    "address": "Германия, Oberhausen, Kirchhellener Str. 140-142",
+    "website": "https://www.baeckerei-horsthemke.de/shops-oberhausen.html",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=baeckerei-horsthemke.de",
+    "rating": "4.1/5.0",
+    "score": 68,
+    "schemaVersion": "14.2",
+    "createdAt": "2026-11-30T16:12:13.577Z"
+  },
+  {
     "id": "1Ck0FPc4pAiSfs7Kmq8k312X7Kr4fmIWu",
     "name": "Bäckerei Horsthemke",
     "niche": "Независимая пекарня с кафе в Клеве",
@@ -460,20 +474,6 @@
     "score": 68,
     "schemaVersion": "12.1",
     "createdAt": "2026-11-29T10:29:59.402Z"
-  },
-  {
-    "id": "1y9lpXxvIkVcWg4dUqXTy-f7IC0NL_g2B",
-    "name": "Bakery M. + K. Horsthemke GmbH",
-    "niche": "Пекарня и кондитерская",
-    "country": "Германия",
-    "city": "Oberhausen",
-    "address": "Германия, Oberhausen, Kirchhellener Str. 140-142",
-    "website": "https://www.baeckerei-horsthemke.de/shops-oberhausen.html",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=baeckerei-horsthemke.de",
-    "rating": "4.1/5.0",
-    "score": 60,
-    "schemaVersion": "12.0",
-    "createdAt": "2026-11-29T09:39:58.036Z"
   },
   {
     "id": "1D2dGZDM7Z6SZF8Ju6fvBcxt3-oKK870G",

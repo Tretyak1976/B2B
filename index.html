@@ -804,13 +804,67 @@ button, input, select { font-family: inherit; }
   color: #0369a1; font-size: 11.5px; font-weight: 700; cursor: pointer;
 }
 .rfp-lang-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
+/* ===== v14.2 TOOLS HUB (LITE / STANDARD / PRO TIERS) & CLEAR MISTAKES BOX ===== */
+.tools-tier-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 16px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.tier-pills { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.tier-pill-btn {
+  border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--text-muted);
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+}
+.tier-pill-btn:hover { border-color: var(--accent); color: var(--text); }
+.tier-pill-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+.tier-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.tier-badge.lite { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.tier-badge.standard { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.tier-badge.pro { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+.tool-block { margin-bottom: 20px; }
+.tool-block-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--bg);
+}
+.mistakes-box {
+  margin-top: 14px; background: var(--red-bg); border: 1px solid var(--red-border);
+  border-left: 4px solid var(--danger); border-radius: 12px; padding: 12px 15px;
+}
+.mistakes-title { font-size: 13.5px; font-weight: 800; color: var(--red-text); margin-bottom: 6px; }
+.mistakes-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: #7f1d1d; line-height: 1.5; }
+.mistakes-list li { margin-bottom: 4px; }
+.ue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.ue-mini { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.ue-mini span { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+.ue-mini strong { display: block; font-size: 18px; font-weight: 800; margin-top: 2px; color: var(--text); }
+.rfm-drop {
+  border: 2px dashed var(--border-strong); border-radius: 12px; padding: 16px; text-align: center;
+  cursor: pointer; background: var(--surface-soft); margin-bottom: 12px; transition: border-color 0.15s;
+}
+.rfm-drop:hover { border-color: var(--accent); }
+.rfm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.swarm-trace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.swarm-node-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; }
+.spec-empty-box {
+  background: var(--surface-soft); border: 1px dashed var(--border-strong); border-radius: 12px;
+  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 13.5px; color: var(--text-muted);
+}
+@media (max-width: 760px) {
+  .ue-grid { grid-template-columns: 1fr 1fr; }
+  .rfm-grid { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 <body>
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v14.0 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v14.2 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -839,7 +893,7 @@ button, input, select { font-family: inherit; }
         </svg>
       </span>
       <span class="brand-text-wrap">
-        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v14.0</span></span>
+        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v14.2</span></span>
         <span class="brand-sub">Global Business Compass</span>
       </span>
     </div>
@@ -848,8 +902,8 @@ button, input, select { font-family: inherit; }
       <button class="nav-tab active" data-tab="diagnosis" onclick="switchAuditTab('diagnosis')" data-i18n="tab_diag">1. Диагноз</button>
       <button class="nav-tab" data-tab="plan" onclick="switchAuditTab('plan')" data-i18n="tab_plan">2. План действий</button>
       <button class="nav-tab" data-tab="competitors" onclick="switchAuditTab('competitors')" data-i18n="tab_comp">3. Конкуренты</button>
-      <button class="nav-tab" data-tab="numbers" onclick="switchAuditTab('numbers')" data-i18n="tab_nums">4. Мои цифры</button>
-      <button class="nav-tab" data-tab="marketing" onclick="switchAuditTab('marketing')"><span data-i18n="tab_mkt">5. Маркетинг и SEO</span><span class="pro-tag">PRO</span></button>
+      <button class="nav-tab" data-tab="marketing" onclick="switchAuditTab('marketing')"><span data-i18n="tab_mkt">4. Маркетинг и SEO</span><span class="pro-tag">PRO</span></button>
+      <button class="nav-tab" data-tab="tools" onclick="switchAuditTab('tools')" data-i18n="tab_tools">5. Инструменты</button>
     </nav>
 
     <div id="startupTopSwitch" class="top-mode-switch hidden">
@@ -1047,40 +1101,17 @@ button, input, select { font-family: inherit; }
         </div>
       </div>
 
-      <div id="deep360Wrap" class="deep360-grid hidden">
-        <div class="card osint-card">
-          <div class="osint-head">
-            <h3 style="font-size:16px;margin:0;" data-i18n="hdr_osint">Глубокая разведка OSINT (360°)</h3>
-            <span class="pill pill-green" data-i18n="badge_live_osint">Live-проверка</span>
-          </div>
-          <div id="diagOsintList" class="osint-list"></div>
-          <div id="diagAdSpyWrap" class="adspy-strip hidden">
-            <div class="adspy-title"><span data-i18n="hdr_adspy">📢 Проверка рекламы конкурентов (Ad Spy · 1 клик)</span><button type="button" class="help-q" onclick="showHelpTip('adspy')">?</button></div>
-            <div id="diagAdSpyList"></div>
-          </div>
-        </div>
-        <div class="card radar-card">
-          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-            <h3 style="font-size:16px;margin:0;" data-i18n="hdr_radar">Профиль бизнеса (5 осей)</h3>
-            <span id="radarAvgBadge" class="pill pill-green">—</span>
-          </div>
-          <div id="diagRadarSvg" class="radar-svg-wrap"></div>
-          <div id="diagRadarLegend" class="radar-legend"></div>
-        </div>
-      </div>
-
       <div class="pro-cta-banner">
         <div>
           <div class="pro-cta-title" data-i18n="pro_cta_title">Нужны готовые клиенты, реклама и личный советник?</div>
-          <div class="pro-cta-sub" data-i18n="pro_cta_sub">Соберите боевой пакет SEO + Google/Meta Ads + контент-план на 30 дней или задайте любой вопрос живому AI-директору.</div>
+          <div class="pro-cta-sub" data-i18n="pro_cta_sub">Соберите боевой пакет SEO + Google/Meta Ads + контент-план на 30 дней, откройте Инструменты или задайте вопрос AI-директору.</div>
         </div>
         <div class="pro-cta-actions">
           <button class="btn btn-primary btn-sm" onclick="openMarketingPackTab()" data-i18n="pro_cta_mkt">🚀 Боевой пакет SEO/Ads</button>
+          <button class="btn btn-soft btn-sm" onclick="switchAuditTab('tools')" data-i18n="btn_open_tools">🧰 Все инструменты</button>
           <button class="btn btn-soft btn-sm" onclick="openAdvisorDrawer()" data-i18n="pro_cta_chat">💬 Спросить AI-советника</button>
         </div>
       </div>
-
-      <div id="qrStandWrap" class="qr-stand-card hidden"></div>
       <div id="diagRisksWrap" class="card hidden" style="margin-bottom:20px;">
         <h3 style="font-size:16px;margin-bottom:12px;" data-i18n="hdr_risks">На что обратить внимание по законам и рискам</h3>
         <div id="diagRisksList"></div>
@@ -1107,10 +1138,13 @@ button, input, select { font-family: inherit; }
 
     <!-- TAB 3: COMPETITORS -->
     <div id="tabCompetitors" class="hidden">
-      <div class="tab-guide"><span class="tab-guide-icon">🔍</span><span data-i18n="guide_comp">Живые жалобы клиентов ваших конкурентов и полезные соседи рядом. Любую компанию можно просканировать в 1 клик.</span></div>
-      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
-        <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;" data-i18n="hdr_comp">Конкуренты рядом и их слабые места</h2>
-        <span class="pill pill-green" data-i18n="badge_verified">Проверенные факты</span>
+      <div class="tab-guide"><span class="tab-guide-icon">🔍</span><span data-i18n="guide_comp">Живые жалобы клиентов ваших конкурентов и полезные соседи рядом. Полный список конкурентов и Ad Spy перенесены в раздел «Инструменты».</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+          <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;" data-i18n="hdr_comp">Конкуренты рядом и их слабые места</h2>
+          <span class="pill pill-green" data-i18n="badge_verified">Проверенные факты</span>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="openToolsFocus('toolCompAll')" data-i18n="btn_all_comp_tools">🏆 Все конкуренты и Ad Spy →</button>
       </div>
       <div class="comp-layout">
         <div>
@@ -1119,14 +1153,6 @@ button, input, select { font-family: inherit; }
         </div>
         <div style="display:flex;flex-direction:column;gap:18px;">
           <div class="card">
-            <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;" data-i18n="hdr_you_vs">Вы и конкуренты</h3>
-            <div id="compCompareList"></div>
-          </div>
-          <div id="compAdSpyCard" class="card hidden">
-            <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;" data-i18n="hdr_adspy">📢 Проверка рекламы конкурентов (Ad Spy · 1 клик)</h3>
-            <div id="compAdSpyList"></div>
-          </div>
-          <div class="card">
             <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;" data-i18n="hdr_neighbors">Полезные соседи рядом</h3>
             <div id="neighborsList"></div>
           </div>
@@ -1134,52 +1160,205 @@ button, input, select { font-family: inherit; }
       </div>
     </div>
 
-    <!-- TAB 4: NUMBERS -->
-    <div id="tabNumbers" class="hidden">
-      <div class="tab-guide"><span class="tab-guide-icon">🧮</span><span data-i18n="guide_nums">Личный калькулятор прибыли (данные остаются только у вас в браузере). Подвигайте ползунки и проверьте запас прочности.</span></div>
-      <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:18px;" data-i18n="hdr_numbers">Мои цифры · Калькулятор и вторая точка</h2>
-      <div class="two-col-equal">
-        <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-            <h3 style="font-size:18px;font-weight:800;" data-i18n="hdr_real_nums">Ваши реальные цифры</h3>
-            <span id="calcTruthBadge" class="pill pill-amber">Ориентир</span>
-          </div>
-          <div class="calc-field">
-            <div class="calc-row">
-              <label class="calc-label" for="numRev" data-i18n="lbl_rev">Выручка в месяц</label>
-              <input id="numRev" type="number" class="calc-num-input" oninput="recalcNumbers(true)">
-            </div>
-            <input id="sliderRev" type="range" class="calc-slider" oninput="syncSlider('Rev')">
-          </div>
-          <div class="calc-field">
-            <div class="calc-row">
-              <label class="calc-label" for="numCost" data-i18n="lbl_cost">Обязательные расходы</label>
-              <input id="numCost" type="number" class="calc-num-input" oninput="recalcNumbers(true)">
-            </div>
-            <input id="sliderCost" type="range" class="calc-slider" oninput="syncSlider('Cost')">
-          </div>
-          <div class="calc-field">
-            <div class="calc-row">
-              <label class="calc-label" for="numCheck" data-i18n="lbl_check">Средний чек</label>
-              <input id="numCheck" type="number" class="calc-num-input" oninput="recalcNumbers(true)">
-            </div>
-            <input id="sliderCheck" type="range" class="calc-slider" oninput="syncSlider('Check')">
-          </div>
-          <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="recalcNumbers(true)" data-i18n="btn_recalc">Пересчитать →</button>
+    <!-- TAB 5: TOOLS HUB (LITE / STANDARD / PRO) -->
+    <div id="tabTools" class="hidden">
+      <div class="tab-guide"><span class="tab-guide-icon">🧰</span><span data-i18n="guide_tools">Все бизнес-инструменты собраны здесь по уровням (Lite · Standard · Pro). В будущем каждый блок легко вынести в отдельный тариф или пункт меню.</span></div>
+      <div class="tools-tier-bar">
+        <div>
+          <h2 style="font-size:22px;font-weight:800;letter-spacing:-0.02em;margin:0;" data-i18n="hdr_tools_hub">🧰 Инструменты бизнеса</h2>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;" data-i18n="tools_hub_sub">QR-стенд · Калькулятор прибыли · Радар 5 осей · Все конкуренты · Ad Spy · Симуляторы P&amp;L/CAC/LTV · OSINT 360° · RFM · AI-Рой</div>
         </div>
+        <div class="tier-pills" id="toolsTierPills">
+          <button type="button" class="tier-pill-btn active" data-tier-f="all" onclick="filterToolsTier('all', this)" data-i18n="tier_all">Все (10)</button>
+          <button type="button" class="tier-pill-btn" data-tier-f="lite" onclick="filterToolsTier('lite', this)">🟢 Lite (2)</button>
+          <button type="button" class="tier-pill-btn" data-tier-f="standard" onclick="filterToolsTier('standard', this)">🔵 Standard (5)</button>
+          <button type="button" class="tier-pill-btn" data-tier-f="pro" onclick="filterToolsTier('pro', this)">🟣 Pro (3)</button>
+        </div>
+      </div>
 
-        <div class="card">
-          <h3 style="font-size:18px;font-weight:800;margin-bottom:10px;" data-i18n="hdr_forecast">Прогноз и вторая точка</h3>
-          <div class="metric-row"><span data-i18n="lbl_net_profit">Чистая прибыль в месяц</span><span id="outProfit" class="metric-val emerald">—</span></div>
-          <div class="metric-row"><span><span data-i18n="lbl_cushion">Запас прочности</span><button type="button" class="help-q" onclick="showHelpTip('runway')">?</button></span><span id="outCushion" class="metric-val">—</span></div>
-          <div class="metric-row"><span data-i18n="lbl_clients_mo">Клиентов в месяц</span><span id="outClients" class="metric-val">—</span></div>
-          <div class="readiness-box">
-            <div style="font-weight:700;font-size:15px;" data-i18n="hdr_second_pt">Готовность ко второй точке</div>
-            <div class="progress-track"><div id="outReadyBar" class="progress-fill" style="width:50%;">50%</div></div>
-            <div id="outReadyNote" style="font-size:14px;color:var(--text-muted);"></div>
+      <!-- [LITE 1] QR REVIEW STAND -->
+      <div class="tool-block" data-tier="lite" id="toolQrBlock">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="tier-badge lite">LITE</span>
+          <span style="font-size:13px;font-weight:700;color:var(--text-muted);" data-i18n="tool_lbl_qr">Сбор отзывов 5★ на кассе</span>
+        </div>
+        <div id="qrStandWrap" class="qr-stand-card hidden" style="margin-bottom:0;"></div>
+      </div>
+
+      <!-- [LITE 2] MY NUMBERS CALCULATOR & 2ND LOCATION -->
+      <div class="tool-block" data-tier="lite" id="toolCalcBlock">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="tier-badge lite">LITE</span>
+          <span style="font-size:13px;font-weight:700;color:var(--text-muted);" data-i18n="hdr_numbers">Мои цифры · Калькулятор и вторая точка</span>
+        </div>
+        <div class="two-col-equal" style="margin-bottom:0;">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+              <h3 style="font-size:18px;font-weight:800;" data-i18n="hdr_real_nums">Ваши реальные цифры</h3>
+              <span id="calcTruthBadge" class="pill pill-amber">Ориентир</span>
+            </div>
+            <div class="calc-field">
+              <div class="calc-row">
+                <label class="calc-label" for="numRev" data-i18n="lbl_rev">Выручка в месяц</label>
+                <input id="numRev" type="number" class="calc-num-input" oninput="recalcNumbers(true)">
+              </div>
+              <input id="sliderRev" type="range" class="calc-slider" oninput="syncSlider('Rev')">
+            </div>
+            <div class="calc-field">
+              <div class="calc-row">
+                <label class="calc-label" for="numCost" data-i18n="lbl_cost">Обязательные расходы</label>
+                <input id="numCost" type="number" class="calc-num-input" oninput="recalcNumbers(true)">
+              </div>
+              <input id="sliderCost" type="range" class="calc-slider" oninput="syncSlider('Cost')">
+            </div>
+            <div class="calc-field">
+              <div class="calc-row">
+                <label class="calc-label" for="numCheck" data-i18n="lbl_check">Средний чек</label>
+                <input id="numCheck" type="number" class="calc-num-input" oninput="recalcNumbers(true)">
+              </div>
+              <input id="sliderCheck" type="range" class="calc-slider" oninput="syncSlider('Check')">
+            </div>
+            <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="recalcNumbers(true)" data-i18n="btn_recalc">Пересчитать →</button>
+          </div>
+          <div class="card">
+            <h3 style="font-size:18px;font-weight:800;margin-bottom:10px;" data-i18n="hdr_forecast">Прогноз и вторая точка</h3>
+            <div class="metric-row"><span data-i18n="lbl_net_profit">Чистая прибыль в месяц</span><span id="outProfit" class="metric-val emerald">—</span></div>
+            <div class="metric-row"><span><span data-i18n="lbl_cushion">Запас прочности</span><button type="button" class="help-q" onclick="showHelpTip('runway')">?</button></span><span id="outCushion" class="metric-val">—</span></div>
+            <div class="metric-row"><span data-i18n="lbl_clients_mo">Клиентов в месяц</span><span id="outClients" class="metric-val">—</span></div>
+            <div class="readiness-box">
+              <div style="font-weight:700;font-size:15px;" data-i18n="hdr_second_pt">Готовность ко второй точке</div>
+              <div class="progress-track"><div id="outReadyBar" class="progress-fill" style="width:50%;">50%</div></div>
+              <div id="outReadyNote" style="font-size:14px;color:var(--text-muted);"></div>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- [STANDARD 1] 5-AXIS RADAR + [STANDARD 2] ALL COMPETITORS -->
+      <div class="two-col-equal" style="margin-bottom:20px;">
+        <div class="card radar-card tool-block" data-tier="standard" id="toolRadarBlock" style="margin-bottom:0;">
+          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tier-badge standard">STANDARD</span>
+              <h3 style="font-size:16px;margin:0;" data-i18n="hdr_radar">Профиль бизнеса (5 осей)</h3>
+            </div>
+            <span id="radarAvgBadge" class="pill pill-green">—</span>
+          </div>
+          <div id="diagRadarSvg" class="radar-svg-wrap"></div>
+          <div id="diagRadarLegend" class="radar-legend"></div>
+        </div>
+
+        <div class="card tool-block" data-tier="standard" id="toolCompAll" style="margin-bottom:0;">
+          <div class="tool-block-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tier-badge standard">STANDARD</span>
+              <h3 style="font-size:16px;font-weight:700;margin:0;" data-i18n="hdr_you_vs">Все конкуренты рядом</h3>
+            </div>
+          </div>
+          <div id="compCompareList"></div>
+        </div>
+      </div>
+
+      <!-- [STANDARD 3] AD SPY -->
+      <div class="card tool-block" data-tier="standard" id="diagAdSpyWrap">
+        <div class="tool-block-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tier-badge standard">STANDARD</span>
+            <h3 style="font-size:16px;font-weight:700;margin:0;"><span data-i18n="hdr_adspy">📢 Проверка рекламы конкурентов (Ad Spy · 1 клик)</span><button type="button" class="help-q" onclick="showHelpTip('adspy')">?</button></h3>
+          </div>
+        </div>
+        <div id="diagAdSpyList"></div>
+      </div>
+
+      <!-- [STANDARD 4 & 5] PORTED FROM v6.0: WHAT-IF P&L SIMULATOR + CAC/LTV UNIT ECONOMICS -->
+      <div class="two-col-equal" style="margin-bottom:20px;">
+        <div class="card tool-block" data-tier="standard" id="toolWhatIfBlock" style="margin-bottom:0;">
+          <div class="tool-block-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tier-badge standard">STANDARD</span>
+              <h3 style="font-size:16px;font-weight:800;margin:0;" data-i18n="tool_whatif_hdr">🎛️ Симулятор «Точки рычага» (What-If P&amp;L)</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetWhatIfV14()">↺</button>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:12.5px;color:var(--text-muted);font-weight:600;display:block;margin-bottom:4px;"><span data-i18n="tool_whatif_base">Базовый годовой оборот</span> (<span id="wiSym">€</span>)</label>
+            <input id="wiRev" type="number" class="field-input" step="5000" oninput="recalcWhatIfV14()">
+          </div>
+          <div class="calc-field" style="margin-bottom:10px;"><div class="calc-row" style="margin-bottom:3px;"><span style="font-size:13px;" data-i18n="wi_traffic">Трафик / заявки</span><strong id="wiTVal">+10%</strong></div><input id="wiT" type="range" class="calc-slider" min="-20" max="50" value="10" oninput="recalcWhatIfV14()"></div>
+          <div class="calc-field" style="margin-bottom:10px;"><div class="calc-row" style="margin-bottom:3px;"><span style="font-size:13px;" data-i18n="wi_conv">Конверсия в покупку</span><strong id="wiCVal">+10%</strong></div><input id="wiC" type="range" class="calc-slider" min="-15" max="50" value="10" oninput="recalcWhatIfV14()"></div>
+          <div class="calc-field" style="margin-bottom:10px;"><div class="calc-row" style="margin-bottom:3px;"><span style="font-size:13px;" data-i18n="wi_check">Средний чек</span><strong id="wiChVal">+5%</strong></div><input id="wiCh" type="range" class="calc-slider" min="-10" max="40" value="5" oninput="recalcWhatIfV14()"></div>
+          <div class="calc-field" style="margin-bottom:10px;"><div class="calc-row" style="margin-bottom:3px;"><span style="font-size:13px;" data-i18n="wi_repeat">Повторные покупки</span><strong id="wiRVal">+8%</strong></div><input id="wiR" type="range" class="calc-slider" min="-15" max="40" value="8" oninput="recalcWhatIfV14()"></div>
+          <div class="calc-field" style="margin-bottom:12px;"><div class="calc-row" style="margin-bottom:3px;"><span style="font-size:13px;" data-i18n="wi_margin">Валовая маржа</span><strong id="wiMVal">45%</strong></div><input id="wiM" type="range" class="calc-slider" min="10" max="85" value="45" oninput="recalcWhatIfV14()"></div>
+          <div id="wiOut" class="verdict-box" style="margin-bottom:0;padding:12px 14px;font-size:13.5px;"></div>
+        </div>
+
+        <div class="card tool-block" data-tier="standard" id="toolUeBlock" style="margin-bottom:0;">
+          <div class="tool-block-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tier-badge standard">STANDARD</span>
+              <h3 style="font-size:16px;font-weight:800;margin:0;" data-i18n="tool_ue_hdr">📐 Юнит-экономика рекламы (CAC / LTV)</h3>
+            </div>
+          </div>
+          <div class="ue-grid">
+            <div><label style="font-size:11.5px;color:var(--text-muted);font-weight:600;" data-i18n="ue_spend">Реклама / мес</label><input id="ueSpend" type="number" class="field-input" style="padding:8px 10px;" value="600" oninput="recalcUeV14()"></div>
+            <div><label style="font-size:11.5px;color:var(--text-muted);font-weight:600;" data-i18n="ue_clients">Новых кл. / мес</label><input id="ueClients" type="number" class="field-input" style="padding:8px 10px;" value="20" oninput="recalcUeV14()"></div>
+            <div><label style="font-size:11.5px;color:var(--text-muted);font-weight:600;" data-i18n="lbl_check">Средний чек</label><input id="ueCheck" type="number" class="field-input" style="padding:8px 10px;" value="50" oninput="recalcUeV14()"></div>
+            <div><label style="font-size:11.5px;color:var(--text-muted);font-weight:600;" data-i18n="ue_margin">Маржа (%)</label><input id="ueMargin" type="number" class="field-input" style="padding:8px 10px;" value="45" oninput="recalcUeV14()"></div>
+            <div><label style="font-size:11.5px;color:var(--text-muted);font-weight:600;" data-i18n="ue_freq">Покупок / год</label><input id="ueFreq" type="number" class="field-input" style="padding:8px 10px;" value="3" step="0.5" oninput="recalcUeV14()"></div>
+            <div><label style="font-size:11.5px;color:var(--text-muted);font-weight:600;" data-i18n="ue_years">Срок (лет)</label><input id="ueYears" type="number" class="field-input" style="padding:8px 10px;" value="2" step="0.5" oninput="recalcUeV14()"></div>
+          </div>
+          <div id="ueOut"></div>
+        </div>
+      </div>
+
+      <!-- [PRO 1] DEEP OSINT 360° -->
+      <div class="card osint-card tool-block" data-tier="pro" id="deep360Wrap">
+        <div class="osint-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tier-badge pro">PRO</span>
+            <h3 style="font-size:16px;margin:0;" data-i18n="hdr_osint">Глубокая разведка OSINT (360°)</h3>
+          </div>
+          <span class="pill pill-green" data-i18n="badge_live_osint">Live-проверка</span>
+        </div>
+        <div id="diagOsintList" class="osint-list"></div>
+      </div>
+
+      <!-- [PRO 2] PORTED FROM v6.0: LOCAL RFM CLIENT BASE ANALYZER -->
+      <div class="card tool-block" data-tier="pro" id="toolRfmBlock">
+        <div class="tool-block-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tier-badge pro">PRO</span>
+            <h3 style="font-size:16px;font-weight:800;margin:0;" data-i18n="tool_rfm_hdr">📊 RFM-анализатор клиентской базы (100% локально, GDPR-safe)</h3>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="loadDemoRfmV14()" data-i18n="tool_rfm_demo">⚡ Загрузить демо-базу</button>
+        </div>
+        <div class="rfm-drop" onclick="document.getElementById('rfmFileInput').click()">
+          <strong data-i18n="tool_rfm_drop">📂 Нажмите и выберите CSV-файл (Дата, ID клиента, Сумма)</strong>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;" data-i18n="tool_rfm_priv">Данные обрабатываются прямо у вас в браузере и никуда не отправляются.</div>
+          <input type="file" id="rfmFileInput" accept=".csv,.txt" class="hidden" onchange="onRfmFileV14(event)">
+        </div>
+        <div id="rfmOutV14"></div>
+      </div>
+
+      <!-- [PRO 3] PORTED FROM v6.0: AI SWARM TRANSPARENCY + CSV/JSON EXPORT -->
+      <div class="card tool-block" data-tier="pro" id="toolSwarmBlock">
+        <div class="tool-block-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tier-badge pro">PRO</span>
+            <h3 style="font-size:16px;font-weight:800;margin:0;" data-i18n="tool_swarm_hdr">🧠 Прозрачность AI-Роя и экспорт данных</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportContactsCsvV14()" data-i18n="btn_exp_csv">📥 Контакты (CSV)</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportFullJsonV14()" data-i18n="btn_exp_json">💾 Полный JSON</button>
+          </div>
+        </div>
+        <div id="toolsSwarmTrace" class="swarm-trace-grid"></div>
+        <details>
+          <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--text-muted);" data-i18n="tool_logs_btn">Показать технические логи скана ▾</summary>
+          <pre id="toolsExecLogs" style="margin-top:8px;padding:12px;border-radius:10px;background:#0f172a;color:#34d399;font-size:11.5px;overflow-x:auto;white-space:pre-wrap;"></pre>
+        </details>
+      </div>
+
       <div id="auditDisclaimer" style="font-size:13px;color:var(--text-light);text-align:center;margin-top:8px;"></div>
     </div>
 
@@ -1445,7 +1624,7 @@ const I18N = {
     rad_vis: "Видимость и график",
     rad_mkt: "Позиция на рынке",
     hdr_hours_lbl: "Режим работы",
-    tab_mkt: "5. Маркетинг и SEO",
+    tab_mkt: "4. Маркетинг и SEO", tab_tools: "5. Инструменты", btn_open_tools: "🧰 Все инструменты", btn_all_comp_tools: "🏆 Все конкуренты и Ad Spy →", mistakes_hdr: "⚠️ Не допустите этих ошибок:", spec_find_maps: "Найти местных специалистов на Google Maps ↗", spec_none_hint: "В этом городе не нашлось готового контакта в открытой базе — откройте быстрый поиск мастеров на Google Maps:", cp_video: "🎬 Сценарий видео (15–30 сек):", cp_photo: "📸 Что показать на фото:", cp_post: "📌 Как сделать эту публикацию:", guide_tools: "Все бизнес-инструменты собраны здесь по уровням (Lite · Standard · Pro). В будущем их легко вынести в отдельные тарифы или пункты меню.", hdr_tools_hub: "🧰 Инструменты бизнеса", tools_hub_sub: "QR-стенд · Калькулятор прибыли · Радар 5 осей · Все конкуренты · Ad Spy · Симуляторы P&L/CAC/LTV · OSINT 360° · RFM · AI-Рой", tier_all: "Все (10)", tool_lbl_qr: "Сбор отзывов 5★ на кассе", tool_whatif_hdr: "🎛️ Симулятор «Точки рычага» (What-If P&L)", tool_whatif_base: "Базовый годовой оборот", wi_traffic: "Трафик / заявки", wi_conv: "Конверсия в покупку", wi_check: "Средний чек", wi_repeat: "Повторные покупки", wi_margin: "Валовая маржа", tool_ue_hdr: "📐 Юнит-экономика рекламы (CAC / LTV)", ue_spend: "Реклама / мес", ue_clients: "Новых кл. / мес", ue_margin: "Маржа (%)", ue_freq: "Покупок / год", ue_years: "Срок (лет)", tool_rfm_hdr: "📊 RFM-анализатор клиентской базы (100% локально, GDPR-safe)", tool_rfm_demo: "⚡ Загрузить демо-базу", tool_rfm_drop: "📂 Нажмите и выберите CSV-файл (Дата, ID клиента, Сумма)", tool_rfm_priv: "Данные обрабатываются прямо у вас в браузере и никуда не отправляются.", tool_swarm_hdr: "🧠 Прозрачность AI-Роя и экспорт данных", btn_exp_csv: "📥 Контакты (CSV)", btn_exp_json: "💾 Полный JSON", tool_logs_btn: "Показать технические логи скана ▾",
     pro_cta_title: "Нужны готовые клиенты, реклама и личный советник?",
     pro_cta_sub: "Соберите боевой пакет SEO + Google/Meta Ads + контент-план на 30 дней или задайте любой вопрос живому AI-директору.",
     pro_cta_mkt: "🚀 Боевой пакет SEO/Ads",
@@ -1623,7 +1802,7 @@ const I18N = {
     rad_vis: "Видимість і графік",
     rad_mkt: "Позиція на ринку",
     hdr_hours_lbl: "Режим роботи",
-    tab_mkt: "5. Маркетинг і SEO",
+    tab_mkt: "4. Маркетинг і SEO", tab_tools: "5. Інструменти", btn_open_tools: "🧰 Усі інструменти", btn_all_comp_tools: "🏆 Усі конкуренти та Ad Spy →", mistakes_hdr: "⚠️ Не допустіть цих помилок:", spec_find_maps: "Знайти місцевих фахівців на Google Maps ↗", spec_none_hint: "У цьому місті не знайшлось готового контакту у відкритій базі — відкрийте швидкий пошук фахівців на Google Maps:", cp_video: "🎬 Сценарій відео (15–30 сек):", cp_photo: "📸 Що показати на фото:", cp_post: "📌 Як оформити цю публікацію:", guide_tools: "Усі бізнес-інструменти зібрані тут за рівнями (Lite · Standard · Pro).", hdr_tools_hub: "🧰 Інструменти бізнесу", tools_hub_sub: "QR-стенд · Калькулятор прибутку · Радар 5 осей · Усі конкуренти · Ad Spy · Симулятори · OSINT 360° · RFM · AI-Рій", tier_all: "Усі (10)", tool_lbl_qr: "Збір відгуків 5★ на касі", tool_whatif_hdr: "🎛️ Симулятор «Точки важеля» (What-If P&L)", tool_whatif_base: "Базовий річний оборот", wi_traffic: "Трафік / заявки", wi_conv: "Конверсія", wi_check: "Середній чек", wi_repeat: "Повторні покупки", wi_margin: "Валова маржа", tool_ue_hdr: "📐 Юніт-економіка реклами (CAC / LTV)", ue_spend: "Реклама / міс", ue_clients: "Нових кл. / міс", ue_margin: "Маржа (%)", ue_freq: "Покупок / рік", ue_years: "Термін (років)", tool_rfm_hdr: "📊 RFM-аналізатор клієнтської бази (100% локально)", tool_rfm_demo: "⚡ Демо-база", tool_rfm_drop: "📂 Оберіть CSV-файл (Дата, ID клієнта, Сума)", tool_rfm_priv: "Файл обробляється локально у браузері.", tool_swarm_hdr: "🧠 Прозорість AI-Рою та експорт", btn_exp_csv: "📥 Контакти (CSV)", btn_exp_json: "💾 Повний JSON", tool_logs_btn: "Показати технічні логи скану ▾",
     pro_cta_title: "Потрібні готові клієнти, реклама та особистий радник?",
     pro_cta_sub: "Зберіть бойовий пакет SEO + Google/Meta Ads + контент-план на 30 днів або поставте будь-яке питання живому AI-директору.",
     pro_cta_mkt: "🚀 Бойовий пакет SEO/Ads",
@@ -1801,7 +1980,7 @@ const I18N = {
     rad_vis: "Sichtbarkeit & Zeiten",
     rad_mkt: "Marktposition",
     hdr_hours_lbl: "Öffnungszeiten",
-    tab_mkt: "5. Marketing & SEO",
+    tab_mkt: "4. Marketing & SEO", tab_tools: "5. Werkzeuge", btn_open_tools: "🧰 Alle Werkzeuge", btn_all_comp_tools: "🏆 Alle Wettbewerber & Ad Spy →", mistakes_hdr: "⚠️ Vermeiden Sie diese Fehler:", spec_find_maps: "Lokale Experten auf Google Maps suchen ↗", spec_none_hint: "Kein direkter Kontakt im offenen Verzeichnis gefunden — suchen Sie Experten direkt bei Google Maps:", cp_video: "🎬 Video-Idee (15–30 Sek.):", cp_photo: "📸 Foto-Idee:", cp_post: "📌 So setzen Sie den Beitrag um:", guide_tools: "Alle Business-Tools nach Stufen sortiert (Lite · Standard · Pro).", hdr_tools_hub: "🧰 Business-Werkzeuge", tools_hub_sub: "QR-Aufsteller · Gewinnrechner · 5-Achsen-Radar · Alle Wettbewerber · Ad Spy · Simulatoren · OSINT 360° · RFM · KI-Schwarm", tier_all: "Alle (10)", tool_lbl_qr: "5★ Bewertungen an der Theke", tool_whatif_hdr: "🎛️ What-If Gewinn-Simulator", tool_whatif_base: "Basis-Jahresumsatz", wi_traffic: "Besucher / Anfragen", wi_conv: "Abschlussquote", wi_check: "Durchschnittsbon", wi_repeat: "Wiederholungskäufe", wi_margin: "Rohertragsmarge", tool_ue_hdr: "📐 Werbe-Rentabilität (CAC / LTV)", ue_spend: "Werbung / Monat", ue_clients: "Neukunden / Monat", ue_margin: "Marge (%)", ue_freq: "Käufe / Jahr", ue_years: "Dauer (Jahre)", tool_rfm_hdr: "📊 RFM-Kundenanalyse (100% lokal im Browser, DSGVO-sicher)", tool_rfm_demo: "⚡ Demo-Daten laden", tool_rfm_drop: "📂 CSV-Datei wählen (Datum, Kunden-ID, Betrag)", tool_rfm_priv: "Ihre Daten verlassen niemals Ihren Browser.", tool_swarm_hdr: "🧠 KI-Schwarm Transparenz & Export", btn_exp_csv: "📥 Kontakte (CSV)", btn_exp_json: "💾 Vollständiges JSON", tool_logs_btn: "Technische Scan-Logs anzeigen ▾",
     pro_cta_title: "Fertige Kundenkampagnen & persönlicher KI-Berater?",
     pro_cta_sub: "Erstellen Sie das SEO + Google/Meta Ads Paket inkl. 30-Tage-Content-Plan oder fragen Sie direkt Ihren KI-Geschäftsberater.",
     pro_cta_mkt: "🚀 SEO & Ads Paket",
@@ -1979,7 +2158,7 @@ const I18N = {
     rad_vis: "Visibility & Hours",
     rad_mkt: "Market Position",
     hdr_hours_lbl: "Opening hours",
-    tab_mkt: "5. Marketing & SEO",
+    tab_mkt: "4. Marketing & SEO", tab_tools: "5. Tools", btn_open_tools: "🧰 All Tools", btn_all_comp_tools: "🏆 All Competitors & Ad Spy →", mistakes_hdr: "⚠️ Avoid these common mistakes:", spec_find_maps: "Find local specialists on Google Maps ↗", spec_none_hint: "No verified local specialist found in open directory — search local experts on Google Maps:", cp_video: "🎬 Short video idea (15–30s):", cp_photo: "📸 Photo idea:", cp_post: "📌 How to publish this:", guide_tools: "All business tools grouped by tier (Lite · Standard · Pro) — ready for future plan packaging.", hdr_tools_hub: "🧰 Business Tools Hub", tools_hub_sub: "QR Stand · Profit Calculator · 5-Axis Radar · All Competitors · Ad Spy · P&L/CAC/LTV Simulators · OSINT 360° · RFM · AI Swarm", tier_all: "All (10)", tool_lbl_qr: "Counter 5★ review stand", tool_whatif_hdr: "🎛️ What-If P&L Leverage Simulator", tool_whatif_base: "Baseline Annual Revenue", wi_traffic: "Traffic / Leads", wi_conv: "Conversion Rate", wi_check: "Average Order", wi_repeat: "Repeat Purchases", wi_margin: "Gross Margin", tool_ue_hdr: "📐 Ad Unit Economics (CAC / LTV)", ue_spend: "Ad Spend / mo", ue_clients: "New Clients / mo", ue_margin: "Margin (%)", ue_freq: "Orders / year", ue_years: "Lifespan (yrs)", tool_rfm_hdr: "📊 Local RFM Customer Analyzer (100% browser-only, GDPR-safe)", tool_rfm_demo: "⚡ Load Demo CSV", tool_rfm_drop: "📂 Click to upload CSV (Date, CustomerID, Amount)", tool_rfm_priv: "Processed strictly in your browser — never uploaded.", tool_swarm_hdr: "🧠 AI Swarm Transparency & Data Export", btn_exp_csv: "📥 Contacts (CSV)", btn_exp_json: "💾 Full JSON", tool_logs_btn: "Show technical scan logs ▾",
     pro_cta_title: "Want ready-to-launch ads & a live AI Business Director?",
     pro_cta_sub: "Generate a complete Local SEO + Google/Meta Ads + 30-day content battle pack or ask your personal AI advisor anything.",
     pro_cta_mkt: "🚀 SEO & Ads Battle Pack",
@@ -2132,11 +2311,15 @@ function getSpecRoleLabel(role) {
 }
 
 function scrollToQrStand() {
-  switchAuditTab("diagnosis");
+  openToolsFocus("toolQrBlock");
+}
+function openToolsFocus(elId) {
+  switchAuditTab("tools");
+  filterToolsTier("all");
   setTimeout(function() {
-    const el = document.getElementById("qrStandWrap");
-    if (el && !el.classList.contains("hidden")) el.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, 80);
+    const el = document.getElementById(elId);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 90);
 }
 
 function inferLetterLang(countryCode, countryStr, cityStr) {
@@ -2904,10 +3087,12 @@ function openAuditResult(fileId, rawReport, isCached) {
 }
 
 function switchAuditTab(tab) {
-  STATE.auditTab = tab;
-  document.querySelectorAll("#auditNav .nav-tab").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === tab); });
-  ["diagnosis", "plan", "competitors", "numbers", "marketing"].forEach(function(k) {
-    document.getElementById("tab" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("hidden", k !== tab);
+  const safeTab = (tab === "numbers") ? "tools" : tab;
+  STATE.auditTab = safeTab;
+  document.querySelectorAll("#auditNav .nav-tab").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === safeTab); });
+  ["diagnosis", "plan", "competitors", "marketing", "tools"].forEach(function(k) {
+    const el = document.getElementById("tab" + k.charAt(0).toUpperCase() + k.slice(1));
+    if (el) el.classList.toggle("hidden", k !== safeTab);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -2996,6 +3181,7 @@ function renderAuditAll(isCached) {
   renderPlanDetail();
   renderCompetitorsTab();
   initCalculator();
+  initToolsHubV14();
   renderMarketingTab();
   document.getElementById("auditDisclaimer").textContent = v.legalDisclaimer || "";
 }
@@ -3410,13 +3596,35 @@ function renderExplainerHtml(exp) {
       '<div class="ready-text-body">' + esc(exp.readyExample) + '</div></div>';
   }
   if (exp.commonMistakes && exp.commonMistakes.length) {
-    h += '<div style="font-size:13.5px;color:var(--red-text);margin-top:8px;">' + exp.commonMistakes.map(esc).join(" · ") + '</div>';
+    h += '<div class="mistakes-box"><div class="mistakes-title">' + esc(t("mistakes_hdr")) + '</div><ul class="mistakes-list">' +
+      exp.commonMistakes.map(function(m) { return '<li>' + esc(m) + '</li>'; }).join("") + '</ul></div>';
   }
   return h + '</div>';
 }
 
+function getFallbackSpecialistsForStep(isAud) {
+  const pool = [];
+  const seen = new Set();
+  const pushSp = function(sp) {
+    if (!sp || !sp.name) return;
+    const k = String(sp.name).toLowerCase().trim();
+    if (seen.has(k)) return;
+    seen.add(k);
+    pool.push(sp);
+  };
+  if (isAud && STATE.v10) {
+    (STATE.v10.allSpecialists || []).forEach(pushSp);
+    (STATE.v10.plan || []).forEach(function(st) { (st.specialists || []).forEach(pushSp); });
+  } else if (!isAud && STATE.startupData) {
+    (STATE.startupData.localSpecialists || []).forEach(pushSp);
+    (STATE.startupData.steps || []).forEach(function(st) { (st.specialists || []).forEach(pushSp); });
+  }
+  return pool.slice(0, 2);
+}
+
 function renderSpecialistBlock(taskText, specs, isPrimary, city) {
-  const list = Array.isArray(specs) ? specs : [];
+  const isAudNow = !document.getElementById("auditView").classList.contains("hidden");
+  let list = Array.isArray(specs) && specs.length ? specs : getFallbackSpecialistsForStep(isAudNow);
   let h = isPrimary ? '' : '<div class="divider"></div><div class="spec-section-title">' + esc(t("lbl_or_spec")) + '</div>';
   if (isPrimary && taskText) {
     h += '<div class="ready-text-box" style="margin-top:0;"><div class="ready-text-head"><span>' + esc(t("lbl_spec_brief")) + '</span>' +
@@ -3456,6 +3664,12 @@ function renderSpecialistBlock(taskText, specs, isPrimary, city) {
         '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + sIdx + ')">' + esc(t("btn_scan_biz")) + '</button>' +
         '</div></div>';
     }).join("") + '</div>';
+  } else {
+    const qCity = city || (STATE.v10 && STATE.v10.business && STATE.v10.business.city) || "";
+    const curSt = isAudNow ? (STATE.v10 && STATE.v10.plan && STATE.v10.plan[STATE.activeStepIdx]) : null;
+    const catQ = (curSt && curSt.category === "legal") ? "Steuerberater Rechtsanwalt" : "Marketing Webdesign Agentur";
+    const mUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(catQ + " " + qCity);
+    h += '<div class="spec-empty-box"><span>' + esc(t("spec_none_hint")) + '</span><a class="btn btn-soft btn-sm" href="' + esc(mUrl) + '" target="_blank" rel="noopener">' + esc(t("spec_find_maps")) + '</a></div>';
   }
   return h;
 }
@@ -3933,15 +4147,31 @@ function renderMarketingTab() {
   }).join("");
   html += '</div></div>';
 
-  // 4. 30-Day Content Calendar (Plain-Language Textbook Cards)
+  // 4. 30-Day Content Calendar (Deduplicated + Channel-Smart Labels)
   if (pk.contentPlan && pk.contentPlan.length) {
+    const seenCpT = new Set();
+    const seenCpC = new Set();
     html += '<div class="mkt-section"><h3 class="mkt-section-title" style="margin-bottom:12px;">' + esc(t("mkt_content_hdr")) + '</h3><div class="week-grid">' +
       pk.contentPlan.map(function(wk, wi) {
+        const cleanPosts = (wk.posts || []).filter(function(p) {
+          if (!p || !p.title) return false;
+          const tk = String(p.title).toLowerCase().replace(/[^a-zа-яёіїє0-9]/gi, "").slice(0, 30);
+          const ck = String(p.readyCaption || p.hook || "").toLowerCase().replace(/[^a-zа-яёіїє0-9]/gi, "").slice(0, 34);
+          if ((tk && seenCpT.has(tk)) || (ck && seenCpC.has(ck))) return false;
+          if (tk) seenCpT.add(tk);
+          if (ck) seenCpC.add(ck);
+          return true;
+        });
         return '<div class="week-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
           '<span class="pill pill-green" style="padding:2px 10px;font-size:12px;">' + esc(t("mkt_week")) + ' ' + (wk.week || (wi + 1)) + '</span>' +
           '<strong style="font-size:14.5px;color:var(--text);">' + esc(wk.theme || "") + '</strong></div>' +
-          (wk.posts || []).map(function(p) {
+          cleanPosts.map(function(p) {
             const capTxt = p.readyCaption || p.hook || "";
+            const guideTxt = p.actionGuide || p.whatToShoot || "";
+            const fmtBlob = (String(p.format || "") + " " + String(p.channel || "")).toLowerCase();
+            const guideLbl = /(video|reels|tiktok|shorts|видео|відео)/i.test(fmtBlob)
+              ? t("cp_video")
+              : (/(photo|фото|carousel|карусел|instagram)/i.test(fmtBlob) ? t("cp_photo") : t("cp_post"));
             return '<div class="cp-post-card">' +
               '<div class="cp-top-pills">' +
                 (p.dayLabel ? ('<span class="role-badge you">🗓️ ' + esc(p.dayLabel) + '</span>') : '') +
@@ -3949,7 +4179,7 @@ function renderMarketingTab() {
                 (p.format ? ('<span class="flag-chip">' + esc(p.format) + '</span>') : '') +
               '</div>' +
               '<div class="cp-title">' + esc(p.title || "") + '</div>' +
-              (p.whatToShoot ? ('<div class="cp-detail"><b>' + esc(t("cp_shoot")) + '</b> ' + esc(p.whatToShoot) + '</div>') : '') +
+              (guideTxt ? ('<div class="cp-detail"><b>' + esc(guideLbl) + '</b> ' + esc(guideTxt) + '</div>') : '') +
               (capTxt ? ('<div class="cp-caption-box"><div class="cp-caption-head"><span>' + esc(t("cp_caption")) + '</span><button type="button" class="psi-btn" onclick="copyText(this.getAttribute(\'data-copy\'))" data-copy="' + esc(capTxt) + '">' + esc(t("btn_copy")) + '</button></div><div>' + esc(capTxt) + '</div></div>') : '') +
               (p.whyItWorks ? ('<div class="cp-why"><b>' + esc(t("cp_why")) + '</b> ' + esc(p.whyItWorks) + '</div>') : '') +
             '</div>';
@@ -4149,7 +4379,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v14.0 Mega-Swarm",
+  openModal("Панель владельца B2B Nexus v14.2 Mega-Swarm",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">' +
@@ -4210,6 +4440,202 @@ async function adminSaveKeys() {
   if (sKey) { const r1 = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "save_ratings_key", serperKey: sKey, adminPin: pin }) }); res.keys = await r1.json(); }
   if (newPin.length >= 4) { const r2 = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "save_admin_pin", currentPin: pin, newPin: newPin }) }); res.pin = await r2.json(); if (res.pin.status === "success") sessionStorage.setItem("b2b_v10_pin", newPin); }
   o.textContent = JSON.stringify(res, null, 2);
+}
+
+
+// =========================================================================
+// TAB 5: TOOLS HUB (TIER FILTER + PORTED v6.0 SIMULATORS, RFM & SWARM EXPORT)
+// =========================================================================
+function filterToolsTier(tier, btn) {
+  document.querySelectorAll("#toolsTierPills .tier-pill-btn").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-tier-f") === tier);
+  });
+  document.querySelectorAll("#tabTools .tool-block").forEach(function(el) {
+    const tAttr = el.getAttribute("data-tier") || "lite";
+    el.classList.toggle("hidden", tier !== "all" && tAttr !== tier);
+  });
+}
+
+function initToolsHubV14() {
+  if (!STATE.v10) return;
+  const n = STATE.v10.numbers || {};
+  const b = STATE.v10.business || {};
+  const sym = b.currency || "€";
+  const wiSym = document.getElementById("wiSym");
+  const wiRev = document.getElementById("wiRev");
+  if (wiSym) wiSym.textContent = sym;
+  if (wiRev) wiRev.value = Math.max(12000, Math.round((n.monthlyRevenue || 14000) * 12));
+  const wiM = document.getElementById("wiM");
+  if (wiM) wiM.value = Math.max(15, Math.min(80, Math.round(n.grossMarginPct || 48)));
+  recalcWhatIfV14();
+
+  const ueCheck = document.getElementById("ueCheck");
+  const ueMargin = document.getElementById("ueMargin");
+  if (ueCheck) ueCheck.value = Math.max(5, Math.round(n.avgCheck || 35));
+  if (ueMargin) ueMargin.value = Math.max(15, Math.min(85, Math.round(n.grossMarginPct || 48)));
+  recalcUeV14();
+
+  const trBox = document.getElementById("toolsSwarmTrace");
+  const logBox = document.getElementById("toolsExecLogs");
+  if (trBox) {
+    const tr = STATE.v10.swarmTrace || {};
+    const nodes = [
+      { role: "1. Analyst & CFO", model: tr.analyst || (STATE.report && STATE.report.usedModel) || "AI" },
+      { role: "2. Plan Strategist", model: tr.strategist || (STATE.report && STATE.report.usedModel) || "AI" },
+      { role: "3. Market Hunter", model: tr.copywriter || (STATE.report && STATE.report.usedModel) || "AI" },
+      { role: "4. Critic Gate", model: tr.critic && tr.critic !== "skip" ? (tr.critic + " (" + (tr.criticFixes || 0) + " fixes)") : "Fast pass" }
+    ];
+    trBox.innerHTML = nodes.map(function(nd) {
+      return '<div class="swarm-node-card"><div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">' + esc(nd.role) + '</div><div style="font-weight:800;color:var(--accent-text);margin-top:3px;word-break:break-word;">' + esc(nd.model) + '</div></div>';
+    }).join("");
+  }
+  if (logBox) {
+    logBox.textContent = ((STATE.report && STATE.report.executionLogs) || []).join("\n") || "—";
+  }
+}
+
+function resetWhatIfV14() {
+  const ids = [["wiT", 10], ["wiC", 10], ["wiCh", 5], ["wiR", 8]];
+  ids.forEach(function(p) { const el = document.getElementById(p[0]); if (el) el.value = p[1]; });
+  initToolsHubV14();
+}
+
+function recalcWhatIfV14() {
+  const out = document.getElementById("wiOut");
+  if (!out || !STATE.v10) return;
+  const sym = (STATE.v10.business && STATE.v10.business.currency) || "€";
+  const rev = Math.max(1000, Number(document.getElementById("wiRev").value) || 120000);
+  const tV = Number(document.getElementById("wiT").value) || 0;
+  const cV = Number(document.getElementById("wiC").value) || 0;
+  const chV = Number(document.getElementById("wiCh").value) || 0;
+  const rV = Number(document.getElementById("wiR").value) || 0;
+  const mV = Number(document.getElementById("wiM").value) || 45;
+  document.getElementById("wiTVal").textContent = (tV >= 0 ? "+" : "") + tV + "%";
+  document.getElementById("wiCVal").textContent = (cV >= 0 ? "+" : "") + cV + "%";
+  document.getElementById("wiChVal").textContent = (chV >= 0 ? "+" : "") + chV + "%";
+  document.getElementById("wiRVal").textContent = (rV >= 0 ? "+" : "") + rV + "%";
+  document.getElementById("wiMVal").textContent = mV + "%";
+  const newRev = rev * (1 + tV / 100) * (1 + cV / 100) * (1 + chV / 100) * (1 + rV / 100);
+  const oldGM = rev * (mV / 100), newGM = newRev * (mV / 100);
+  const fix = oldGM * 0.72;
+  const oldNet = oldGM - fix, newNet = newGM - fix, delta = newNet - oldNet;
+  out.innerHTML =
+    '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Annual Revenue:</span><strong>' + esc(fmtMoney(newRev, sym)) + '</strong></div>' +
+    '<div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px;"><span>Net Profit / yr:</span><strong>' + esc(fmtMoney(oldNet, sym)) + ' → ' + esc(fmtMoney(newNet, sym)) + '</strong></div>' +
+    '<div style="margin-top:6px;font-size:16px;font-weight:800;color:' + (delta >= 0 ? 'var(--accent-text)' : 'var(--red-text)') + ';">' + (delta >= 0 ? '+' : '') + esc(fmtMoney(delta, sym)) + ' / yr</div>';
+}
+
+function recalcUeV14() {
+  const out = document.getElementById("ueOut");
+  if (!out || !STATE.v10) return;
+  const sym = (STATE.v10.business && STATE.v10.business.currency) || "€";
+  const sp = Math.max(0, Number(document.getElementById("ueSpend").value) || 0);
+  const cl = Math.max(1, Number(document.getElementById("ueClients").value) || 1);
+  const ch = Math.max(1, Number(document.getElementById("ueCheck").value) || 1);
+  const mg = Math.max(1, Math.min(100, Number(document.getElementById("ueMargin").value) || 40)) / 100;
+  const fr = Math.max(0.5, Number(document.getElementById("ueFreq").value) || 1);
+  const yr = Math.max(0.2, Number(document.getElementById("ueYears").value) || 1);
+  const cac = sp / cl, ltv = ch * mg * fr * yr, ratio = cac > 0 ? ltv / cac : 9.9;
+  const cls = ratio >= 3 ? "pill-green" : (ratio < 1.5 ? "pill-red" : "pill-amber");
+  const verdict = ratio >= 3 ? "✅ Healthy (LTV/CAC >= 3x): ads can be scaled safely."
+    : (ratio < 1.5 ? "🚨 Red Zone (< 1.5x): ads lose money — improve ticket or conversion first."
+    : "⚠️ Yellow Zone (1.5–3x): boost repeat purchases before raising ad spend.");
+  out.innerHTML =
+    '<div class="ue-grid" style="margin-bottom:10px;">' +
+      '<div class="ue-mini"><span>CAC</span><strong>' + esc(fmtMoney(cac, sym)) + '</strong></div>' +
+      '<div class="ue-mini"><span>LTV</span><strong style="color:var(--accent-text);">' + esc(fmtMoney(ltv, sym)) + '</strong></div>' +
+      '<div class="ue-mini"><span>LTV / CAC</span><strong>' + ratio.toFixed(1) + 'x</strong></div>' +
+    '</div>' +
+    '<div class="pill ' + cls + '" style="width:100%;justify-content:flex-start;padding:9px 12px;border-radius:10px;white-space:normal;">' + esc(verdict) + '</div>';
+}
+
+function onRfmFileV14(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = function(ev) { runRfmV14(ev.target.result); };
+  r.readAsText(f);
+}
+
+function loadDemoRfmV14() {
+  runRfmV14("Date,CustomerID,Amount\n2026-11-18,C01,420\n2026-10-25,C01,390\n2026-09-14,C01,510\n2026-11-05,C02,280\n2026-10-01,C02,310\n2026-06-15,C03,640\n2026-05-02,C03,580\n2026-11-02,C04,150\n2026-04-12,C05,190\n2026-11-22,C06,310\n2026-10-18,C06,295\n2026-09-29,C06,330");
+}
+
+function runRfmV14(txt) {
+  const out = document.getElementById("rfmOutV14");
+  if (!out) return;
+  const sym = (STATE.v10 && STATE.v10.business && STATE.v10.business.currency) || "€";
+  const lines = String(txt || "").split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
+  if (lines.length < 2) return;
+  const sep = lines[0].indexOf(";") !== -1 ? ";" : ",";
+  const cust = {};
+  let maxTs = 0;
+  for (let i = 1; i < lines.length; i++) {
+    const c = lines[i].split(sep).map(function(x) { return x.replace(/^"|"$/g, "").trim(); });
+    if (c.length < 3) continue;
+    const d = Date.parse(c[0]), id = c[1], amt = parseFloat(c[2].replace(/[^0-9.,-]/g, "").replace(",", ".")) || 0;
+    if (!id || amt <= 0) continue;
+    const ts = isNaN(d) ? Date.now() : d;
+    if (ts > maxTs) maxTs = ts;
+    if (!cust[id]) cust[id] = { ts: ts, f: 0, m: 0 };
+    if (ts > cust[id].ts) cust[id].ts = ts;
+    cust[id].f++; cust[id].m += amt;
+  }
+  const arr = Object.keys(cust).map(function(k) { return cust[k]; });
+  if (!arr.length) return;
+  const tot = arr.reduce(function(s, c) { return s + c.m; }, 0), avg = tot / arr.length;
+  const sg = { vip: 0, loyal: 0, sleep: 0, once: 0 };
+  arr.forEach(function(c) {
+    const days = Math.round((maxTs - c.ts) / 86400000);
+    if (c.f >= 3 && days <= 60 && c.m >= avg) sg.vip++;
+    else if (days > 90 && c.m >= avg * 0.9) sg.sleep++;
+    else if (c.f === 1) sg.once++;
+    else sg.loyal++;
+  });
+  out.innerHTML =
+    '<div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Clients: <strong>' + arr.length + '</strong> · Total Revenue: <strong>' + esc(fmtMoney(tot, sym)) + '</strong></div>' +
+    '<div class="rfm-grid">' +
+      '<div class="ue-mini"><span>🏆 VIP</span><strong style="color:var(--accent-text);">' + sg.vip + '</strong></div>' +
+      '<div class="ue-mini"><span>💎 Loyal</span><strong>' + sg.loyal + '</strong></div>' +
+      '<div class="ue-mini"><span>💤 Sleeping</span><strong style="color:var(--amber-text);">' + sg.sleep + '</strong></div>' +
+      '<div class="ue-mini"><span>⚡ One-time</span><strong>' + sg.once + '</strong></div>' +
+    '</div>';
+}
+
+function exportFullJsonV14() {
+  if (!STATE.report) return;
+  const nm = ((STATE.v10 && STATE.v10.business && STATE.v10.business.name) || "Audit").replace(/[^a-zA-Z0-9а-яА-Я_-]/g, "_");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(STATE.report, null, 2)], { type: "application/json" }));
+  a.download = "B2B_Nexus_v14_" + nm + ".json";
+  a.click();
+}
+
+function exportContactsCsvV14() {
+  if (!STATE.v10) return;
+  const b = STATE.v10.business || {};
+  const rows = [["Role", "Name", "Address", "Rating", "Email", "Phone", "Website"]];
+  const pushR = function(role, o) {
+    if (!o || !o.name) return;
+    rows.push([role, o.name, o.address || "", o.rating || "", o.email || "", o.phone || "", o.website || ""]);
+  };
+  pushR("Target", b);
+  (STATE.v10.competitors || []).forEach(function(c) { pushR("Competitor", c); });
+  (STATE.v10.neighbors || []).forEach(function(n) { pushR("Neighbor", n); });
+  const spSeen = new Set();
+  [].concat(STATE.v10.allSpecialists || [], (STATE.v10.plan || []).reduce(function(acc, s) { return acc.concat(s.specialists || []); }, [])).forEach(function(sp) {
+    if (!sp || !sp.name || spSeen.has(sp.name)) return;
+    spSeen.add(sp.name);
+    pushR("Specialist (" + (sp.role || "pro") + ")", sp);
+  });
+  const csv = "\uFEFF" + rows.map(function(r) {
+    return r.map(function(v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; }).join(",");
+  }).join("\n");
+  const nm = (b.name || "Contacts").replace(/[^a-zA-Z0-9а-яА-Я_-]/g, "_");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = "B2B_Contacts_" + nm + ".csv";
+  a.click();
 }
 
 (async function initApp() {

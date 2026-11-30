@@ -1,5 +1,19 @@
 [
   {
+    "id": "16rGA5nUDgvahCuHq6AodUcmB_kv7ca76",
+    "name": "Aral",
+    "niche": "Tankstelle und Kraftstoff",
+    "country": "Deutschland",
+    "city": "Kleve",
+    "address": "Deutschland, Kleve, Triftstraße 118/120",
+    "website": "https://tankstelle.aral.de/tankstelle/14124100",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=tankstelle.aral.de",
+    "rating": "4.1/5.0",
+    "score": 68,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-30T10:00:13.899Z"
+  },
+  {
     "id": "1OPljER6AkNfKxTn9iYlC_WKQcjn3CeSJ",
     "name": "JET Tankstelle",
     "niche": "Tankstelle und Kraftstoffverkauf",
@@ -684,19 +698,5 @@
     "score": 78,
     "schemaVersion": "10.6",
     "createdAt": "2026-11-28T08:39:45.577Z"
-  },
-  {
-    "id": "1AIewVIQSBeMlSfSCcrw2HqEBMM9lp21k",
-    "name": "Pâtisserie Riviera",
-    "niche": "Кондитерская",
-    "country": "Монако",
-    "city": "Monaco",
-    "address": "Монако, Monaco, 27 Bd des Moulins",
-    "website": "https://www.riviera1955.com/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=riviera1955.com",
-    "rating": "4.4/5.0",
-    "score": 78,
-    "schemaVersion": "10.6",
-    "createdAt": "2026-11-28T08:39:06.706Z"
   }
 ]

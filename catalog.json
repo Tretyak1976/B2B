@@ -1,5 +1,19 @@
 [
   {
+    "id": "14oFhyisbY_Answ2OeoY-2VnhW1yGqyrq",
+    "name": "Daggis Hundesnacks & BARF-Shop",
+    "niche": "Магазин натуральных кормов и BARF-продукции для собак",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Str. 114",
+    "website": "http://www.barf-kleve.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=barf-kleve.de",
+    "rating": "4.7/5.0",
+    "score": 67,
+    "schemaVersion": "14.4",
+    "createdAt": "2026-11-30T17:20:54.647Z"
+  },
+  {
     "id": "1GLoazBNlOHC478MOzIfPviVI7g5OBF8R",
     "name": "Bäckerei Horsthemke",
     "niche": "Местная пекарня и кафе",
@@ -82,20 +96,6 @@
     "score": 79,
     "schemaVersion": "14.1",
     "createdAt": "2026-11-30T12:47:27.881Z"
-  },
-  {
-    "id": "1hN9myhLSUwABcG2vCFoEdIA4B2he-NjV",
-    "name": "Daggis Hundesnacks & BARF-Shop",
-    "niche": "Магазин кормов и аксессуаров для домашних животных",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 114",
-    "website": "http://www.barf-kleve.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=barf-kleve.de",
-    "rating": "4.7/5.0",
-    "score": 73,
-    "schemaVersion": "14.1",
-    "createdAt": "2026-11-30T12:38:47.353Z"
   },
   {
     "id": "1lXwgvMdM1sIFKBVPSSgzc_tXDWZlxNZs",

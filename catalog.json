@@ -1,5 +1,19 @@
 [
   {
+    "id": "1kXtcfjkRBiR-UVtPgIov9Sd-hPK3xqFw",
+    "name": "Sparkasse Rhein-Maas - Hauptstelle",
+    "niche": "Банковское отделение",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Hagsche Str. 33",
+    "website": "http://www.skrm.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=skrm.de",
+    "rating": "4.1/5.0",
+    "score": 62,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-30T08:40:17.271Z"
+  },
+  {
     "id": "1WZu5OVGnkquHm0Nf6Hmaiz-0KNj7Cp4k",
     "name": "Volksbank Kleverland eG, Kundenzentrum Kleve",
     "niche": "Банковские услуги для частных и бизнес‑клиентов",
@@ -684,19 +698,5 @@
     "score": 68,
     "schemaVersion": "10.5",
     "createdAt": "2026-11-28T08:27:55.104Z"
-  },
-  {
-    "id": "1Vr_3gKPQDZhO5ahmCUkvtAPuNCwV6Ab4",
-    "name": "Chocolatería Puerta Del Sol - Spanish Food - Chocolate & Churros - Churrería",
-    "niche": "Чуррос и шоколадные напитки",
-    "country": "Испания",
-    "city": "Madrid",
-    "address": "Испания, Madrid, C. del Correo",
-    "website": "",
-    "logoUrl": "",
-    "rating": "3.8/5.0",
-    "score": 68,
-    "schemaVersion": "10.5",
-    "createdAt": "2026-11-28T08:21:24.758Z"
   }
 ]

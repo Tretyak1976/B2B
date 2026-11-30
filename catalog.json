@@ -1,5 +1,19 @@
 [
   {
+    "id": "1S8MnVlZ1uaWWbKaNyt2EtNM-4gjCMNJK",
+    "name": "Dr. Pascal Schnabel MSc, Zahnarzt in Kleve",
+    "niche": "Стоматологія",
+    "country": "Німеччина",
+    "city": "Kleve",
+    "address": "Німеччина, Kleve, Emmericher Str. 109",
+    "website": "http://www.zahnarztkleve.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=zahnarztkleve.de",
+    "rating": "4.5/5.0",
+    "score": 70,
+    "schemaVersion": "14.1",
+    "createdAt": "2026-11-30T15:45:56.074Z"
+  },
+  {
     "id": "1W49RdqXavHJwA1uU-d-1ZvlTbxHXn0C9",
     "name": "JET Tankstelle",
     "niche": "Заправна станція",
@@ -684,19 +698,5 @@
     "score": 68,
     "schemaVersion": "11.0",
     "createdAt": "2026-11-28T08:57:24.870Z"
-  },
-  {
-    "id": "1UZ1xwvB-U03uDtmoB-YYGp4DfDd5-wN5",
-    "name": "Bvlgari Resort Dubai",
-    "niche": "Роскошный отель",
-    "country": "ОАЭ",
-    "city": "دبي",
-    "address": "ОАЭ, Jumeirah Bay Island - Dubai - Vereinigte Arabische Emirate",
-    "website": "https://www.bulgarihotels.com/en_US/dubai?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=bulgarihotels.com",
-    "rating": "4.6/5.0",
-    "score": 78,
-    "schemaVersion": "10.6",
-    "createdAt": "2026-11-28T08:43:03.812Z"
   }
 ]

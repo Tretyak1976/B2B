@@ -1,5 +1,19 @@
 [
   {
+    "id": "1V-xf41Sph8Hxn7FU5xPRlzZEfx24cPR0",
+    "name": "TOTAL Gas Station",
+    "niche": "Заправочная станция",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Str. 99",
+    "website": "https://www.circlek-deutschland.de/tankstellenfinder",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=circlek-deutschland.de",
+    "rating": "4.3/5.0",
+    "score": 68,
+    "schemaVersion": "13.0",
+    "createdAt": "2026-11-30T09:47:19.481Z"
+  },
+  {
     "id": "1kXtcfjkRBiR-UVtPgIov9Sd-hPK3xqFw",
     "name": "Sparkasse Rhein-Maas - Hauptstelle",
     "niche": "Банковское отделение",
@@ -684,19 +698,5 @@
     "score": 58,
     "schemaVersion": "10.5",
     "createdAt": "2026-11-28T08:35:08.437Z"
-  },
-  {
-    "id": "1ls2WxSNC5GUfxGX3XripJiIdTwQQEqoV",
-    "name": "Bundespolizeiinspektion Kleve",
-    "niche": "Полицейская инспекция",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 92-94",
-    "website": "https://www.bundespolizei.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=bundespolizei.de",
-    "rating": "N/A",
-    "score": 68,
-    "schemaVersion": "10.5",
-    "createdAt": "2026-11-28T08:27:55.104Z"
   }
 ]

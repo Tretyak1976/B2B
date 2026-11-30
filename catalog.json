@@ -1,5 +1,19 @@
 [
   {
+    "id": "1v26JmLyR3HziM9AyjqMnmatg4ObNHvpO",
+    "name": "Küchen Studio Peter Boekesteijn",
+    "niche": "Магазин кухонь",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Str. 88",
+    "website": "http://www.kspb.nl/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
+    "rating": "4.9/5.0",
+    "score": 62,
+    "schemaVersion": "14.1",
+    "createdAt": "2026-11-30T12:55:09.243Z"
+  },
+  {
     "id": "16drdt3vUKUh7hk7Z2zDzIW6n5MYBLszs",
     "name": "MediaMarkt Kleve",
     "niche": "Электроника и бытовая техника",
@@ -418,20 +432,6 @@
     "score": 68,
     "schemaVersion": "12.1",
     "createdAt": "2026-11-29T10:29:59.402Z"
-  },
-  {
-    "id": "14rJV3furFTVQrGCoazA9u3El0r7cNIBl",
-    "name": "Küchen Studio Peter Boekesteijn",
-    "niche": "Мебель и кухни",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 88",
-    "website": "http://www.kspb.nl/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
-    "rating": "4.9/5.0",
-    "score": 58,
-    "schemaVersion": "12.1",
-    "createdAt": "2026-11-29T10:27:43.214Z"
   },
   {
     "id": "1DlsOot7a2cVoCBPpJK6U5ZrNaHH2Qoew",

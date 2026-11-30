@@ -805,7 +805,7 @@ button, input, select { font-family: inherit; }
 }
 .rfp-lang-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
 
-/* ===== v14.3 TOOLS HUB (LITE / STANDARD / PRO TIERS) & CLEAR MISTAKES BOX ===== */
+/* ===== v14.4 TOOLS HUB (LITE / STANDARD / PRO TIERS) & CLEAR MISTAKES BOX ===== */
 .tools-tier-bar {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -859,7 +859,7 @@ button, input, select { font-family: inherit; }
   .rfm-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* ===== v14.3 CO-LAB SWARM MISSION CONTROL (SCANNING MODE) ===== */
+/* ===== v14.4 CO-LAB SWARM MISSION CONTROL (SCANNING MODE) ===== */
 .mc-shell {
   background: radial-gradient(circle at 18% 12%, #11243a 0%, #07101c 55%, #040811 100%);
   border: 1px solid rgba(56, 189, 248, 0.25);
@@ -1002,7 +1002,7 @@ button, input, select { font-family: inherit; }
   .mc-canvas-wrap { height: 170px; }
 }
 
-/* ===== v14.3 FACADE 360° STUDIO & BEFORE/AFTER SPLIT SLIDER ===== */
+/* ===== v14.4 FACADE 360° STUDIO & BEFORE/AFTER SPLIT SLIDER ===== */
 .mc-stage-photo-bg {
   position: absolute; inset: 0; background-size: cover; background-position: center;
   opacity: 0.24; filter: saturate(1.1) contrast(1.1); pointer-events: none; z-index: 1;
@@ -1051,13 +1051,237 @@ button, input, select { font-family: inherit; }
 @media (max-width: 860px) {
   .f360-hero, .f360-concepts-grid { grid-template-columns: 1fr; }
 }
+
+/* =========================================================================
+   v14.4 OBSIDIAN-EMERALD BENTO COCKPIT THEME (DEFAULT) + LIGHT TOGGLE
+   ========================================================================= */
+body.theme-obsidian {
+  --bg: #070d10;
+  --surface: rgba(13, 23, 28, 0.92);
+  --surface-soft: rgba(18, 32, 38, 0.9);
+  --border: rgba(16, 185, 129, 0.18);
+  --border-strong: rgba(52, 211, 153, 0.34);
+  --text: #eef6f4;
+  --text-muted: #93adb3;
+  --text-light: #647c82;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.38);
+  --accent-text: #34d399;
+  --red-bg: rgba(220, 38, 38, 0.14);
+  --red-text: #fca5a5;
+  --red-border: rgba(248, 113, 113, 0.38);
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --amber-text: #fcd34d;
+  --amber-border: rgba(251, 191, 36, 0.36);
+  --danger: #f87171;
+  --danger-bg: rgba(220, 38, 38, 0.14);
+  --warn: #fbbf24;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 12px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(52, 211, 153, 0.08);
+  background:
+    radial-gradient(circle at 14% 8%, rgba(16, 185, 129, 0.12), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.10), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.05), transparent 44%),
+    #070d10;
+  background-attachment: fixed;
+}
+body.theme-obsidian .topbar {
+  background: rgba(7, 13, 16, 0.88);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+body.theme-obsidian .hero-toggle { background: rgba(15, 28, 34, 0.9); border: 1px solid var(--border); }
+body.theme-obsidian .hero-tab.active { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+body.theme-obsidian .search-card,
+body.theme-obsidian .card,
+body.theme-obsidian .how3-card,
+body.theme-obsidian .history-card,
+body.theme-obsidian .plan-progress-card,
+body.theme-obsidian .tools-tier-bar,
+body.theme-obsidian .startup-bar,
+body.theme-obsidian .modal-card,
+body.theme-obsidian .ac-dropdown,
+body.theme-obsidian .spec-card,
+body.theme-obsidian .week-card,
+body.theme-obsidian .script-card {
+  background: linear-gradient(160deg, rgba(16, 28, 34, 0.94) 0%, rgba(10, 18, 22, 0.96) 100%);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+body.theme-obsidian .tab-guide {
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.2) 0%, rgba(16, 185, 129, 0.15) 100%);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+}
+body.theme-obsidian .ghost-banner {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.36) 0%, rgba(69, 10, 10, 0.5) 100%);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+body.theme-obsidian .ghost-title { color: #fecaca; }
+body.theme-obsidian .ghost-desc { color: #fca5a5; }
+body.theme-obsidian .explain-box { background: rgba(6, 78, 59, 0.25); border-color: rgba(16, 185, 129, 0.38); }
+body.theme-obsidian .mkt-hero-card,
+body.theme-obsidian .qr-stand-card {
+  background: linear-gradient(145deg, rgba(14, 26, 31, 0.96) 0%, rgba(6, 78, 59, 0.28) 100%);
+  border-color: rgba(16, 185, 129, 0.38);
+}
+body.theme-obsidian .qr-preview-box { background: #ffffff; color: #0f172a; }
+body.theme-obsidian .cp-caption-box { background: rgba(7, 13, 16, 0.72); color: #e2e8f0; border-color: rgba(52, 211, 153, 0.3); }
+body.theme-obsidian .biz-niche-pill,
+body.theme-obsidian .role-badge,
+body.theme-obsidian .ac-niche-chip { background: rgba(30, 41, 59, 0.75); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.25); }
+body.theme-obsidian .role-badge.you { background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
+body.theme-obsidian .role-badge.dir { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+body.theme-obsidian .role-badge.comp { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+body.theme-obsidian .flag-chip.info { background: rgba(14, 116, 144, 0.25); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+body.theme-obsidian .ext-rev-chip { background: rgba(15, 23, 42, 0.8); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.28); }
+body.theme-obsidian .adspy-btn.meta { background: rgba(29, 78, 216, 0.24); color: #93c5fd; border-color: rgba(96, 165, 250, 0.35); }
+body.theme-obsidian .adspy-btn.google { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); }
+body.theme-obsidian .ad-hl { color: #7dd3fc; }
+body.theme-obsidian .mistakes-list { color: #fecaca; }
+body.theme-obsidian .tier-pill-btn.active { background: linear-gradient(135deg, #10b981, #059669); color: #04120e; border-color: #34d399; }
+body.theme-obsidian .help-q { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+body.theme-obsidian .progress-track,
+body.theme-obsidian .plan-prog-track { background: rgba(148, 163, 184, 0.16); }
+body.theme-obsidian .radar-svg-wrap text { fill: #cbd5e1 !important; }
+body.theme-obsidian .radar-svg-wrap polygon[fill="none"],
+body.theme-obsidian .radar-svg-wrap line { stroke: rgba(148, 163, 184, 0.24) !important; }
+body.theme-obsidian .field-input,
+body.theme-obsidian .calc-num-input,
+body.theme-obsidian .advisor-input-bar textarea { background: rgba(7, 13, 16, 0.78); color: #f1f5f9; border-color: rgba(148, 163, 184, 0.28); }
+body.theme-obsidian .rfp-lang-bar { background: rgba(14, 116, 144, 0.22); border-color: rgba(56, 189, 248, 0.35); color: #bae6fd; }
+body.theme-obsidian .rfp-lang-btn { background: rgba(15, 23, 42, 0.8); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+body.theme-obsidian .social-chip { background: rgba(15, 23, 42, 0.78); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.28); }
+body.theme-obsidian .back-trail-btn { background: rgba(30, 64, 175, 0.28) !important; color: #93c5fd !important; border-color: rgba(96, 165, 250, 0.35) !important; }
+body.theme-obsidian .btn-outline { background: rgba(15, 26, 31, 0.82); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); }
+body.theme-obsidian .btn-outline:hover { background: rgba(24, 42, 49, 0.95); border-color: #34d399; color: #fff; }
+body.theme-obsidian .btn-soft:hover { background: rgba(16, 185, 129, 0.26); }
+
+/* ===== v14.4 MAXIMALLY ALIVE MISSION CONTROL ENHANCEMENTS ===== */
+.mc-shell {
+  background:
+    radial-gradient(circle at 16% 14%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 84% 22%, rgba(6, 182, 212, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #071115 0%, #050a0d 55%, #030709 100%);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(16, 185, 129, 0.08), inset 0 1px 0 rgba(52, 211, 153, 0.16);
+}
+.mc-canvas-wrap { height: 245px; background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08), rgba(2, 6, 10, 0.92)); border-color: rgba(16, 185, 129, 0.24); }
+.mc-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-right: 4px; vertical-align: middle; }
+.mc-eq i { display: block; width: 2.5px; border-radius: 2px; background: #34d399; animation: mcEqBar 0.7s ease-in-out infinite alternate; }
+.mc-eq i:nth-child(2) { animation-delay: 0.18s; background: #38bdf8; }
+.mc-eq i:nth-child(3) { animation-delay: 0.36s; background: #10b981; }
+@keyframes mcEqBar { 0% { height: 3px; opacity: 0.5; } 100% { height: 12px; opacity: 1; } }
+
+.mc-reticle {
+  position: absolute; width: 16px; height: 16px; border-color: rgba(52, 211, 153, 0.78);
+  border-style: solid; pointer-events: none; z-index: 4;
+}
+.mc-reticle.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.mc-reticle.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.mc-reticle.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.mc-reticle.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+.mc-scanline-v {
+  position: absolute; top: 0; bottom: 0; width: 2px; left: 0;
+  background: linear-gradient(180deg, transparent, rgba(16, 185, 129, 0.85), rgba(56, 189, 248, 0.85), transparent);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+  animation: mcScanV 4.2s ease-in-out infinite; pointer-events: none; z-index: 3;
+}
+@keyframes mcScanV { 0% { left: 4%; opacity: 0.2; } 50% { left: 94%; opacity: 0.9; } 100% { left: 4%; opacity: 0.2; } }
+
+.mc-spec-wrap {
+  position: relative; z-index: 2; height: 28px; margin-top: 10px;
+  display: flex; align-items: flex-end; gap: 3px; opacity: 0.82;
+}
+.mc-spec-bar {
+  flex: 1; border-radius: 3px 3px 0 0; min-height: 4px;
+  background: linear-gradient(180deg, #38bdf8, #10b981);
+  transition: height 0.18s ease;
+}
+.mc-mod-fill {
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, #059669, #10b981, #38bdf8);
+}
+.mc-mod-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: mcShimmer 1.6s linear infinite;
+}
+@keyframes mcShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.mc-providers-strip {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+}
+.mc-prov-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.22); color: #94a3b8; transition: all 0.3s;
+}
+.mc-prov-pill.lit { border-color: rgba(16, 185, 129, 0.65); color: #34d399; background: rgba(6, 78, 59, 0.4); box-shadow: 0 0 10px rgba(16, 185, 129, 0.25); }
+.mc-prov-pill.busy { border-color: rgba(245, 158, 11, 0.65); color: #fcd34d; background: rgba(120, 53, 15, 0.35); }
+
+/* ===== v14.4 FACADE 360° PRO STUDIO (3-PHOTO GALLERY + SPLIT HANDLE + FULL ARCHITECTURAL DOSSIER) ===== */
+.f360-ba-handle {
+  position: absolute; top: 50%; left: 52%; transform: translate(-50%, -50%);
+  width: 38px; height: 38px; border-radius: 50%; z-index: 4; pointer-events: none;
+  background: rgba(7, 13, 16, 0.9); border: 2px solid #34d399; color: #34d399;
+  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+}
+.f360-gallery-3 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 18px;
+}
+.f360-gal-card {
+  border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden;
+  background: var(--surface-soft); cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column;
+}
+.f360-gal-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+.f360-gal-card.active { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), var(--shadow-md); }
+.f360-gal-thumb { position: relative; aspect-ratio: 16 / 10; background: #050a0d; overflow: hidden; }
+.f360-gal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.f360-gal-mode {
+  position: absolute; bottom: 7px; right: 7px; font-size: 10px; font-weight: 800;
+  padding: 2px 7px; border-radius: 999px; background: rgba(7, 13, 16, 0.85);
+  color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45);
+}
+.f360-gal-info { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.f360-dossier {
+  border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+  background: var(--surface-soft); margin-top: 10px;
+}
+.f360-zones-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+.f360-zone-card {
+  border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px;
+  background: var(--surface); font-size: 13px; line-height: 1.48;
+}
+.f360-zone-title { font-weight: 800; font-size: 13.5px; color: var(--accent-text); margin-bottom: 6px; }
+.f360-cost-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.f360-cost-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); }
+.f360-cost-table tr:last-child td { border-bottom: none; }
+.f360-score-bar { height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; margin-top: 5px; }
+.f360-score-bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #38bdf8); }
+.f360-issues-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 10px 0 12px; }
+.f360-issue-item {
+  border: 1px solid var(--red-border); background: var(--red-bg); border-radius: 10px;
+  padding: 9px 11px; font-size: 12.5px; line-height: 1.45;
+}
+.f360-loader-live {
+  background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.15), rgba(7, 13, 16, 0.96));
+  border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 14px; padding: 22px 18px;
+  color: #e2e8f0; text-align: center; position: relative; overflow: hidden;
+}
+@media (max-width: 860px) {
+  .f360-gallery-3, .f360-zones-grid, .f360-issues-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
-<body>
+<body class="theme-obsidian">
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v14.3 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v14.4 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -1086,7 +1310,7 @@ button, input, select { font-family: inherit; }
         </svg>
       </span>
       <span class="brand-text-wrap">
-        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v14.3</span></span>
+        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v14.4</span></span>
         <span class="brand-sub">Global Business Compass</span>
       </span>
     </div>
@@ -1112,6 +1336,7 @@ button, input, select { font-family: inherit; }
         <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">UK</button><span class="lang-sep">|</span>
         <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
       </div>
+      <button id="btnThemeToggle" class="btn btn-outline btn-sm" onclick="toggleUiTheme()" title="Theme">☀️</button>
       <button id="btnPdfTop" class="btn btn-outline btn-sm hidden" onclick="exportPdf()">
         <span>📄</span><span>PDF</span>
       </button>
@@ -1194,13 +1419,13 @@ button, input, select { font-family: inherit; }
     </div>
   </section>
 
-  <!-- LOADER: CO-LAB SWARM MISSION CONTROL (v14.3) -->
+  <!-- LOADER: CO-LAB SWARM MISSION CONTROL (v14.4 LIVE HOLOGRAPHIC COCKPIT) -->
   <section id="loaderView" class="mc-shell hidden">
     <div class="mc-topbar">
       <div class="mc-brand-left">
         <span class="mc-live-dot"></span>
         <div style="min-width:0;">
-          <div class="mc-title-tag">CO-LAB SWARM MISSION CONTROL · v14.3</div>
+          <div class="mc-title-tag">CO-LAB SWARM MISSION CONTROL · v14.4 LIVE</div>
           <div id="loaderTitle" class="mc-target-name">B2B Nexus</div>
         </div>
       </div>
@@ -1211,47 +1436,50 @@ button, input, select { font-family: inherit; }
     </div>
 
     <div class="mc-grid">
-      <!-- LEFT: NEURAL SWARM GRAPH + REAL AGENTS -->
+      <!-- LEFT: 60 FPS NEURAL CONSTELLATION + LIVE AGENT EQUALIZERS -->
       <div class="mc-panel">
         <div class="mc-panel-head">
-          <span>⚡ РОЙ ИИ-АГЕНТОВ</span>
-          <span id="mcSwarmState" style="color:#38bdf8;">ACTIVE</span>
+          <span>⚡ НЕЙРОСЕТЬ РОЯ ИИ</span>
+          <span id="mcSwarmState" style="color:#34d399;">● ONLINE</span>
         </div>
         <div class="mc-canvas-wrap"><canvas id="mcSwarmCanvas"></canvas></div>
         <div class="mc-agents-list">
           <div id="mcAgOsint" class="mc-agent-row active">
-            <div style="min-width:0;"><div class="mc-agent-role">OSINT 360°</div><div id="mcAgOsintM" class="mc-agent-model">Google Maps · DNS · Web</div></div>
+            <div style="min-width:0;"><div class="mc-agent-role"><span class="mc-eq"><i></i><i></i><i></i></span>OSINT 360°</div><div id="mcAgOsintM" class="mc-agent-model">Google Maps · DNS · Web</div></div>
             <span id="mcAgOsintS" class="mc-agent-st active">SCAN</span>
           </div>
           <div id="mcAgAnalyst" class="mc-agent-row">
-            <div style="min-width:0;"><div class="mc-agent-role">Агент 1 · Аналитик</div><div id="mcAgAnalystM" class="mc-agent-model">Ожидание фактов...</div></div>
+            <div style="min-width:0;"><div class="mc-agent-role">Агент 1 · Аналитик &amp; CFO</div><div id="mcAgAnalystM" class="mc-agent-model">Ожидание фактов...</div></div>
             <span id="mcAgAnalystS" class="mc-agent-st wait">WAIT</span>
           </div>
           <div id="mcAgStrategist" class="mc-agent-row">
-            <div style="min-width:0;"><div class="mc-agent-role">Агент 2 · Стратег</div><div id="mcAgStrategistM" class="mc-agent-model">Ожидание фактов...</div></div>
+            <div style="min-width:0;"><div class="mc-agent-role">Агент 2 · Стратег плана</div><div id="mcAgStrategistM" class="mc-agent-model">Ожидание фактов...</div></div>
             <span id="mcAgStrategistS" class="mc-agent-st wait">WAIT</span>
           </div>
           <div id="mcAgCopywriter" class="mc-agent-row">
-            <div style="min-width:0;"><div class="mc-agent-role">Агент 3 · Рынок</div><div id="mcAgCopywriterM" class="mc-agent-model">Ожидание фактов...</div></div>
+            <div style="min-width:0;"><div class="mc-agent-role">Агент 3 · Охотник рынка</div><div id="mcAgCopywriterM" class="mc-agent-model">Ожидание фактов...</div></div>
             <span id="mcAgCopywriterS" class="mc-agent-st wait">WAIT</span>
           </div>
           <div id="mcAgCritic" class="mc-agent-row">
-            <div style="min-width:0;"><div class="mc-agent-role">ИИ-Судья · Critic Gate</div><div id="mcAgCriticM" class="mc-agent-model">Финальный контроль</div></div>
+            <div style="min-width:0;"><div class="mc-agent-role">ИИ-Судья · Critic Gate</div><div id="mcAgCriticM" class="mc-agent-model">Проверка фактов и законов</div></div>
             <span id="mcAgCriticS" class="mc-agent-st wait">WAIT</span>
           </div>
         </div>
       </div>
 
-      <!-- CENTER: TARGET X-RAY MESH + LIVE DEBATES TERMINAL -->
+      <!-- CENTER: DUAL-BEAM TARGET X-RAY + LIVE SPECTRUM + DEBATES TERMINAL -->
       <div class="mc-center-col">
         <div class="mc-stage">
           <div id="mcStagePhotoBg" class="mc-stage-photo-bg"></div>
+          <span class="mc-reticle tl"></span><span class="mc-reticle tr"></span>
+          <span class="mc-reticle bl"></span><span class="mc-reticle br"></span>
           <div class="mc-scanline"></div>
+          <div class="mc-scanline-v"></div>
           <div class="mc-stage-hero">
             <div id="mcTargetVisual"><span class="entity-mono lg">B</span></div>
             <div style="min-width:0;flex:1;">
-              <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:0.06em;text-transform:uppercase;">LIVE TARGET X-RAY &amp; MESH</div>
-              <div id="mcStageBiz" style="font-size:16px;font-weight:800;color:#ffffff;margin-top:2px;">Инициализация разведки...</div>
+              <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:0.06em;text-transform:uppercase;">LIVE TARGET X-RAY · HOLOGRAPHIC MESH</div>
+              <div id="mcStageBiz" style="font-size:16.5px;font-weight:800;color:#ffffff;margin-top:2px;">Инициализация разведки...</div>
               <div id="loaderMsg" style="font-size:12.5px;color:#94a3b8;margin-top:3px;">Подключаем источники и модели Роя...</div>
             </div>
           </div>
@@ -1259,14 +1487,24 @@ button, input, select { font-family: inherit; }
             <span class="mc-hud-chip">🛰️ Поиск в Google Maps...</span>
             <span class="mc-hud-chip">🌐 X-Ray сайта &amp; DNS</span>
           </div>
+          <div id="mcSpectrum" class="mc-spec-wrap" aria-hidden="true"></div>
         </div>
 
         <div class="mc-debates">
           <div class="mc-panel-head" style="margin-bottom:8px;">
             <span>💬 ДИАЛОГ И СПОР МОДЕЛЕЙ (LIVE DEBATES)</span>
-            <button type="button" id="mcTechToggle" class="psi-btn" style="background:rgba(30,41,59,0.9);color:#bae6fd;border-color:rgba(56,189,248,0.35);font-size:11px;" onclick="toggleMcTechMode()">Тех-лог: ВЫКЛ</button>
+            <button type="button" id="mcTechToggle" class="psi-btn" style="background:rgba(16,185,129,0.14);color:#6ee7b7;border-color:rgba(16,185,129,0.38);font-size:11px;" onclick="toggleMcTechMode()">Тех-лог: ВЫКЛ</button>
           </div>
           <div id="mcDebateFeed" class="mc-debate-feed"></div>
+          <div id="mcProvidersStrip" class="mc-providers-strip">
+            <span class="mc-prov-pill" data-p="maps">Maps OSINT</span>
+            <span class="mc-prov-pill" data-p="dns">DNS/SSL</span>
+            <span class="mc-prov-pill" data-p="groq">Groq</span>
+            <span class="mc-prov-pill" data-p="gemini">Gemini</span>
+            <span class="mc-prov-pill" data-p="mistral">Mistral</span>
+            <span class="mc-prov-pill" data-p="cloudflare">Cloudflare</span>
+            <span class="mc-prov-pill" data-p="critic">Critic Gate</span>
+          </div>
         </div>
       </div>
 
@@ -1274,7 +1512,7 @@ button, input, select { font-family: inherit; }
       <div class="mc-panel">
         <div class="mc-panel-head">
           <span>📦 СБОРКА МОДУЛЕЙ</span>
-          <span style="color:#34d399;">LIVE</span>
+          <span style="color:#34d399;">STREAMING</span>
         </div>
         <div class="mc-modules-list">
           <div id="mcMod1" class="mc-mod-card">
@@ -3349,10 +3587,25 @@ async function startAudit() {
 }
 
 const MC_STATE = {
-  timerId: null, rafId: null, startMs: 0, pct: 10, techMode: false,
+  timerId: null, rafId: null, heartbeatId: null, specId: null,
+  startMs: 0, pct: 10, techMode: false, pulseWave: 0, hbStep: 0,
   nodes: { osint: "active", analyst: "wait", strategist: "wait", copywriter: "wait", critic: "wait" },
-  facts: {}, debates: []
+  facts: {}, debates: [], serverGotPhase: {}
 };
+
+function initUiTheme() {
+  const saved = localStorage.getItem("b2b_v14_theme") || "obsidian";
+  const isDark = saved !== "light";
+  document.body.classList.toggle("theme-obsidian", isDark);
+  const btn = document.getElementById("btnThemeToggle");
+  if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+}
+function toggleUiTheme() {
+  const isDark = document.body.classList.toggle("theme-obsidian");
+  localStorage.setItem("b2b_v14_theme", isDark ? "obsidian" : "light");
+  const btn = document.getElementById("btnThemeToggle");
+  if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+}
 
 function toggleMcTechMode() {
   MC_STATE.techMode = !MC_STATE.techMode;
@@ -3361,15 +3614,42 @@ function toggleMcTechMode() {
   renderMcDebates();
 }
 
+function litMcProvider(key, cls) {
+  const el = document.querySelector('#mcProvidersStrip .mc-prov-pill[data-p="' + key + '"]');
+  if (!el) return;
+  el.classList.remove("lit", "busy");
+  if (cls) el.classList.add(cls);
+}
+
 function setMcAgentState(key, st, modelText) {
   MC_STATE.nodes[key] = st;
   const cap = key.charAt(0).toUpperCase() + key.slice(1);
   const row = document.getElementById("mcAg" + cap);
   const stEl = document.getElementById("mcAg" + cap + "S");
   const mEl = document.getElementById("mcAg" + cap + "M");
-  if (row) { row.classList.remove("active", "done"); if (st === "active" || st === "done") row.classList.add(st); }
+  if (row) {
+    row.classList.remove("active", "done");
+    if (st === "active" || st === "done") row.classList.add(st);
+    const roleEl = row.querySelector(".mc-agent-role");
+    if (roleEl) {
+      const oldEq = roleEl.querySelector(".mc-eq");
+      if (st === "active" && !oldEq) {
+        roleEl.insertAdjacentHTML("afterbegin", '<span class="mc-eq"><i></i><i></i><i></i></span>');
+      } else if (st !== "active" && oldEq) {
+        oldEq.remove();
+      }
+    }
+  }
   if (stEl) { stEl.className = "mc-agent-st " + st; stEl.textContent = st === "done" ? "OK" : (st === "active" ? "RUN" : "WAIT"); }
   if (mEl && modelText) mEl.textContent = modelText;
+  if (modelText) {
+    const ml = String(modelText).toLowerCase();
+    ["groq", "gemini", "mistral", "cloudflare"].forEach(function(pk) {
+      if (ml.indexOf(pk) !== -1) litMcProvider(pk, st === "done" ? "lit" : "busy");
+    });
+  }
+  if (key === "critic") litMcProvider("critic", st === "done" ? "lit" : (st === "active" ? "busy" : ""));
+  MC_STATE.pulseWave = 1.0;
 }
 
 function setMcModule(idx, pct, sub) {
@@ -3386,8 +3666,10 @@ function setMcModule(idx, pct, sub) {
 
 function pushMcDebate(speaker, tone, text, isTech) {
   if (!text) return;
+  const last = MC_STATE.debates[MC_STATE.debates.length - 1];
+  if (last && last.text === text) return;
   MC_STATE.debates.push({ speaker: speaker || "SWARM", tone: tone || "info", text: text, isTech: Boolean(isTech) });
-  if (MC_STATE.debates.length > 24) MC_STATE.debates.shift();
+  if (MC_STATE.debates.length > 28) MC_STATE.debates.shift();
   renderMcDebates();
 }
 
@@ -3429,58 +3711,179 @@ function renderMcHudFacts() {
   }
 }
 
+function startMcSpectrum() {
+  const wrap = document.getElementById("mcSpectrum");
+  if (!wrap) return;
+  if (!wrap.children.length) {
+    let bars = "";
+    for (let i = 0; i < 32; i++) bars += '<div class="mc-spec-bar" style="height:6px;"></div>';
+    wrap.innerHTML = bars;
+  }
+  const els = wrap.children;
+  let ph = 0;
+  MC_STATE.specId = setInterval(function() {
+    ph += 0.45;
+    for (let i = 0; i < els.length; i++) {
+      const wave = Math.sin(ph + i * 0.42) * 0.5 + 0.5;
+      const jitter = Math.random() * 0.45;
+      const h = Math.round(4 + (wave * 0.65 + jitter * 0.35) * 22);
+      els[i].style.height = h + "px";
+    }
+  }, 150);
+}
+
+function startMcHeartbeat(title) {
+  const beats = [
+    { sec: 2.2, phase: "maps", spk: "OSINT MAPS", tone: "info", msg: "Сканирую карточку Google Maps, координаты и график работы «" + title + "»...", mod: 1, mp: 26, prov: "maps" },
+    { sec: 5.0, phase: "web", spk: "WEB X-RAY", tone: "info", msg: "Проверяю сайт, SSL-сертификат, скорость TTFB и почтовые записи DNS (SPF / DMARC)...", mod: 1, mp: 42, prov: "dns" },
+    { sec: 8.2, phase: "peers", spk: "MARKET RADAR", tone: "info", msg: "Ищу ближайших конкурентов в радиусе 5 км и выгружаю реальные жалобы 1–3★...", mod: 3, mp: 38, prov: "maps" },
+    { sec: 12.0, phase: "swarm", spk: "MEGA-SWARM", tone: "info", msg: "Параллельный залп 3 ИИ-агентов (Аналитик + Стратег + Охотник) на быстрых узлах Роя...", mod: 2, mp: 48, prov: "groq" },
+    { sec: 17.5, phase: "plan", spk: "STRATEGIST", tone: "info", msg: "Собираю 6 шагов плана, смету в местной валюте, готовые шаблоны и подбор местных мастеров...", mod: 2, mp: 74, prov: "gemini" },
+    { sec: 23.0, phase: "critic", spk: "CRITIC GATE", tone: "warn", msg: "Запускаю ИИ-Судью: проверяю маржинальность акций, язык клиентских текстов и местные законы...", mod: 4, mp: 68, prov: "critic" }
+  ];
+  MC_STATE.hbStep = 0;
+  MC_STATE.heartbeatId = setInterval(function() {
+    const elapsed = (Date.now() - MC_STATE.startMs) / 1000;
+    while (MC_STATE.hbStep < beats.length && elapsed >= beats[MC_STATE.hbStep].sec) {
+      const b = beats[MC_STATE.hbStep++];
+      if (!MC_STATE.serverGotPhase[b.phase]) {
+        pushMcDebate(b.spk, b.tone, b.msg, false);
+        const curBar = document.getElementById("mcMod" + b.mod + "Bar");
+        const curW = curBar ? parseInt(curBar.style.width || "0", 10) : 0;
+        if (curW < b.mp) setMcModule(b.mod, b.mp);
+        litMcProvider(b.prov, "busy");
+        if (b.phase === "swarm" && MC_STATE.nodes.analyst === "wait") {
+          setMcAgentState("analyst", "active", "Groq · Llama 3.3 / GPT-OSS");
+          setMcAgentState("strategist", "active", "Gemini / Mistral Swarm");
+          setMcAgentState("copywriter", "active", "Mistral / Cloudflare");
+        }
+      }
+    }
+  }, 900);
+}
+
 function startMcCanvasAnim() {
   stopMcCanvasAnim();
   const cv = document.getElementById("mcSwarmCanvas");
   if (!cv) return;
   const ctx = cv.getContext("2d");
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const w = cv.clientWidth || 240, h = cv.clientHeight || 220;
+  const w = cv.clientWidth || 250, h = cv.clientHeight || 245;
   cv.width = w * dpr; cv.height = h * dpr; ctx.scale(dpr, dpr);
-  const cx = w * 0.52, cy = h * 0.5;
+  const cx = w * 0.5, cy = h * 0.5;
   const pts = [
-    { k: "osint", x: w * 0.22, y: h * 0.22, lbl: "OSINT" },
-    { k: "analyst", x: w * 0.80, y: h * 0.20, lbl: "CFO" },
-    { k: "strategist", x: w * 0.84, y: h * 0.54, lbl: "PLAN" },
-    { k: "copywriter", x: w * 0.72, y: h * 0.84, lbl: "MKT" },
-    { k: "critic", x: w * 0.24, y: h * 0.80, lbl: "CRITIC" }
+    { k: "osint", x: w * 0.21, y: h * 0.22, lbl: "OSINT" },
+    { k: "analyst", x: w * 0.79, y: h * 0.21, lbl: "CFO" },
+    { k: "strategist", x: w * 0.84, y: h * 0.56, lbl: "PLAN" },
+    { k: "copywriter", x: w * 0.68, y: h * 0.84, lbl: "MKT" },
+    { k: "critic", x: w * 0.23, y: h * 0.80, lbl: "CRITIC" }
   ];
+  const dust = [];
+  for (let i = 0; i < 24; i++) {
+    dust.push({ ang: Math.random() * Math.PI * 2, rad: 38 + Math.random() * (Math.min(w, h) * 0.42), spd: (Math.random() * 0.008 + 0.003) * (i % 2 ? 1 : -1), sz: 1 + Math.random() * 1.4 });
+  }
   let tick = 0;
   function frame() {
-    tick += 0.025;
+    tick += 0.028;
     ctx.clearRect(0, 0, w, h);
-    // Mesh links between nodes & core
+
+    // Subtle radar concentric rings
+    [0.24, 0.42, 0.62].forEach(function(rm) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.min(w, h) * rm, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(16, 185, 129, 0.09)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Orbiting provider micro-particles
+    dust.forEach(function(d) {
+      d.ang += d.spd;
+      const dx = cx + Math.cos(d.ang) * d.rad;
+      const dy = cy + Math.sin(d.ang) * d.rad * 0.82;
+      ctx.beginPath(); ctx.arc(dx, dy, d.sz, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(52, 211, 153, 0.38)";
+      ctx.fill();
+    });
+
+    // Shockwave ring on live event
+    if (MC_STATE.pulseWave > 0.02) {
+      const wr = 24 + (1 - MC_STATE.pulseWave) * 85;
+      ctx.beginPath(); ctx.arc(cx, cy, wr, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(52, 211, 153, " + (MC_STATE.pulseWave * 0.65).toFixed(2) + ")";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      MC_STATE.pulseWave *= 0.94;
+    }
+
+    // Curved energy filaments + data packets between agents and central reactor
     pts.forEach(function(p, idx) {
       const st = MC_STATE.nodes[p.k] || "wait";
-      const col = st === "done" ? "#10b981" : (st === "active" ? "#38bdf8" : "rgba(148,163,184,0.28)");
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(cx, cy);
-      ctx.strokeStyle = col; ctx.lineWidth = st === "wait" ? 1 : 1.8; ctx.stroke();
-      // Inter-agent link
+      const col = st === "done" ? "#10b981" : (st === "active" ? "#38bdf8" : "rgba(148,163,184,0.24)");
+      const mx = (p.x + cx) / 2 + Math.sin(tick + idx) * 8;
+      const my = (p.y + cy) / 2 + Math.cos(tick + idx) * 8;
+
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.quadraticCurveTo(mx, my, cx, cy);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = st === "wait" ? 1 : 2;
+      ctx.stroke();
+
+      // Inter-agent constellation filament
       const np = pts[(idx + 1) % pts.length];
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(np.x, np.y);
-      ctx.strokeStyle = "rgba(56,189,248,0.14)"; ctx.lineWidth = 1; ctx.stroke();
-      // Traveling data pulse when active
-      if (st === "active") {
-        const tPos = (tick * 0.9 + idx * 0.27) % 1;
-        const px = p.x + (cx - p.x) * tPos, py = p.y + (cy - p.y) * tPos;
-        ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#38bdf8"; ctx.fill();
+      ctx.strokeStyle = "rgba(16, 185, 129, 0.14)"; ctx.lineWidth = 1; ctx.stroke();
+
+      // Dual-direction luminous data packets when active or done
+      if (st === "active" || st === "done") {
+        const countP = st === "active" ? 2 : 1;
+        for (let k = 0; k < countP; k++) {
+          const tPos = (tick * (st === "active" ? 0.75 : 0.35) + idx * 0.23 + k * 0.5) % 1;
+          const inv = 1 - tPos;
+          const px = inv * inv * p.x + 2 * inv * tPos * mx + tPos * tPos * cx;
+          const py = inv * inv * p.y + 2 * inv * tPos * my + tPos * tPos * cy;
+          ctx.beginPath(); ctx.arc(px, py, st === "active" ? 3.5 : 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = st === "done" ? "#34d399" : "#38bdf8";
+          ctx.shadowColor = st === "done" ? "#10b981" : "#38bdf8";
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
       }
-      // Node circle
-      const r = st === "active" ? (13 + Math.sin(tick * 3 + idx) * 1.8) : 12;
+
+      // Agent hub circle with glow halo
+      const r = st === "active" ? (15 + Math.sin(tick * 3.5 + idx) * 2.2) : 13.5;
+      if (st === "active") {
+        ctx.beginPath(); ctx.arc(p.x, p.y, r + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.32)"; ctx.lineWidth = 1.5; ctx.stroke();
+      }
       ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = st === "done" ? "rgba(16,185,129,0.25)" : (st === "active" ? "rgba(56,189,248,0.22)" : "rgba(30,41,59,0.85)");
-      ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 8.5px sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = st === "done" ? "rgba(6, 95, 70, 0.72)" : (st === "active" ? "rgba(14, 116, 144, 0.55)" : "rgba(15, 23, 42, 0.88)");
+      ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "800 8.5px sans-serif"; ctx.textAlign = "center";
       ctx.fillText(p.lbl, p.x, p.y + 3);
     });
-    // Central Consensus Core
-    const cr = 20 + Math.sin(tick * 2.2) * 2;
+
+    // Rotating dashed holographic ring around central consensus reactor
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(tick * 0.7);
+    ctx.beginPath();
+    ctx.setLineDash([7, 5]);
+    ctx.arc(0, 0, 29, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.65)";
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+
+    const cr = 22 + Math.sin(tick * 2.5) * 2;
     ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(16,185,129,0.18)"; ctx.fill();
-    ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = "#ffffff"; ctx.font = "800 10px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(Math.round(MC_STATE.pct) + "%", cx, cy + 3.5);
+    ctx.fillStyle = "rgba(6, 78, 59, 0.65)"; ctx.fill();
+    ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 10.5px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(Math.round(MC_STATE.pct) + "%", cx, cy + 4);
+
     MC_STATE.rafId = requestAnimationFrame(frame);
   }
   MC_STATE.rafId = requestAnimationFrame(frame);
@@ -3489,10 +3892,13 @@ function startMcCanvasAnim() {
 function stopMcCanvasAnim() {
   if (MC_STATE.rafId) { cancelAnimationFrame(MC_STATE.rafId); MC_STATE.rafId = null; }
   if (MC_STATE.timerId) { clearInterval(MC_STATE.timerId); MC_STATE.timerId = null; }
+  if (MC_STATE.heartbeatId) { clearInterval(MC_STATE.heartbeatId); MC_STATE.heartbeatId = null; }
+  if (MC_STATE.specId) { clearInterval(MC_STATE.specId); MC_STATE.specId = null; }
 }
 
 function applyMcTelemetryEvent(ev) {
   if (!ev) return;
+  MC_STATE.pulseWave = 1.0;
   if (ev.msg) document.getElementById("loaderMsg").textContent = ev.msg;
   if (ev.pct && Number(ev.pct) > MC_STATE.pct) {
     MC_STATE.pct = Math.min(99, Number(ev.pct));
@@ -3508,30 +3914,36 @@ function applyMcTelemetryEvent(ev) {
   if (ev.debate && ev.debate.text) pushMcDebate(ev.debate.speaker, ev.debate.tone, ev.debate.text, false);
 
   if (ev.phase === "poi_found") {
-    setMcModule(1, 45, "Объект найден · сканируем сайт...");
-    setMcModule(3, 25, "Ищем ближайших конкурентов...");
+    MC_STATE.serverGotPhase.maps = true;
+    litMcProvider("maps", "lit"); litMcProvider("dns", "busy");
+    setMcModule(1, 45, "Объект найден · X-Ray сайта & DNS...");
+    setMcModule(3, 28, "Ищем ближайших конкурентов...");
   } else if (ev.phase === "osint_done") {
+    MC_STATE.serverGotPhase.web = true; MC_STATE.serverGotPhase.peers = true;
+    litMcProvider("dns", "lit");
     setMcAgentState("osint", "done", "Готово · факты собраны");
-    setMcModule(1, 80, "OSINT 360° завершён · ждём Аналитика");
-    setMcModule(3, 60, "Собраны отзывы 5 конкурентов и соседи");
+    setMcModule(1, 82, "OSINT 360° завершён · ждём Аналитика");
+    setMcModule(3, 62, "Собраны отзывы 5 конкурентов и соседи");
   } else if (ev.phase === "swarm_launch") {
+    MC_STATE.serverGotPhase.swarm = true;
     const a = ev.agents || {};
     setMcAgentState("analyst", "active", a.analyst || "AI Analyst");
     setMcAgentState("strategist", "active", a.strategist || "AI Strategist");
     setMcAgentState("copywriter", "active", a.copywriter || "AI Hunter");
-    setMcModule(2, 42, "Генерация 6 шагов и скриптов...");
-    setMcModule(3, 75, "Поиск слабых мест и идей партнёрства...");
+    setMcModule(2, 48, "Параллельная генерация 6 шагов...");
+    setMcModule(3, 78, "Анализ жалоб и партнёрств...");
   } else if (ev.agentsDone) {
     Object.keys(ev.agentsDone).forEach(function(k) {
       setMcAgentState(k, "done", ev.agentsDone[k]);
       if (k === "analyst") setMcModule(1, 100, "Диагноз, риски и цифры готовы ✓");
-      if (k === "strategist") setMcModule(2, 100, "План из 6 шагов и шаблоны готовы ✓");
+      if (k === "strategist") { MC_STATE.serverGotPhase.plan = true; setMcModule(2, 100, "План из 6 шагов и шаблоны готовы ✓"); }
       if (k === "copywriter") setMcModule(3, 100, "Конкуренты и партнёрства готовы ✓");
-      if (k === "critic") setMcModule(4, 100, "Critic Gate подтверждён ✓");
+      if (k === "critic") { MC_STATE.serverGotPhase.critic = true; setMcModule(4, 100, "Critic Gate подтверждён ✓"); }
     });
   } else if (ev.phase === "critic_start") {
+    MC_STATE.serverGotPhase.critic = true;
     setMcAgentState("critic", "active", "Проверка фактов и законов...");
-    setMcModule(4, 55, "Аудит маржинальности и шаблонов...");
+    setMcModule(4, 62, "Аудит маржинальности и шаблонов...");
   } else if (ev.phase === "saved" || ev.phase === "done_all") {
     ["osint", "analyst", "strategist", "copywriter", "critic"].forEach(function(k) {
       if (MC_STATE.nodes[k] !== "done") setMcAgentState(k, "done");
@@ -3550,11 +3962,13 @@ function showLoader(title, msg) {
   MC_STATE.pct = 10;
   MC_STATE.facts = {};
   MC_STATE.debates = [];
+  MC_STATE.serverGotPhase = {};
+  MC_STATE.pulseWave = 1.0;
   MC_STATE.nodes = { osint: "active", analyst: "wait", strategist: "wait", copywriter: "wait", critic: "wait" };
 
   document.getElementById("loaderTitle").textContent = title;
   document.getElementById("mcStageBiz").textContent = title;
-  document.getElementById("loaderMsg").textContent = msg || "Запуск разведки...";
+  document.getElementById("loaderMsg").textContent = msg || "Запуск живой разведки OSINT 360°...";
   document.getElementById("loaderBar").style.width = "10%";
   const pp = document.getElementById("mcPctPill"); if (pp) pp.textContent = "10%";
   const vis = document.getElementById("mcTargetVisual");
@@ -3562,20 +3976,25 @@ function showLoader(title, msg) {
   const bgReset = document.getElementById("mcStagePhotoBg"); if (bgReset) bgReset.style.backgroundImage = "";
   const hg = document.getElementById("mcHudGrid");
   if (hg) hg.innerHTML = '<span class="mc-hud-chip">🛰️ Поиск в Google Maps...</span><span class="mc-hud-chip">🌐 X-Ray сайта &amp; DNS</span>';
+  document.querySelectorAll("#mcProvidersStrip .mc-prov-pill").forEach(function(p) { p.classList.remove("lit", "busy"); });
 
   setMcAgentState("osint", "active", "Google Maps · DNS · Web");
   setMcAgentState("analyst", "wait", "Ожидание фактов...");
   setMcAgentState("strategist", "wait", "Ожидание фактов...");
   setMcAgentState("copywriter", "wait", "Ожидание фактов...");
-  setMcAgentState("critic", "wait", "Финальный контроль");
+  setMcAgentState("critic", "wait", "Проверка фактов и законов");
   setMcModule(1, 15, "Карты, рейтинг, сайт, DNS");
   setMcModule(2, 5, "Очередь Агента-Стратега");
   setMcModule(3, 5, "Жалобы 1–3★ и соседи рядом");
   setMcModule(4, 0, "Контроль фактов, законов и цен");
-  pushMcDebate("SYSTEM", "info", "Миссия запущена: «" + title + "». Собираю живые данные OSINT 360°...", false);
+  pushMcDebate("SYSTEM", "ok", "Командный пункт запущен для «" + title + "». Начинаю живой сбор OSINT 360°...", false);
 
   showOnlySection("loaderView");
-  setTimeout(startMcCanvasAnim, 40);
+  setTimeout(function() {
+    startMcCanvasAnim();
+    startMcSpectrum();
+    startMcHeartbeat(title);
+  }, 40);
   MC_STATE.timerId = setInterval(function() {
     const sec = (Date.now() - MC_STATE.startMs) / 1000;
     const mm = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -3590,8 +4009,8 @@ function startTelemetryPoll(jobId) {
   stopTelemetryPoll();
   let seq = 0;
   STATE.pollTimer = setInterval(async function() {
-    if (MC_STATE.pct < 88) {
-      MC_STATE.pct = Math.min(88, MC_STATE.pct + 2.5);
+    if (MC_STATE.pct < 92) {
+      MC_STATE.pct = Math.min(92, MC_STATE.pct + 2.2);
       document.getElementById("loaderBar").style.width = MC_STATE.pct + "%";
       const pp = document.getElementById("mcPctPill");
       if (pp) pp.textContent = Math.round(MC_STATE.pct) + "%";
@@ -3606,7 +4025,7 @@ function startTelemetryPoll(jobId) {
         });
       }
     } catch (e) {}
-  }, 1250);
+  }, 1150);
 }
 function stopTelemetryPoll() {
   if (STATE.pollTimer) { clearInterval(STATE.pollTimer); STATE.pollTimer = null; }
@@ -4941,7 +5360,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v14.3 Mega-Swarm",
+  openModal("Панель владельца B2B Nexus v14.4 Mega-Swarm",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">' +
@@ -5202,14 +5621,34 @@ function exportContactsCsvV14() {
 
 
 // =========================================================================
-// v14.3 FACADE 360° FRONTEND ENGINE (Auto-Load + Upload Resize + Before/After)
+// v14.4 FACADE 360° PRO STUDIO (3 REAL MODIFIED PHOTOS + BEFORE/AFTER + DEEP ARCHITECTURAL DOSSIER)
 // =========================================================================
+let F360_TIMER_ID = null;
+
+function stopFacadeTimer() {
+  if (F360_TIMER_ID) { clearInterval(F360_TIMER_ID); F360_TIMER_ID = null; }
+}
+
 async function runFacade360(forceRefresh, opts) {
   if (!STATE.fileId && !(STATE.v10 && STATE.v10.business)) { showToast("Сначала запустите аудит бизнеса"); return; }
   if (STATE.facadeLoading) return;
   const o = opts || {};
   STATE.facadeLoading = true;
+  STATE.facadeStartMs = Date.now();
   renderFacade360();
+  stopFacadeTimer();
+  F360_TIMER_ID = setInterval(function() {
+    const el = document.getElementById("f360LiveSec");
+    const st = document.getElementById("f360LiveStep");
+    if (!el) return;
+    const sec = ((Date.now() - STATE.facadeStartMs) / 1000).toFixed(1);
+    el.textContent = sec + " сек";
+    if (st) {
+      if (Number(sec) < 4) st.textContent = "Шаг 1/3 · Подгружаем HD-фото фасада (Google Maps / Images / Street View)...";
+      else if (Number(sec) < 11) st.textContent = "Шаг 2/3 · Vision-архитектор оценивает вывеску, витрину, вход, свет и местные нормы...";
+      else st.textContent = "Шаг 3/3 · Параллельно редактируем 3 варианта фасада (Экспресс · Магнит трафика · Флагман)...";
+    }
+  }, 200);
   try {
     const resp = await fetch(GAS_URL, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -5231,13 +5670,15 @@ async function runFacade360(forceRefresh, opts) {
         if (!STATE.v10.deepPacks) STATE.v10.deepPacks = {};
         STATE.v10.deepPacks.facade360 = j.facade;
       }
-      showToast("🏢 Фасад 360° готов!");
+      const rc = Object.keys(j.facade.conceptRenders || {}).length;
+      showToast("🏢 Фасад 360° готов (" + rc + "/3 фото редизайна)!");
     } else {
       showToast(j.message || "Ошибка Фасад 360°");
     }
   } catch (e) {
     showToast("Network error: " + e.message);
   } finally {
+    stopFacadeTimer();
     STATE.facadeLoading = false;
     renderFacade360();
   }
@@ -5259,7 +5700,7 @@ function onFacadePhotoUpload(ev) {
       const cv = document.createElement("canvas");
       cv.width = w; cv.height = h;
       cv.getContext("2d").drawImage(img, 0, 0, w, h);
-      const b64 = cv.toDataURL("image/jpeg", 0.82);
+      const b64 = cv.toDataURL("image/jpeg", 0.84);
       runFacade360(true, { customImageBase64: b64 });
     };
     img.src = re.target.result;
@@ -5269,13 +5710,54 @@ function onFacadePhotoUpload(ev) {
 }
 
 function updateFacadeSplit(val) {
+  const pct = Math.max(2, Math.min(98, Number(val) || 50));
   const clip = document.getElementById("f360AfterClip");
-  if (clip) clip.style.width = Math.max(2, Math.min(98, Number(val) || 50)) + "%";
+  const handle = document.getElementById("f360BaHandle");
+  if (clip) clip.style.width = pct + "%";
+  if (handle) handle.style.left = pct + "%";
 }
 
 function selectFacadeConcept(idx) {
   STATE.facadeActiveConcept = idx;
   renderFacade360();
+}
+
+function openFacadeZoom(idx) {
+  const fp = STATE.facadePack;
+  if (!fp || !Array.isArray(fp.concepts)) return;
+  const c = fp.concepts[idx];
+  if (!c) return;
+  const cid = String(c.id || ("c" + idx));
+  const imgSrc = (fp.conceptRenders && fp.conceptRenders[cid]) || "";
+  if (!imgSrc) return;
+  const dlName = "facade_" + cid + ".jpg";
+  openModal(
+    (c.tier || ("Вариант " + (idx + 1))) + " — " + (c.title || ""),
+    '<img src="' + esc(imgSrc) + '" alt="" style="width:100%;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;">' +
+    '<div style="font-size:13.5px;color:var(--text-muted);margin-bottom:12px;">' + esc(c.summary || "") + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<a class="btn btn-primary btn-sm" href="' + esc(imgSrc) + '" download="' + esc(dlName) + '">⬇️ Скачать макет</a>' +
+    '</div>'
+  );
+}
+
+function copyFacadeBrief(idx) {
+  const fp = STATE.facadePack;
+  if (!fp || !Array.isArray(fp.concepts) || !fp.concepts[idx]) return;
+  const c = fp.concepts[idx];
+  const b = (STATE.v10 && STATE.v10.business) || {};
+  const lines = [
+    "ТЗ НА РЕДИЗАЙН ФАСАДА — " + (b.name || "") + (b.address ? (" (" + b.address + ")") : ""),
+    "Выбранный вариант: " + (c.tier || "") + " — " + (c.title || ""),
+    "Ориентир бюджета: " + (c.budget || "—") + " | Сроки: " + (c.timeline || "—"),
+    "Описание: " + (c.summary || ""),
+    c.materialsAndSpecs ? ("Материалы и свет: " + c.materialsAndSpecs) : "",
+    "",
+    "Работы по зонам:"
+  ].concat((c.zoneBreakdown || []).map(function(z) {
+    return "- " + z.zone + ": " + z.afterSolution + " (устраняет: " + z.beforeProblem + ")";
+  })).concat(fp.legalCheck ? ["", "Согласование и нормы: " + fp.legalCheck] : []);
+  copyText(lines.filter(Boolean).join("\n"));
 }
 
 function renderFacade360() {
@@ -5285,9 +5767,14 @@ function renderFacade360() {
   if (btn) btn.disabled = Boolean(STATE.facadeLoading);
 
   if (STATE.facadeLoading) {
-    box.innerHTML = '<div style="text-align:center;padding:24px 12px;"><div class="spinner" style="width:34px;height:34px;margin-bottom:10px;"></div>' +
-      '<div style="font-weight:800;font-size:15px;">🛰️ Ищем фото фасада, оцениваем через Vision-судью и рендерим концепты...</div>' +
-      '<div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Обычно занимает 10–18 секунд</div></div>';
+    box.innerHTML =
+      '<div class="f360-loader-live">' +
+        '<div class="mc-scanline"></div>' +
+        '<div class="spinner" style="width:38px;height:38px;margin-bottom:12px;"></div>' +
+        '<div style="font-size:15.5px;font-weight:800;color:#ffffff;margin-bottom:4px;">🏢 Работает студия «Фасад 360°» · <span id="f360LiveSec" style="color:#f59e0b;">0.0 сек</span></div>' +
+        '<div id="f360LiveStep" style="font-size:13px;color:#93c5fd;">Шаг 1/3 · Подгружаем HD-фото фасада (Google Maps / Images / Street View)...</div>' +
+        '<div style="font-size:11.5px;color:#94a3b8;margin-top:8px;">Готовим 3 реально изменённых варианта фасада + архитектурный разбор по 4 зонам и смету (обычно 14–25 сек)</div>' +
+      '</div>';
     return;
   }
 
@@ -5295,10 +5782,10 @@ function renderFacade360() {
   if (!fp) {
     const thumb = (STATE.v10 && STATE.v10.business && STATE.v10.business.facadeThumbUrl) || "";
     box.innerHTML =
-      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">' +
-      (thumb ? ('<img src="' + esc(thumb) + '" alt="" style="width:110px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" onerror="this.style.display=\'none\'">') : '') +
-      '<div style="flex:1;min-width:220px;font-size:13.5px;color:var(--text-muted);line-height:1.5;">' +
-      'Нажмите <strong>«🛰️ Найти фасад и сделать аудит»</strong> — сервер автоматически найдёт фото фасада, проверит вывеску, визуальный шум и вход через Vision-модель и соберёт 3 концепта редизайна (<strong>До / После</strong>). Или загрузите своё фото с телефона.' +
+      '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">' +
+      (thumb ? ('<img src="' + esc(thumb) + '" alt="" style="width:128px;height:86px;object-fit:cover;border-radius:11px;border:1px solid var(--border-strong);" onerror="this.style.display=\'none\'">') : '') +
+      '<div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text-muted);line-height:1.55;">' +
+      'Нажмите <strong>«🛰️ Найти фасад и сделать аудит»</strong> — система автоматически найдёт HD-фото фасада, проведёт профессиональный аудит архитектора и параллельно сгенерирует <strong>3 реально изменённых варианта фасада</strong> со шторкой <strong>«До / После»</strong>, разбором по 4 зонам, сметой и проверкой местных норм. Или сразу загрузите своё фото с телефона.' +
       '</div></div>';
     return;
   }
@@ -5309,19 +5796,35 @@ function renderFacade360() {
   const activeCid = String(activeConcept.id || ("c" + activeIdx));
   const beforeSrc = fp.facadeDataUrl || fp.facadeUrl || ((STATE.v10 && STATE.v10.business && STATE.v10.business.facadeThumbUrl) || "");
   const afterSrc = (fp.conceptRenders && fp.conceptRenders[activeCid]) || "";
+  const activeMode = (fp.renderModes && fp.renderModes[activeCid]) || "";
   const sc = fp.scores || {};
 
+  // 1. Main Interactive Before/After Stage
   let mediaHtml = "";
   if (beforeSrc && afterSrc) {
     mediaHtml =
       '<div class="f360-ba-wrap">' +
         '<img class="f360-ba-img" src="' + esc(beforeSrc) + '" alt="Before">' +
-        '<div id="f360AfterClip" class="f360-ba-after-clip"><img class="f360-ba-img" src="' + esc(afterSrc) + '" alt="After"></div>' +
-        '<span class="f360-ba-tag left">ПОСЛЕ · ' + esc(activeConcept.tier || "AI") + '</span>' +
-        '<span class="f360-ba-tag right">ДО · ' + esc(fp.facadeSource || "Фото") + '</span>' +
+        '<div id="f360AfterClip" class="f360-ba-after-clip" style="width:52%;"><img class="f360-ba-img" src="' + esc(afterSrc) + '" alt="After"></div>' +
+        '<div id="f360BaHandle" class="f360-ba-handle" style="left:52%;">⇄</div>' +
+        '<span class="f360-ba-tag left">ПОСЛЕ · ' + esc(activeConcept.tier || ("Вариант " + (activeIdx + 1))) + '</span>' +
+        '<span class="f360-ba-tag right">ДО · ' + esc(fp.facadeSource || "Исходник") + '</span>' +
         '<input type="range" class="f360-ba-range" min="2" max="98" value="52" oninput="updateFacadeSplit(this.value)">' +
       '</div>' +
-      '<div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">↔ Потяните по фото влево/вправо, чтобы сравнить «До / После»</div>';
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:7px;font-size:12px;color:var(--text-muted);">' +
+        '<span>↔ Потяните ползунок <strong>⇄</strong> влево/вправо, чтобы сравнить «До / После»</span>' +
+        '<span style="display:inline-flex;gap:6px;">' +
+          '<button type="button" class="psi-btn" onclick="openFacadeZoom(' + activeIdx + ')">🔍 Увеличить</button>' +
+          '<a class="psi-btn" href="' + esc(afterSrc) + '" download="facade_' + esc(activeCid) + '.jpg">⬇️ Скачать</a>' +
+          '<button type="button" class="psi-btn" onclick="runFacade360(true)">↻ Перегенерировать</button>' +
+        '</span>' +
+      '</div>';
+  } else if (afterSrc) {
+    mediaHtml =
+      '<div class="f360-ba-wrap">' +
+        '<img class="f360-ba-img" src="' + esc(afterSrc) + '" alt="After">' +
+        '<span class="f360-ba-tag left">ПОСЛЕ · ' + esc(activeConcept.tier || "AI Концепт") + '</span>' +
+      '</div>';
   } else if (beforeSrc) {
     mediaHtml =
       '<div class="f360-ba-wrap">' +
@@ -5333,45 +5836,118 @@ function renderFacade360() {
   }
 
   const cands = Array.isArray(fp.candidates) ? fp.candidates : [];
-  const candStrip = cands.length > 1 ? ('<div class="f360-cands"><span style="font-size:11.5px;font-weight:700;color:var(--text-muted);">Ракурсы:</span>' +
+  const candStrip = cands.length > 1 ? ('<div class="f360-cands"><span style="font-size:11.5px;font-weight:700;color:var(--text-muted);">Найденные ракурсы:</span>' +
     cands.map(function(c) {
       return '<button type="button" class="f360-cand-btn' + (c.isChosen ? ' active' : '') + '" title="' + esc(c.source) + '" data-url="' + esc(c.url) + '" onclick="runFacade360(true,{selectedImageUrl:this.getAttribute(\'data-url\')})"><img src="' + esc(c.url) + '" alt=""></button>';
     }).join("") + '</div>') : "";
 
-  const warnExt = !fp.isExteriorVerified
-    ? '<div class="pill pill-amber" style="width:100%;justify-content:flex-start;border-radius:10px;padding:7px 11px;margin-bottom:10px;white-space:normal;font-size:12.5px;">⚠️ В открытых источниках не найден чёткий уличный вход — для идеального макета загрузите фото вашей витрины с телефона.</div>'
-    : '';
-
-  const scoresHtml =
-    '<div class="f360-scores-grid">' +
-      '<div class="f360-score-box"><span>Общий балл</span><strong style="color:var(--accent-text);">' + esc(sc.overall || "—") + '/100</strong></div>' +
-      '<div class="f360-score-box"><span>Вывеска</span><strong>' + esc(sc.signage || "—") + '/100</strong></div>' +
-      '<div class="f360-score-box"><span>Вход и витрина</span><strong>' + esc(sc.entrance || "—") + '/100</strong></div>' +
-      '<div class="f360-score-box"><span>Визуальный шум</span><strong style="color:' + (fp.noiseLevel === "high" ? "var(--red-text)" : "var(--amber-text)") + ';">' + esc(String(fp.noiseLevel || "medium").toUpperCase()) + '</strong></div>' +
+  // 2. 6-Axis Architectural Scorecard
+  const scoreItems = [
+    ["Общий балл", sc.overall],
+    ["Вывеска (15м)", sc.signage],
+    ["Чистота витрины", sc.visualNoise],
+    ["Входная группа", sc.entrance],
+    ["Подсветка", sc.lighting],
+    ["Оффер за 3 сек", sc.offerClarity || sc.overall]
+  ];
+  const scoresHtml = '<div class="f360-scores-grid">' + scoreItems.map(function(pair) {
+    const val = Number(pair[1]) || 0;
+    const col = val >= 72 ? "var(--accent-text)" : (val >= 50 ? "var(--amber-text)" : "var(--red-text)");
+    return '<div class="f360-score-box" style="flex-direction:column;align-items:stretch;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;"><span>' + esc(pair[0]) + '</span><strong style="color:' + col + ';">' + (val ? (val + '/100') : '—') + '</strong></div>' +
+      '<div class="f360-score-bar"><i style="width:' + Math.max(6, Math.min(100, val)) + '%;"></i></div>' +
     '</div>';
+  }).join("") + '</div>';
 
-  const issuesHtml = (fp.issues && fp.issues.length)
-    ? ('<ul class="bullet-list" style="margin:8px 0 10px;">' + fp.issues.map(function(x) { return '<li style="font-size:13px;"><span class="dot dot-red"></span><span>' + esc(x) + '</span></li>'; }).join("") + '</ul>')
-    : "";
+  // 3. Detailed Architectural Issues
+  const detIssues = Array.isArray(fp.detailedIssues) && fp.detailedIssues.length ? fp.detailedIssues : [];
+  const issuesHtml = detIssues.length
+    ? ('<div class="f360-issues-grid">' + detIssues.map(function(it) {
+        return '<div class="f360-issue-item">' +
+          '<div style="font-weight:800;color:var(--red-text);margin-bottom:3px;">⚠️ ' + esc(it.zone || "Проблема") + '</div>' +
+          '<div style="color:var(--text);">' + esc(it.problem || "") + '</div>' +
+          (it.impactOnClients ? ('<div style="color:var(--text-muted);font-size:11.8px;margin-top:3px;">→ ' + esc(it.impactOnClients) + '</div>') : '') +
+        '</div>';
+      }).join("") + '</div>')
+    : ((fp.issues && fp.issues.length) ? ('<ul class="bullet-list" style="margin:8px 0 10px;">' + fp.issues.map(function(x) { return '<li style="font-size:13px;"><span class="dot dot-red"></span><span>' + esc(x) + '</span></li>'; }).join("") + '</ul>') : "");
 
   const legalHtml = fp.legalCheck
-    ? ('<div style="font-size:12.5px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;color:#92400e;">⚖️ ' + esc(fp.legalCheck) + '</div>')
+    ? ('<div style="font-size:12.8px;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:10px;padding:10px 12px;color:var(--amber-text);line-height:1.5;">⚖️ <strong>Нормы и согласования:</strong> ' + esc(fp.legalCheck) + '</div>')
     : "";
 
-  const conceptsHtml = concepts.length ? ('<div class="f360-concepts-grid">' + concepts.map(function(c, idx) {
-    const cid = String(c.id || ("c" + idx));
-    const hasImg = Boolean(fp.conceptRenders && fp.conceptRenders[cid]);
-    return '<div class="f360-concept' + (idx === activeIdx ? ' active' : '') + '" onclick="selectFacadeConcept(' + idx + ')">' +
-      '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:5px;">' +
-        '<span class="pill pill-green" style="padding:2px 8px;font-size:11px;">' + esc(c.tier || ("Вариант " + (idx + 1))) + '</span>' +
-        '<strong style="font-size:12px;">' + esc(c.budget || "") + '</strong>' +
+  const warnExt = !fp.isExteriorVerified
+    ? '<div class="pill pill-amber" style="width:100%;justify-content:flex-start;border-radius:10px;padding:8px 12px;margin-bottom:12px;white-space:normal;font-size:12.5px;">⚠️ В открытых источниках не найден идеальный уличный ракурс — для 100% точного редактирования именно вашей двери загрузите фото с телефона кнопкой «📷 Загрузить своё фото».</div>'
+    : '';
+
+  // 4. ALL 3 MODIFIED FACADE PHOTOS GALLERY (Side by Side!)
+  const galleryHtml = concepts.length ? (
+    '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:18px 0 6px;">' +
+      '<h4 style="font-size:15.5px;font-weight:800;margin:0;">🖼️ Все 3 варианта редизайна (нажмите на любой, чтобы открыть «До / После» и смету)</h4>' +
+      '<span class="pill pill-green" style="font-size:11.5px;padding:3px 10px;">Готово фото: ' + Object.keys(fp.conceptRenders || {}).length + ' / ' + concepts.length + '</span>' +
+    '</div>' +
+    '<div class="f360-gallery-3">' + concepts.map(function(c, idx) {
+      const cid = String(c.id || ("c" + idx));
+      const cImg = (fp.conceptRenders && fp.conceptRenders[cid]) || "";
+      const cMode = (fp.renderModes && fp.renderModes[cid]) || "";
+      const modeLbl = cMode === "img2img" ? "✨ Фото-редизайн AI" : (cMode ? "🏛️ Концепт AI" : "📋 План");
+      return '<div class="f360-gal-card' + (idx === activeIdx ? ' active' : '') + '" onclick="selectFacadeConcept(' + idx + ')">' +
+        '<div class="f360-gal-thumb">' +
+          (cImg ? ('<img src="' + esc(cImg) + '" alt="' + esc(c.title || "") + '">') : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;padding:12px;text-align:center;">Нажмите «↻ Перегенерировать» для рендера</div>') +
+          '<span class="f360-gal-mode">' + esc(modeLbl) + '</span>' +
+        '</div>' +
+        '<div class="f360-gal-info">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<span class="pill pill-green" style="padding:2px 8px;font-size:11px;">' + esc(c.tier || ("Вариант " + (idx + 1))) + '</span>' +
+            '<strong style="font-size:12.5px;">' + esc(c.budget || "") + '</strong>' +
+          '</div>' +
+          '<div style="font-weight:800;font-size:14px;color:var(--text);">' + esc(c.title || "") + '</div>' +
+          '<div style="font-size:12px;color:var(--accent-text);font-weight:700;">📈 ' + esc(c.expectedLift || "") + (c.timeline ? (' · ⏱️ ' + esc(c.timeline)) : '') + '</div>' +
+          (cImg ? ('<div style="margin-top:auto;padding-top:6px;display:flex;gap:6px;">' +
+            '<button type="button" class="psi-btn" onclick="event.stopPropagation();openFacadeZoom(' + idx + ')">🔍 Полный экран</button>' +
+            '<a class="psi-btn" href="' + esc(cImg) + '" download="facade_' + esc(cid) + '.jpg" onclick="event.stopPropagation();">⬇️</a>' +
+          '</div>') : '') +
+        '</div>' +
+      '</div>';
+    }).join("") + '</div>'
+  ) : "";
+
+  // 5. Deep Professional Architectural Breakdown for the Active Variant
+  const zones = Array.isArray(activeConcept.zoneBreakdown) ? activeConcept.zoneBreakdown : [];
+  const costs = Array.isArray(activeConcept.costBreakdown) ? activeConcept.costBreakdown : [];
+  const dossierHtml = activeConcept.title ? (
+    '<div class="f360-dossier">' +
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;">' +
+        '<div>' +
+          '<div style="font-size:11.5px;font-weight:800;color:var(--accent-text);text-transform:uppercase;letter-spacing:0.05em;">' + esc(activeConcept.tier || "") + (activeMode === "img2img" ? " · Прямое редактирование вашего фото" : "") + '</div>' +
+          '<h4 style="font-size:18px;font-weight:800;margin:3px 0 4px;">' + esc(activeConcept.title || "") + '</h4>' +
+          '<div style="font-size:13.5px;color:var(--text-muted);line-height:1.55;">' + esc(activeConcept.summary || "") + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<span class="pill pill-green">💰 ' + esc(activeConcept.budget || "—") + '</span>' +
+          (activeConcept.timeline ? ('<span class="pill">⏱️ ' + esc(activeConcept.timeline) + '</span>') : '') +
+          (activeConcept.paybackMonths ? ('<span class="pill pill-amber">ROI: ' + esc(activeConcept.paybackMonths) + '</span>') : '') +
+        '</div>' +
       '</div>' +
-      '<div style="font-weight:800;font-size:14px;margin-bottom:5px;">' + esc(c.title || "") + '</div>' +
-      (c.expectedLift ? ('<div style="font-size:12px;color:var(--accent-text);font-weight:700;margin-bottom:6px;">📈 ' + esc(c.expectedLift) + (hasImg ? ' · 🖼️ AI-макет' : '') + '</div>') : '') +
-      '<ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--text-muted);line-height:1.45;">' +
-        (c.changes || []).map(function(ch) { return '<li>' + esc(ch) + '</li>'; }).join("") +
-      '</ul></div>';
-  }).join("") + '</div>') : "";
+      (activeConcept.materialsAndSpecs ? ('<div class="step-why" style="margin-bottom:12px;font-size:13px;">🧱 <strong>Материалы, цвета и свет:</strong> ' + esc(activeConcept.materialsAndSpecs) + '</div>') : '') +
+      (zones.length ? ('<div style="font-size:13.5px;font-weight:800;margin-top:8px;">📐 Подробный архитектурный разбор по 4 зонам (что и зачем меняем):</div><div class="f360-zones-grid">' +
+        zones.map(function(z) {
+          return '<div class="f360-zone-card">' +
+            '<div class="f360-zone-title">' + esc(z.zone || "") + '</div>' +
+            (z.beforeProblem ? ('<div style="margin-bottom:4px;"><span style="color:var(--red-text);font-weight:700;">Было:</span> ' + esc(z.beforeProblem) + '</div>') : '') +
+            (z.afterSolution ? ('<div style="margin-bottom:4px;"><span style="color:var(--accent-text);font-weight:700;">Меняем:</span> ' + esc(z.afterSolution) + '</div>') : '') +
+            (z.whyItWorks ? ('<div style="color:var(--text-muted);font-size:12.2px;">💡 ' + esc(z.whyItWorks) + '</div>') : '') +
+          '</div>';
+        }).join("") + '</div>') : (Array.isArray(activeConcept.changes) ? ('<ul class="bullet-list">' + activeConcept.changes.map(function(ch) { return '<li><span class="dot dot-green"></span><span>' + esc(ch) + '</span></li>'; }).join("") + '</ul>') : '')) +
+      (costs.length ? ('<div style="margin-top:14px;"><div style="font-size:13.5px;font-weight:800;">🧾 Ориентировочная смета по позициям:</div><table class="f360-cost-table">' +
+        costs.map(function(r) {
+          return '<tr><td style="color:var(--text-muted);">' + esc(r.item || "") + '</td><td style="text-align:right;font-weight:800;white-space:nowrap;">' + esc(r.cost || "") + '</td></tr>';
+        }).join("") + '</table></div>') : '') +
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">' +
+        '<button type="button" class="btn btn-primary btn-sm" onclick="copyFacadeBrief(' + activeIdx + ')">📋 Скопировать полное ТЗ для подрядчиков</button>' +
+        '<span style="font-size:11.5px;color:var(--text-light);">' + esc(fp.usedModel || "Vision AI") + (fp.elapsedSec ? (' · ' + fp.elapsedSec + 's') : '') + '</span>' +
+      '</div>' +
+    '</div>'
+  ) : "";
 
   box.innerHTML =
     warnExt +
@@ -5379,16 +5955,18 @@ function renderFacade360() {
       '<div>' + mediaHtml + candStrip + '</div>' +
       '<div>' +
         scoresHtml +
-        '<div style="font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:6px;">' + esc(fp.verdict || "") + '</div>' +
-        issuesHtml + legalHtml +
-        '<div style="font-size:11px;color:var(--text-light);margin-top:8px;">' + esc(fp.usedModel || "Vision AI") + (fp.elapsedSec ? (' · ' + fp.elapsedSec + 's') : '') + '</div>' +
+        '<div style="font-size:13.8px;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:8px;">' + esc(fp.verdict || "") + '</div>' +
+        legalHtml +
       '</div>' +
     '</div>' +
-    conceptsHtml;
+    issuesHtml +
+    galleryHtml +
+    dossierHtml;
 }
 
 (async function initApp() {
   if (IS_ADMIN_URL) document.getElementById("adminBanner").classList.remove("hidden");
+  initUiTheme();
   setLang(STATE.lang);
   const idParam = new URLSearchParams(window.location.search).get("id");
   if (idParam) {

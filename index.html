@@ -805,7 +805,7 @@ button, input, select { font-family: inherit; }
 }
 .rfp-lang-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
 
-/* ===== v14.2 TOOLS HUB (LITE / STANDARD / PRO TIERS) & CLEAR MISTAKES BOX ===== */
+/* ===== v14.3 TOOLS HUB (LITE / STANDARD / PRO TIERS) & CLEAR MISTAKES BOX ===== */
 .tools-tier-bar {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -858,13 +858,206 @@ button, input, select { font-family: inherit; }
   .ue-grid { grid-template-columns: 1fr 1fr; }
   .rfm-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ===== v14.3 CO-LAB SWARM MISSION CONTROL (SCANNING MODE) ===== */
+.mc-shell {
+  background: radial-gradient(circle at 18% 12%, #11243a 0%, #07101c 55%, #040811 100%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 20px;
+  padding: 18px 20px 20px;
+  color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(2, 8, 23, 0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  margin: 8px auto 24px;
+  overflow: hidden;
+  position: relative;
+}
+.mc-topbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 14px; margin-bottom: 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.mc-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mc-live-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: #10b981;
+  box-shadow: 0 0 12px #10b981; animation: mcPulse 1.4s infinite;
+}
+@keyframes mcPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
+.mc-title-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #38bdf8; text-transform: uppercase; }
+.mc-target-name { font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; }
+.mc-metrics-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.mc-timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 22px; font-weight: 800; color: #f59e0b; letter-spacing: 0.04em;
+  text-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+}
+.mc-pct-pill {
+  padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 800;
+  background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45);
+}
+.mc-grid {
+  display: grid; grid-template-columns: 270px 1fr 270px; gap: 14px; align-items: stretch;
+}
+.mc-panel {
+  background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column;
+}
+.mc-panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+  color: #94a3b8; margin-bottom: 10px;
+}
+.mc-canvas-wrap { position: relative; width: 100%; height: 220px; border-radius: 10px; overflow: hidden; background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(56, 189, 248, 0.14); margin-bottom: 10px; }
+#mcSwarmCanvas { width: 100%; height: 100%; display: block; }
+.mc-agents-list { display: flex; flex-direction: column; gap: 7px; }
+.mc-agent-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 9px; border-radius: 9px; background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.14); font-size: 12px; transition: all 0.25s;
+}
+.mc-agent-row.active { border-color: rgba(56, 189, 248, 0.65); background: rgba(14, 116, 144, 0.22); }
+.mc-agent-row.done { border-color: rgba(16, 185, 129, 0.6); background: rgba(6, 95, 70, 0.25); }
+.mc-agent-role { font-weight: 700; color: #f1f5f9; }
+.mc-agent-model { font-size: 10.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
+.mc-agent-st { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; flex-shrink: 0; }
+.mc-agent-st.wait { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+.mc-agent-st.active { background: rgba(56, 189, 248, 0.22); color: #38bdf8; }
+.mc-agent-st.done { background: rgba(16, 185, 129, 0.25); color: #34d399; }
+
+.mc-center-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mc-stage {
+  position: relative; min-height: 225px; border-radius: 14px; overflow: hidden;
+  background:
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.14), rgba(2, 6, 23, 0.92));
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.mc-scanline {
+  position: absolute; left: 0; right: 0; height: 3px; top: 0;
+  background: linear-gradient(90deg, transparent, #38bdf8, #34d399, transparent);
+  box-shadow: 0 0 18px #38bdf8, 0 0 36px rgba(56, 189, 248, 0.5);
+  animation: mcScan 2.8s ease-in-out infinite; pointer-events: none; z-index: 3;
+}
+@keyframes mcScan { 0% { top: 4%; opacity: 0.25; } 50% { top: 92%; opacity: 0.95; } 100% { top: 4%; opacity: 0.25; } }
+.mc-stage-hero {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: 14px;
+  background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px; padding: 12px 14px; backdrop-filter: blur(6px);
+}
+.mc-thumb {
+  width: 64px; height: 64px; border-radius: 11px; object-fit: cover; flex-shrink: 0;
+  border: 1px solid rgba(56, 189, 248, 0.45); background: #0f172a;
+}
+.mc-hud-grid {
+  position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+}
+.mc-hud-chip {
+  padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(56, 189, 248, 0.32); color: #bae6fd;
+  animation: mcFadeIn 0.35s ease;
+}
+.mc-hud-chip.ok { border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+.mc-hud-chip.warn { border-color: rgba(245, 158, 11, 0.65); color: #fcd34d; }
+.mc-hud-chip.danger { border-color: rgba(239, 68, 68, 0.75); color: #fca5a5; background: rgba(127, 29, 29, 0.45); }
+@keyframes mcFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.mc-debates {
+  background: rgba(2, 6, 23, 0.85); border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px; padding: 12px 14px; flex: 1; display: flex; flex-direction: column;
+}
+.mc-debate-feed {
+  max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px;
+  font-size: 12.5px; line-height: 1.45;
+}
+.mc-debate-line { display: flex; gap: 7px; align-items: flex-start; animation: mcFadeIn 0.25s ease; }
+.mc-spk {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 800;
+  padding: 2px 6px; border-radius: 5px; flex-shrink: 0; margin-top: 1px;
+}
+.mc-spk.info { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+.mc-spk.ok { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+.mc-spk.warn { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+
+.mc-modules-list { display: flex; flex-direction: column; gap: 10px; }
+.mc-mod-card {
+  background: rgba(30, 41, 59, 0.52); border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 11px; padding: 10px 11px; transition: border-color 0.25s;
+}
+.mc-mod-card.done { border-color: rgba(16, 185, 129, 0.55); }
+.mc-mod-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 700; color: #f8fafc; margin-bottom: 5px; }
+.mc-mod-sub { font-size: 11px; color: #94a3b8; margin-bottom: 7px; min-height: 15px; }
+.mc-mod-track { height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+.mc-mod-fill { height: 100%; width: 6%; border-radius: 999px; background: linear-gradient(90deg, #06b6d4, #10b981); transition: width 0.45s ease; }
+
+.mc-foot-bar {
+  margin-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.mc-main-track { flex: 1; min-width: 220px; height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+.mc-main-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #38bdf8, #10b981); transition: width 0.45s ease; }
+
+@media (max-width: 960px) {
+  .mc-grid { grid-template-columns: 1fr; }
+  .mc-canvas-wrap { height: 170px; }
+}
+
+/* ===== v14.3 FACADE 360° STUDIO & BEFORE/AFTER SPLIT SLIDER ===== */
+.mc-stage-photo-bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: 0.24; filter: saturate(1.1) contrast(1.1); pointer-events: none; z-index: 1;
+}
+.f360-card { border-top: 3px solid #0ea5e9; }
+.f360-hero {
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start;
+}
+.f360-ba-wrap {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+  background: #0f172a; border: 1px solid var(--border-strong); user-select: none;
+}
+.f360-ba-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.f360-ba-after-clip {
+  position: absolute; inset: 0; overflow: hidden; width: 50%;
+  border-right: 2.5px solid #38bdf8; box-shadow: 2px 0 14px rgba(56, 189, 248, 0.55);
+}
+.f360-ba-tag {
+  position: absolute; top: 10px; z-index: 4; padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  background: rgba(15, 23, 42, 0.82); color: #ffffff; border: 1px solid rgba(255,255,255,0.22);
+}
+.f360-ba-tag.left { left: 10px; }
+.f360-ba-tag.right { right: 10px; background: rgba(5, 150, 105, 0.9); }
+.f360-ba-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0;
+}
+.f360-cands { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.f360-cand-btn {
+  width: 66px; height: 46px; border-radius: 8px; overflow: hidden; padding: 0; cursor: pointer;
+  border: 2px solid var(--border); background: #0f172a; transition: all 0.15s;
+}
+.f360-cand-btn.active { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28); }
+.f360-cand-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.f360-scores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.f360-score-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+.f360-concepts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.f360-concept {
+  border: 1.5px solid var(--border); border-radius: 13px; padding: 13px 14px;
+  background: var(--surface-soft); cursor: pointer; transition: all 0.16s;
+}
+.f360-concept:hover { border-color: #38bdf8; }
+.f360-concept.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow-sm); }
+@media (max-width: 860px) {
+  .f360-hero, .f360-concepts-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
 <div id="adminBanner" class="admin-banner hidden">
   <div class="admin-banner-inner">
-    <span><strong>Режим владельца B2B Nexus v14.2 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+    <span><strong>Режим владельца B2B Nexus v14.3 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -893,7 +1086,7 @@ button, input, select { font-family: inherit; }
         </svg>
       </span>
       <span class="brand-text-wrap">
-        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v14.2</span></span>
+        <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v14.3</span></span>
         <span class="brand-sub">Global Business Compass</span>
       </span>
     </div>
@@ -1001,13 +1194,117 @@ button, input, select { font-family: inherit; }
     </div>
   </section>
 
-  <!-- LOADER -->
-  <section id="loaderView" class="loader-box hidden">
-    <div class="spinner"></div>
-    <div id="loaderTitle" class="loader-title"></div>
-    <div id="loaderMsg" class="loader-msg"></div>
-    <div class="loader-bar-track"><div id="loaderBar" class="loader-bar-fill"></div></div>
-    <div class="loader-hint" data-i18n="loader_hint">Обычно занимает 15–30 секунд · Повторные проверки открываются мгновенно</div>
+  <!-- LOADER: CO-LAB SWARM MISSION CONTROL (v14.3) -->
+  <section id="loaderView" class="mc-shell hidden">
+    <div class="mc-topbar">
+      <div class="mc-brand-left">
+        <span class="mc-live-dot"></span>
+        <div style="min-width:0;">
+          <div class="mc-title-tag">CO-LAB SWARM MISSION CONTROL · v14.3</div>
+          <div id="loaderTitle" class="mc-target-name">B2B Nexus</div>
+        </div>
+      </div>
+      <div class="mc-metrics-right">
+        <span id="mcPctPill" class="mc-pct-pill">10%</span>
+        <div id="mcTimer" class="mc-timer">00:00.0</div>
+      </div>
+    </div>
+
+    <div class="mc-grid">
+      <!-- LEFT: NEURAL SWARM GRAPH + REAL AGENTS -->
+      <div class="mc-panel">
+        <div class="mc-panel-head">
+          <span>⚡ РОЙ ИИ-АГЕНТОВ</span>
+          <span id="mcSwarmState" style="color:#38bdf8;">ACTIVE</span>
+        </div>
+        <div class="mc-canvas-wrap"><canvas id="mcSwarmCanvas"></canvas></div>
+        <div class="mc-agents-list">
+          <div id="mcAgOsint" class="mc-agent-row active">
+            <div style="min-width:0;"><div class="mc-agent-role">OSINT 360°</div><div id="mcAgOsintM" class="mc-agent-model">Google Maps · DNS · Web</div></div>
+            <span id="mcAgOsintS" class="mc-agent-st active">SCAN</span>
+          </div>
+          <div id="mcAgAnalyst" class="mc-agent-row">
+            <div style="min-width:0;"><div class="mc-agent-role">Агент 1 · Аналитик</div><div id="mcAgAnalystM" class="mc-agent-model">Ожидание фактов...</div></div>
+            <span id="mcAgAnalystS" class="mc-agent-st wait">WAIT</span>
+          </div>
+          <div id="mcAgStrategist" class="mc-agent-row">
+            <div style="min-width:0;"><div class="mc-agent-role">Агент 2 · Стратег</div><div id="mcAgStrategistM" class="mc-agent-model">Ожидание фактов...</div></div>
+            <span id="mcAgStrategistS" class="mc-agent-st wait">WAIT</span>
+          </div>
+          <div id="mcAgCopywriter" class="mc-agent-row">
+            <div style="min-width:0;"><div class="mc-agent-role">Агент 3 · Рынок</div><div id="mcAgCopywriterM" class="mc-agent-model">Ожидание фактов...</div></div>
+            <span id="mcAgCopywriterS" class="mc-agent-st wait">WAIT</span>
+          </div>
+          <div id="mcAgCritic" class="mc-agent-row">
+            <div style="min-width:0;"><div class="mc-agent-role">ИИ-Судья · Critic Gate</div><div id="mcAgCriticM" class="mc-agent-model">Финальный контроль</div></div>
+            <span id="mcAgCriticS" class="mc-agent-st wait">WAIT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER: TARGET X-RAY MESH + LIVE DEBATES TERMINAL -->
+      <div class="mc-center-col">
+        <div class="mc-stage">
+          <div id="mcStagePhotoBg" class="mc-stage-photo-bg"></div>
+          <div class="mc-scanline"></div>
+          <div class="mc-stage-hero">
+            <div id="mcTargetVisual"><span class="entity-mono lg">B</span></div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:0.06em;text-transform:uppercase;">LIVE TARGET X-RAY &amp; MESH</div>
+              <div id="mcStageBiz" style="font-size:16px;font-weight:800;color:#ffffff;margin-top:2px;">Инициализация разведки...</div>
+              <div id="loaderMsg" style="font-size:12.5px;color:#94a3b8;margin-top:3px;">Подключаем источники и модели Роя...</div>
+            </div>
+          </div>
+          <div id="mcHudGrid" class="mc-hud-grid">
+            <span class="mc-hud-chip">🛰️ Поиск в Google Maps...</span>
+            <span class="mc-hud-chip">🌐 X-Ray сайта &amp; DNS</span>
+          </div>
+        </div>
+
+        <div class="mc-debates">
+          <div class="mc-panel-head" style="margin-bottom:8px;">
+            <span>💬 ДИАЛОГ И СПОР МОДЕЛЕЙ (LIVE DEBATES)</span>
+            <button type="button" id="mcTechToggle" class="psi-btn" style="background:rgba(30,41,59,0.9);color:#bae6fd;border-color:rgba(56,189,248,0.35);font-size:11px;" onclick="toggleMcTechMode()">Тех-лог: ВЫКЛ</button>
+          </div>
+          <div id="mcDebateFeed" class="mc-debate-feed"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE MODULE ASSEMBLY -->
+      <div class="mc-panel">
+        <div class="mc-panel-head">
+          <span>📦 СБОРКА МОДУЛЕЙ</span>
+          <span style="color:#34d399;">LIVE</span>
+        </div>
+        <div class="mc-modules-list">
+          <div id="mcMod1" class="mc-mod-card">
+            <div class="mc-mod-top"><span>1. Диагноз &amp; OSINT 360°</span><span id="mcMod1P">15%</span></div>
+            <div id="mcMod1Sub" class="mc-mod-sub">Карты, рейтинг, сайт, DNS</div>
+            <div class="mc-mod-track"><div id="mcMod1Bar" class="mc-mod-fill" style="width:15%;"></div></div>
+          </div>
+          <div id="mcMod2" class="mc-mod-card">
+            <div class="mc-mod-top"><span>2. План действий (6 шагов)</span><span id="mcMod2P">5%</span></div>
+            <div id="mcMod2Sub" class="mc-mod-sub">Очередь Агента-Стратега</div>
+            <div class="mc-mod-track"><div id="mcMod2Bar" class="mc-mod-fill" style="width:5%;"></div></div>
+          </div>
+          <div id="mcMod3" class="mc-mod-card">
+            <div class="mc-mod-top"><span>3. Конкуренты (5× отзывы)</span><span id="mcMod3P">5%</span></div>
+            <div id="mcMod3Sub" class="mc-mod-sub">Жалобы 1–3★ и соседи рядом</div>
+            <div class="mc-mod-track"><div id="mcMod3Bar" class="mc-mod-fill" style="width:5%;"></div></div>
+          </div>
+          <div id="mcMod4" class="mc-mod-card">
+            <div class="mc-mod-top"><span>4. Проверка Critic Gate</span><span id="mcMod4P">0%</span></div>
+            <div id="mcMod4Sub" class="mc-mod-sub">Контроль фактов, законов и цен</div>
+            <div class="mc-mod-track"><div id="mcMod4Bar" class="mc-mod-fill" style="width:0%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mc-foot-bar">
+      <div class="mc-main-track"><div id="loaderBar" class="mc-main-fill"></div></div>
+      <div style="font-size:12px;color:#94a3b8;" data-i18n="loader_hint">Обычно занимает 15–30 секунд · Повторные проверки открываются мгновенно</div>
+    </div>
   </section>
 
   <!-- AUDIT WORKSPACE -->
@@ -1032,6 +1329,7 @@ button, input, select { font-family: inherit; }
       </div>
       <div class="biz-actions-right">
         <button id="backTrailBtn" class="btn btn-sm back-trail-btn hidden" onclick="goBackTrail()"></button>
+        <button class="btn btn-soft btn-sm" onclick="openToolsFocus('toolFacadeBlock')">🏢 Фасад 360°</button>
         <button class="btn btn-soft btn-sm" onclick="scrollToQrStand()" data-i18n="btn_qr_jump">📱 QR-отзывы</button>
         <button class="btn btn-outline btn-sm" onclick="goHome('audit')" data-i18n="btn_new_search">Новый поиск</button>
       </div>
@@ -1169,10 +1467,30 @@ button, input, select { font-family: inherit; }
           <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;" data-i18n="tools_hub_sub">QR-стенд · Калькулятор прибыли · Радар 5 осей · Все конкуренты · Ad Spy · Симуляторы P&amp;L/CAC/LTV · OSINT 360° · RFM · AI-Рой</div>
         </div>
         <div class="tier-pills" id="toolsTierPills">
-          <button type="button" class="tier-pill-btn active" data-tier-f="all" onclick="filterToolsTier('all', this)" data-i18n="tier_all">Все (10)</button>
+          <button type="button" class="tier-pill-btn active" data-tier-f="all" onclick="filterToolsTier('all', this)" data-i18n="tier_all">Все (11)</button>
           <button type="button" class="tier-pill-btn" data-tier-f="lite" onclick="filterToolsTier('lite', this)">🟢 Lite (2)</button>
           <button type="button" class="tier-pill-btn" data-tier-f="standard" onclick="filterToolsTier('standard', this)">🔵 Standard (5)</button>
-          <button type="button" class="tier-pill-btn" data-tier-f="pro" onclick="filterToolsTier('pro', this)">🟣 Pro (3)</button>
+          <button type="button" class="tier-pill-btn" data-tier-f="pro" onclick="filterToolsTier('pro', this)">🟣 Pro (4)</button>
+        </div>
+      </div>
+
+      <!-- [PRO 0] FACADE 360°: AUTO-LOAD STOREFRONT + VISION AUDIT + BEFORE/AFTER -->
+      <div class="card f360-card tool-block" data-tier="pro" id="toolFacadeBlock">
+        <div class="tool-block-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tier-badge pro">PRO · VISION</span>
+            <h3 style="font-size:17px;font-weight:800;margin:0;">🏢 Фасад 360° (Автофото + AI-Аудит + До / После)</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnRunFacadeAuto" class="btn btn-primary btn-sm" onclick="runFacade360(false)">🛰️ Найти фасад и сделать аудит</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('facadeUploadInp').click()">📷 Загрузить своё фото</button>
+            <input type="file" id="facadeUploadInp" accept="image/*" class="hidden" onchange="onFacadePhotoUpload(event)">
+          </div>
+        </div>
+        <div id="facade360Body">
+          <div style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+            Автоматически подгрузим фото фасада из Google Maps / Google Images (+ Street View при наличии), пропустим через Vision-судью (отсеет логотипы и интерьер), оценим вывеску, визуальный шум и вход, а также соберём 3 концепта редизайна со шторкой <strong>«До / После»</strong>.
+          </div>
         </div>
       </div>
 
@@ -1624,7 +1942,7 @@ const I18N = {
     rad_vis: "Видимость и график",
     rad_mkt: "Позиция на рынке",
     hdr_hours_lbl: "Режим работы",
-    tab_mkt: "4. Маркетинг и SEO", tab_tools: "5. Инструменты", btn_open_tools: "🧰 Все инструменты", btn_all_comp_tools: "🏆 Все конкуренты и Ad Spy →", mistakes_hdr: "⚠️ Не допустите этих ошибок:", spec_find_maps: "Найти местных специалистов на Google Maps ↗", spec_none_hint: "В этом городе не нашлось готового контакта в открытой базе — откройте быстрый поиск мастеров на Google Maps:", cp_video: "🎬 Сценарий видео (15–30 сек):", cp_photo: "📸 Что показать на фото:", cp_post: "📌 Как сделать эту публикацию:", guide_tools: "Все бизнес-инструменты собраны здесь по уровням (Lite · Standard · Pro). В будущем их легко вынести в отдельные тарифы или пункты меню.", hdr_tools_hub: "🧰 Инструменты бизнеса", tools_hub_sub: "QR-стенд · Калькулятор прибыли · Радар 5 осей · Все конкуренты · Ad Spy · Симуляторы P&L/CAC/LTV · OSINT 360° · RFM · AI-Рой", tier_all: "Все (10)", tool_lbl_qr: "Сбор отзывов 5★ на кассе", tool_whatif_hdr: "🎛️ Симулятор «Точки рычага» (What-If P&L)", tool_whatif_base: "Базовый годовой оборот", wi_traffic: "Трафик / заявки", wi_conv: "Конверсия в покупку", wi_check: "Средний чек", wi_repeat: "Повторные покупки", wi_margin: "Валовая маржа", tool_ue_hdr: "📐 Юнит-экономика рекламы (CAC / LTV)", ue_spend: "Реклама / мес", ue_clients: "Новых кл. / мес", ue_margin: "Маржа (%)", ue_freq: "Покупок / год", ue_years: "Срок (лет)", tool_rfm_hdr: "📊 RFM-анализатор клиентской базы (100% локально, GDPR-safe)", tool_rfm_demo: "⚡ Загрузить демо-базу", tool_rfm_drop: "📂 Нажмите и выберите CSV-файл (Дата, ID клиента, Сумма)", tool_rfm_priv: "Данные обрабатываются прямо у вас в браузере и никуда не отправляются.", tool_swarm_hdr: "🧠 Прозрачность AI-Роя и экспорт данных", btn_exp_csv: "📥 Контакты (CSV)", btn_exp_json: "💾 Полный JSON", tool_logs_btn: "Показать технические логи скана ▾",
+    tab_mkt: "4. Маркетинг и SEO", tab_tools: "5. Инструменты", btn_open_tools: "🧰 Все инструменты", btn_all_comp_tools: "🏆 Все конкуренты и Ad Spy →", mistakes_hdr: "⚠️ Не допустите этих ошибок:", spec_find_maps: "Найти местных специалистов на Google Maps ↗", spec_none_hint: "В этом городе не нашлось готового контакта в открытой базе — откройте быстрый поиск мастеров на Google Maps:", cp_video: "🎬 Сценарий видео (15–30 сек):", cp_photo: "📸 Что показать на фото:", cp_post: "📌 Как сделать эту публикацию:", guide_tools: "Все бизнес-инструменты собраны здесь по уровням (Lite · Standard · Pro). В будущем их легко вынести в отдельные тарифы или пункты меню.", hdr_tools_hub: "🧰 Инструменты бизнеса", tools_hub_sub: "QR-стенд · Калькулятор прибыли · Радар 5 осей · Все конкуренты · Ad Spy · Симуляторы P&L/CAC/LTV · OSINT 360° · RFM · AI-Рой", tier_all: "Все (11)", tool_lbl_qr: "Сбор отзывов 5★ на кассе", tool_whatif_hdr: "🎛️ Симулятор «Точки рычага» (What-If P&L)", tool_whatif_base: "Базовый годовой оборот", wi_traffic: "Трафик / заявки", wi_conv: "Конверсия в покупку", wi_check: "Средний чек", wi_repeat: "Повторные покупки", wi_margin: "Валовая маржа", tool_ue_hdr: "📐 Юнит-экономика рекламы (CAC / LTV)", ue_spend: "Реклама / мес", ue_clients: "Новых кл. / мес", ue_margin: "Маржа (%)", ue_freq: "Покупок / год", ue_years: "Срок (лет)", tool_rfm_hdr: "📊 RFM-анализатор клиентской базы (100% локально, GDPR-safe)", tool_rfm_demo: "⚡ Загрузить демо-базу", tool_rfm_drop: "📂 Нажмите и выберите CSV-файл (Дата, ID клиента, Сумма)", tool_rfm_priv: "Данные обрабатываются прямо у вас в браузере и никуда не отправляются.", tool_swarm_hdr: "🧠 Прозрачность AI-Роя и экспорт данных", btn_exp_csv: "📥 Контакты (CSV)", btn_exp_json: "💾 Полный JSON", tool_logs_btn: "Показать технические логи скана ▾",
     pro_cta_title: "Нужны готовые клиенты, реклама и личный советник?",
     pro_cta_sub: "Соберите боевой пакет SEO + Google/Meta Ads + контент-план на 30 дней или задайте любой вопрос живому AI-директору.",
     pro_cta_mkt: "🚀 Боевой пакет SEO/Ads",
@@ -2906,6 +3224,7 @@ function setHomeMode(mode) {
 }
 
 function showOnlySection(id) {
+  if (id !== "loaderView" && typeof stopMcCanvasAnim === "function") stopMcCanvasAnim();
   ["homeView", "loaderView", "auditView", "startupView"].forEach(function(s) { document.getElementById(s).classList.toggle("hidden", s !== id); });
   document.getElementById("auditNav").classList.toggle("hidden", id !== "auditView");
   document.getElementById("startupTopSwitch").classList.toggle("hidden", id !== "startupView");
@@ -3029,31 +3348,270 @@ async function startAudit() {
   }
 }
 
+const MC_STATE = {
+  timerId: null, rafId: null, startMs: 0, pct: 10, techMode: false,
+  nodes: { osint: "active", analyst: "wait", strategist: "wait", copywriter: "wait", critic: "wait" },
+  facts: {}, debates: []
+};
+
+function toggleMcTechMode() {
+  MC_STATE.techMode = !MC_STATE.techMode;
+  const b = document.getElementById("mcTechToggle");
+  if (b) b.textContent = MC_STATE.techMode ? "Тех-лог: ВКЛ" : "Тех-лог: ВЫКЛ";
+  renderMcDebates();
+}
+
+function setMcAgentState(key, st, modelText) {
+  MC_STATE.nodes[key] = st;
+  const cap = key.charAt(0).toUpperCase() + key.slice(1);
+  const row = document.getElementById("mcAg" + cap);
+  const stEl = document.getElementById("mcAg" + cap + "S");
+  const mEl = document.getElementById("mcAg" + cap + "M");
+  if (row) { row.classList.remove("active", "done"); if (st === "active" || st === "done") row.classList.add(st); }
+  if (stEl) { stEl.className = "mc-agent-st " + st; stEl.textContent = st === "done" ? "OK" : (st === "active" ? "RUN" : "WAIT"); }
+  if (mEl && modelText) mEl.textContent = modelText;
+}
+
+function setMcModule(idx, pct, sub) {
+  const p = Math.max(0, Math.min(100, Math.round(pct)));
+  const card = document.getElementById("mcMod" + idx);
+  const pEl = document.getElementById("mcMod" + idx + "P");
+  const bEl = document.getElementById("mcMod" + idx + "Bar");
+  const sEl = document.getElementById("mcMod" + idx + "Sub");
+  if (pEl) pEl.textContent = p + "%";
+  if (bEl) bEl.style.width = p + "%";
+  if (sEl && sub) sEl.textContent = sub;
+  if (card) card.classList.toggle("done", p >= 100);
+}
+
+function pushMcDebate(speaker, tone, text, isTech) {
+  if (!text) return;
+  MC_STATE.debates.push({ speaker: speaker || "SWARM", tone: tone || "info", text: text, isTech: Boolean(isTech) });
+  if (MC_STATE.debates.length > 24) MC_STATE.debates.shift();
+  renderMcDebates();
+}
+
+function renderMcDebates() {
+  const feed = document.getElementById("mcDebateFeed");
+  if (!feed) return;
+  const list = MC_STATE.debates.filter(function(d) { return MC_STATE.techMode || !d.isTech; });
+  feed.innerHTML = list.map(function(d) {
+    return '<div class="mc-debate-line"><span class="mc-spk ' + esc(d.tone) + '">' + esc(d.speaker) + '</span><span style="color:#cbd5e1;">' + esc(d.text) + '</span></div>';
+  }).join("");
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function renderMcHudFacts() {
+  const f = MC_STATE.facts;
+  const grid = document.getElementById("mcHudGrid");
+  if (!grid) return;
+  const chips = [];
+  if (f.rating > 0) chips.push('<span class="mc-hud-chip ok">★ ' + Number(f.rating).toFixed(1) + ' (' + (f.reviews || 0) + ')</span>');
+  if (f.niche) chips.push('<span class="mc-hud-chip">🏷️ ' + esc(f.niche) + '</span>');
+  if (f.peers !== undefined) chips.push('<span class="mc-hud-chip ok">📍 Конкурентов: ' + f.peers + (f.complaints ? (' · ' + f.complaints + ' жалоб') : '') + '</span>');
+  if (f.neighbors !== undefined) chips.push('<span class="mc-hud-chip">🤝 Соседей: ' + f.neighbors + '</span>');
+  if (f.ttfbMs > 0) chips.push('<span class="mc-hud-chip ' + (f.ttfbMs < 1200 ? 'ok' : 'warn') + '">⚡ TTFB ' + f.ttfbMs + ' ms</span>');
+  if (f.dnsChecked) chips.push('<span class="mc-hud-chip ' + (f.spf && f.dmarc ? 'ok' : 'warn') + '">🔐 SPF:' + (f.spf ? 'OK' : 'NO') + ' · DMARC:' + (f.dmarc ? 'OK' : 'NO') + '</span>');
+  if (f.legalForm) chips.push('<span class="mc-hud-chip">🏛️ ' + esc(f.legalForm) + '</span>');
+  if (f.ghostMode) chips.push('<span class="mc-hud-chip danger">🚨 GHOST MODE в графике!</span>');
+  if (chips.length) grid.innerHTML = chips.join("");
+  if (f.name) {
+    const sb = document.getElementById("mcStageBiz");
+    if (sb) sb.textContent = f.name + (f.city ? (" · " + f.city) : "");
+    const vis = document.getElementById("mcTargetVisual");
+    if (vis && (f.thumbnailUrl || f.logoUrl)) {
+      vis.innerHTML = '<img class="mc-thumb" src="' + esc(f.thumbnailUrl || f.logoUrl) + '" alt="" onerror="this.style.display=\'none\'">';
+    }
+    const bgEl = document.getElementById("mcStagePhotoBg");
+    if (bgEl && f.thumbnailUrl) {
+      bgEl.style.backgroundImage = "url('" + String(f.thumbnailUrl).replace(/'/g, "%27") + "')";
+    }
+  }
+}
+
+function startMcCanvasAnim() {
+  stopMcCanvasAnim();
+  const cv = document.getElementById("mcSwarmCanvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = cv.clientWidth || 240, h = cv.clientHeight || 220;
+  cv.width = w * dpr; cv.height = h * dpr; ctx.scale(dpr, dpr);
+  const cx = w * 0.52, cy = h * 0.5;
+  const pts = [
+    { k: "osint", x: w * 0.22, y: h * 0.22, lbl: "OSINT" },
+    { k: "analyst", x: w * 0.80, y: h * 0.20, lbl: "CFO" },
+    { k: "strategist", x: w * 0.84, y: h * 0.54, lbl: "PLAN" },
+    { k: "copywriter", x: w * 0.72, y: h * 0.84, lbl: "MKT" },
+    { k: "critic", x: w * 0.24, y: h * 0.80, lbl: "CRITIC" }
+  ];
+  let tick = 0;
+  function frame() {
+    tick += 0.025;
+    ctx.clearRect(0, 0, w, h);
+    // Mesh links between nodes & core
+    pts.forEach(function(p, idx) {
+      const st = MC_STATE.nodes[p.k] || "wait";
+      const col = st === "done" ? "#10b981" : (st === "active" ? "#38bdf8" : "rgba(148,163,184,0.28)");
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(cx, cy);
+      ctx.strokeStyle = col; ctx.lineWidth = st === "wait" ? 1 : 1.8; ctx.stroke();
+      // Inter-agent link
+      const np = pts[(idx + 1) % pts.length];
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(np.x, np.y);
+      ctx.strokeStyle = "rgba(56,189,248,0.14)"; ctx.lineWidth = 1; ctx.stroke();
+      // Traveling data pulse when active
+      if (st === "active") {
+        const tPos = (tick * 0.9 + idx * 0.27) % 1;
+        const px = p.x + (cx - p.x) * tPos, py = p.y + (cy - p.y) * tPos;
+        ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#38bdf8"; ctx.fill();
+      }
+      // Node circle
+      const r = st === "active" ? (13 + Math.sin(tick * 3 + idx) * 1.8) : 12;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = st === "done" ? "rgba(16,185,129,0.25)" : (st === "active" ? "rgba(56,189,248,0.22)" : "rgba(30,41,59,0.85)");
+      ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 8.5px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(p.lbl, p.x, p.y + 3);
+    });
+    // Central Consensus Core
+    const cr = 20 + Math.sin(tick * 2.2) * 2;
+    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(16,185,129,0.18)"; ctx.fill();
+    ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 10px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(Math.round(MC_STATE.pct) + "%", cx, cy + 3.5);
+    MC_STATE.rafId = requestAnimationFrame(frame);
+  }
+  MC_STATE.rafId = requestAnimationFrame(frame);
+}
+
+function stopMcCanvasAnim() {
+  if (MC_STATE.rafId) { cancelAnimationFrame(MC_STATE.rafId); MC_STATE.rafId = null; }
+  if (MC_STATE.timerId) { clearInterval(MC_STATE.timerId); MC_STATE.timerId = null; }
+}
+
+function applyMcTelemetryEvent(ev) {
+  if (!ev) return;
+  if (ev.msg) document.getElementById("loaderMsg").textContent = ev.msg;
+  if (ev.pct && Number(ev.pct) > MC_STATE.pct) {
+    MC_STATE.pct = Math.min(99, Number(ev.pct));
+    document.getElementById("loaderBar").style.width = MC_STATE.pct + "%";
+    const pp = document.getElementById("mcPctPill");
+    if (pp) pp.textContent = Math.round(MC_STATE.pct) + "%";
+  }
+  if (ev.facts) {
+    Object.assign(MC_STATE.facts, ev.facts);
+    renderMcHudFacts();
+  }
+  if (ev.tech) pushMcDebate("TECH", "info", ev.tech, true);
+  if (ev.debate && ev.debate.text) pushMcDebate(ev.debate.speaker, ev.debate.tone, ev.debate.text, false);
+
+  if (ev.phase === "poi_found") {
+    setMcModule(1, 45, "Объект найден · сканируем сайт...");
+    setMcModule(3, 25, "Ищем ближайших конкурентов...");
+  } else if (ev.phase === "osint_done") {
+    setMcAgentState("osint", "done", "Готово · факты собраны");
+    setMcModule(1, 80, "OSINT 360° завершён · ждём Аналитика");
+    setMcModule(3, 60, "Собраны отзывы 5 конкурентов и соседи");
+  } else if (ev.phase === "swarm_launch") {
+    const a = ev.agents || {};
+    setMcAgentState("analyst", "active", a.analyst || "AI Analyst");
+    setMcAgentState("strategist", "active", a.strategist || "AI Strategist");
+    setMcAgentState("copywriter", "active", a.copywriter || "AI Hunter");
+    setMcModule(2, 42, "Генерация 6 шагов и скриптов...");
+    setMcModule(3, 75, "Поиск слабых мест и идей партнёрства...");
+  } else if (ev.agentsDone) {
+    Object.keys(ev.agentsDone).forEach(function(k) {
+      setMcAgentState(k, "done", ev.agentsDone[k]);
+      if (k === "analyst") setMcModule(1, 100, "Диагноз, риски и цифры готовы ✓");
+      if (k === "strategist") setMcModule(2, 100, "План из 6 шагов и шаблоны готовы ✓");
+      if (k === "copywriter") setMcModule(3, 100, "Конкуренты и партнёрства готовы ✓");
+      if (k === "critic") setMcModule(4, 100, "Critic Gate подтверждён ✓");
+    });
+  } else if (ev.phase === "critic_start") {
+    setMcAgentState("critic", "active", "Проверка фактов и законов...");
+    setMcModule(4, 55, "Аудит маржинальности и шаблонов...");
+  } else if (ev.phase === "saved" || ev.phase === "done_all") {
+    ["osint", "analyst", "strategist", "copywriter", "critic"].forEach(function(k) {
+      if (MC_STATE.nodes[k] !== "done") setMcAgentState(k, "done");
+    });
+    setMcModule(1, 100); setMcModule(2, 100); setMcModule(3, 100); setMcModule(4, 100);
+    MC_STATE.pct = 100;
+    document.getElementById("loaderBar").style.width = "100%";
+    const pp = document.getElementById("mcPctPill");
+    if (pp) pp.textContent = "100%";
+  }
+}
+
 function showLoader(title, msg) {
+  stopMcCanvasAnim();
+  MC_STATE.startMs = Date.now();
+  MC_STATE.pct = 10;
+  MC_STATE.facts = {};
+  MC_STATE.debates = [];
+  MC_STATE.nodes = { osint: "active", analyst: "wait", strategist: "wait", copywriter: "wait", critic: "wait" };
+
   document.getElementById("loaderTitle").textContent = title;
-  document.getElementById("loaderMsg").textContent = msg;
-  document.getElementById("loaderBar").style.width = "16%";
+  document.getElementById("mcStageBiz").textContent = title;
+  document.getElementById("loaderMsg").textContent = msg || "Запуск разведки...";
+  document.getElementById("loaderBar").style.width = "10%";
+  const pp = document.getElementById("mcPctPill"); if (pp) pp.textContent = "10%";
+  const vis = document.getElementById("mcTargetVisual");
+  if (vis) vis.innerHTML = '<span class="entity-mono lg">' + esc(String(title || "B").trim().charAt(0).toUpperCase()) + '</span>';
+  const bgReset = document.getElementById("mcStagePhotoBg"); if (bgReset) bgReset.style.backgroundImage = "";
+  const hg = document.getElementById("mcHudGrid");
+  if (hg) hg.innerHTML = '<span class="mc-hud-chip">🛰️ Поиск в Google Maps...</span><span class="mc-hud-chip">🌐 X-Ray сайта &amp; DNS</span>';
+
+  setMcAgentState("osint", "active", "Google Maps · DNS · Web");
+  setMcAgentState("analyst", "wait", "Ожидание фактов...");
+  setMcAgentState("strategist", "wait", "Ожидание фактов...");
+  setMcAgentState("copywriter", "wait", "Ожидание фактов...");
+  setMcAgentState("critic", "wait", "Финальный контроль");
+  setMcModule(1, 15, "Карты, рейтинг, сайт, DNS");
+  setMcModule(2, 5, "Очередь Агента-Стратега");
+  setMcModule(3, 5, "Жалобы 1–3★ и соседи рядом");
+  setMcModule(4, 0, "Контроль фактов, законов и цен");
+  pushMcDebate("SYSTEM", "info", "Миссия запущена: «" + title + "». Собираю живые данные OSINT 360°...", false);
+
   showOnlySection("loaderView");
+  setTimeout(startMcCanvasAnim, 40);
+  MC_STATE.timerId = setInterval(function() {
+    const sec = (Date.now() - MC_STATE.startMs) / 1000;
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = String(Math.floor(sec % 60)).padStart(2, "0");
+    const ds = Math.floor((sec % 1) * 10);
+    const tEl = document.getElementById("mcTimer");
+    if (tEl) tEl.textContent = mm + ":" + ss + "." + ds;
+  }, 100);
 }
 
 function startTelemetryPoll(jobId) {
   stopTelemetryPoll();
-  let seq = 0, pct = 18;
+  let seq = 0;
   STATE.pollTimer = setInterval(async function() {
-    pct = Math.min(90, pct + 7);
-    document.getElementById("loaderBar").style.width = pct + "%";
+    if (MC_STATE.pct < 88) {
+      MC_STATE.pct = Math.min(88, MC_STATE.pct + 2.5);
+      document.getElementById("loaderBar").style.width = MC_STATE.pct + "%";
+      const pp = document.getElementById("mcPctPill");
+      if (pp) pp.textContent = Math.round(MC_STATE.pct) + "%";
+    }
     try {
       const r = await fetch(GAS_URL + "?action=telemetry&jobId=" + encodeURIComponent(jobId) + "&sinceSeq=" + seq);
       const j = await r.json();
       if (j && Array.isArray(j.events) && j.events.length) {
-        const last = j.events[j.events.length - 1];
-        seq = Number(last.seq) || seq;
-        if (last.msg) document.getElementById("loaderMsg").textContent = last.msg;
+        j.events.forEach(function(ev) {
+          seq = Math.max(seq, Number(ev.seq) || seq);
+          applyMcTelemetryEvent(ev);
+        });
       }
     } catch (e) {}
-  }, 2200);
+  }, 1250);
 }
-function stopTelemetryPoll() { if (STATE.pollTimer) { clearInterval(STATE.pollTimer); STATE.pollTimer = null; } }
+function stopTelemetryPoll() {
+  if (STATE.pollTimer) { clearInterval(STATE.pollTimer); STATE.pollTimer = null; }
+  stopMcCanvasAnim();
+}
 
 function openAuditResult(fileId, rawReport, isCached) {
   STATE.fileId = fileId;
@@ -3065,6 +3623,9 @@ function openAuditResult(fileId, rawReport, isCached) {
   STATE.clientPsi = null;
   STATE.clientPsiLoading = false;
   STATE.mktPack = (STATE.v10.deepPacks && STATE.v10.deepPacks.marketing) || null;
+  STATE.facadePack = (STATE.v10.deepPacks && STATE.v10.deepPacks.facade360) || null;
+  STATE.facadeActiveConcept = 0;
+  STATE.facadeLoading = false;
   STATE.mktLoading = false;
   initAdvisorForCurrentContext();
   try { STATE.solvedSteps = JSON.parse(localStorage.getItem("b2b_v10_done_" + (fileId || STATE.v10.business.name)) || "{}"); } catch (e) { STATE.solvedSteps = {}; }
@@ -3182,6 +3743,7 @@ function renderAuditAll(isCached) {
   renderCompetitorsTab();
   initCalculator();
   initToolsHubV14();
+  renderFacade360();
   renderMarketingTab();
   document.getElementById("auditDisclaimer").textContent = v.legalDisclaimer || "";
 }
@@ -4379,7 +4941,7 @@ function openLegalModal(kind) {
 }
 
 async function openAdminModal() {
-  openModal("Панель владельца B2B Nexus v14.2 Mega-Swarm",
+  openModal("Панель владельца B2B Nexus v14.3 Mega-Swarm",
     '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
     '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">' +
@@ -4636,6 +5198,193 @@ function exportContactsCsvV14() {
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
   a.download = "B2B_Contacts_" + nm + ".csv";
   a.click();
+}
+
+
+// =========================================================================
+// v14.3 FACADE 360° FRONTEND ENGINE (Auto-Load + Upload Resize + Before/After)
+// =========================================================================
+async function runFacade360(forceRefresh, opts) {
+  if (!STATE.fileId && !(STATE.v10 && STATE.v10.business)) { showToast("Сначала запустите аудит бизнеса"); return; }
+  if (STATE.facadeLoading) return;
+  const o = opts || {};
+  STATE.facadeLoading = true;
+  renderFacade360();
+  try {
+    const resp = await fetch(GAS_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "facade_audit",
+        fileId: STATE.fileId || "",
+        language: t("langCode"),
+        forceRefresh: Boolean(forceRefresh),
+        customImageBase64: o.customImageBase64 || "",
+        selectedImageUrl: o.selectedImageUrl || "",
+        clientId: getClientId()
+      })
+    });
+    const j = await resp.json();
+    if (j.status === "success" && j.facade) {
+      STATE.facadePack = j.facade;
+      STATE.facadeActiveConcept = 0;
+      if (STATE.v10) {
+        if (!STATE.v10.deepPacks) STATE.v10.deepPacks = {};
+        STATE.v10.deepPacks.facade360 = j.facade;
+      }
+      showToast("🏢 Фасад 360° готов!");
+    } else {
+      showToast(j.message || "Ошибка Фасад 360°");
+    }
+  } catch (e) {
+    showToast("Network error: " + e.message);
+  } finally {
+    STATE.facadeLoading = false;
+    renderFacade360();
+  }
+}
+
+function onFacadePhotoUpload(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = function(re) {
+    const img = new Image();
+    img.onload = function() {
+      const maxDim = 1024;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      const b64 = cv.toDataURL("image/jpeg", 0.82);
+      runFacade360(true, { customImageBase64: b64 });
+    };
+    img.src = re.target.result;
+  };
+  reader.readAsDataURL(f);
+  ev.target.value = "";
+}
+
+function updateFacadeSplit(val) {
+  const clip = document.getElementById("f360AfterClip");
+  if (clip) clip.style.width = Math.max(2, Math.min(98, Number(val) || 50)) + "%";
+}
+
+function selectFacadeConcept(idx) {
+  STATE.facadeActiveConcept = idx;
+  renderFacade360();
+}
+
+function renderFacade360() {
+  const box = document.getElementById("facade360Body");
+  const btn = document.getElementById("btnRunFacadeAuto");
+  if (!box) return;
+  if (btn) btn.disabled = Boolean(STATE.facadeLoading);
+
+  if (STATE.facadeLoading) {
+    box.innerHTML = '<div style="text-align:center;padding:24px 12px;"><div class="spinner" style="width:34px;height:34px;margin-bottom:10px;"></div>' +
+      '<div style="font-weight:800;font-size:15px;">🛰️ Ищем фото фасада, оцениваем через Vision-судью и рендерим концепты...</div>' +
+      '<div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Обычно занимает 10–18 секунд</div></div>';
+    return;
+  }
+
+  const fp = STATE.facadePack;
+  if (!fp) {
+    const thumb = (STATE.v10 && STATE.v10.business && STATE.v10.business.facadeThumbUrl) || "";
+    box.innerHTML =
+      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">' +
+      (thumb ? ('<img src="' + esc(thumb) + '" alt="" style="width:110px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" onerror="this.style.display=\'none\'">') : '') +
+      '<div style="flex:1;min-width:220px;font-size:13.5px;color:var(--text-muted);line-height:1.5;">' +
+      'Нажмите <strong>«🛰️ Найти фасад и сделать аудит»</strong> — сервер автоматически найдёт фото фасада, проверит вывеску, визуальный шум и вход через Vision-модель и соберёт 3 концепта редизайна (<strong>До / После</strong>). Или загрузите своё фото с телефона.' +
+      '</div></div>';
+    return;
+  }
+
+  const concepts = Array.isArray(fp.concepts) ? fp.concepts : [];
+  const activeIdx = Math.max(0, Math.min(concepts.length - 1, STATE.facadeActiveConcept || 0));
+  const activeConcept = concepts[activeIdx] || {};
+  const activeCid = String(activeConcept.id || ("c" + activeIdx));
+  const beforeSrc = fp.facadeDataUrl || fp.facadeUrl || ((STATE.v10 && STATE.v10.business && STATE.v10.business.facadeThumbUrl) || "");
+  const afterSrc = (fp.conceptRenders && fp.conceptRenders[activeCid]) || "";
+  const sc = fp.scores || {};
+
+  let mediaHtml = "";
+  if (beforeSrc && afterSrc) {
+    mediaHtml =
+      '<div class="f360-ba-wrap">' +
+        '<img class="f360-ba-img" src="' + esc(beforeSrc) + '" alt="Before">' +
+        '<div id="f360AfterClip" class="f360-ba-after-clip"><img class="f360-ba-img" src="' + esc(afterSrc) + '" alt="After"></div>' +
+        '<span class="f360-ba-tag left">ПОСЛЕ · ' + esc(activeConcept.tier || "AI") + '</span>' +
+        '<span class="f360-ba-tag right">ДО · ' + esc(fp.facadeSource || "Фото") + '</span>' +
+        '<input type="range" class="f360-ba-range" min="2" max="98" value="52" oninput="updateFacadeSplit(this.value)">' +
+      '</div>' +
+      '<div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">↔ Потяните по фото влево/вправо, чтобы сравнить «До / После»</div>';
+  } else if (beforeSrc) {
+    mediaHtml =
+      '<div class="f360-ba-wrap">' +
+        '<img class="f360-ba-img" src="' + esc(beforeSrc) + '" alt="Facade">' +
+        '<span class="f360-ba-tag left">' + esc(fp.facadeSource || "Фото фасада") + '</span>' +
+      '</div>';
+  } else {
+    mediaHtml = '<div class="spec-empty-box">Фото фасада не найдено в открытых источниках — загрузите фото входа с телефона кнопкой «📷 Загрузить своё фото».</div>';
+  }
+
+  const cands = Array.isArray(fp.candidates) ? fp.candidates : [];
+  const candStrip = cands.length > 1 ? ('<div class="f360-cands"><span style="font-size:11.5px;font-weight:700;color:var(--text-muted);">Ракурсы:</span>' +
+    cands.map(function(c) {
+      return '<button type="button" class="f360-cand-btn' + (c.isChosen ? ' active' : '') + '" title="' + esc(c.source) + '" data-url="' + esc(c.url) + '" onclick="runFacade360(true,{selectedImageUrl:this.getAttribute(\'data-url\')})"><img src="' + esc(c.url) + '" alt=""></button>';
+    }).join("") + '</div>') : "";
+
+  const warnExt = !fp.isExteriorVerified
+    ? '<div class="pill pill-amber" style="width:100%;justify-content:flex-start;border-radius:10px;padding:7px 11px;margin-bottom:10px;white-space:normal;font-size:12.5px;">⚠️ В открытых источниках не найден чёткий уличный вход — для идеального макета загрузите фото вашей витрины с телефона.</div>'
+    : '';
+
+  const scoresHtml =
+    '<div class="f360-scores-grid">' +
+      '<div class="f360-score-box"><span>Общий балл</span><strong style="color:var(--accent-text);">' + esc(sc.overall || "—") + '/100</strong></div>' +
+      '<div class="f360-score-box"><span>Вывеска</span><strong>' + esc(sc.signage || "—") + '/100</strong></div>' +
+      '<div class="f360-score-box"><span>Вход и витрина</span><strong>' + esc(sc.entrance || "—") + '/100</strong></div>' +
+      '<div class="f360-score-box"><span>Визуальный шум</span><strong style="color:' + (fp.noiseLevel === "high" ? "var(--red-text)" : "var(--amber-text)") + ';">' + esc(String(fp.noiseLevel || "medium").toUpperCase()) + '</strong></div>' +
+    '</div>';
+
+  const issuesHtml = (fp.issues && fp.issues.length)
+    ? ('<ul class="bullet-list" style="margin:8px 0 10px;">' + fp.issues.map(function(x) { return '<li style="font-size:13px;"><span class="dot dot-red"></span><span>' + esc(x) + '</span></li>'; }).join("") + '</ul>')
+    : "";
+
+  const legalHtml = fp.legalCheck
+    ? ('<div style="font-size:12.5px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;color:#92400e;">⚖️ ' + esc(fp.legalCheck) + '</div>')
+    : "";
+
+  const conceptsHtml = concepts.length ? ('<div class="f360-concepts-grid">' + concepts.map(function(c, idx) {
+    const cid = String(c.id || ("c" + idx));
+    const hasImg = Boolean(fp.conceptRenders && fp.conceptRenders[cid]);
+    return '<div class="f360-concept' + (idx === activeIdx ? ' active' : '') + '" onclick="selectFacadeConcept(' + idx + ')">' +
+      '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:5px;">' +
+        '<span class="pill pill-green" style="padding:2px 8px;font-size:11px;">' + esc(c.tier || ("Вариант " + (idx + 1))) + '</span>' +
+        '<strong style="font-size:12px;">' + esc(c.budget || "") + '</strong>' +
+      '</div>' +
+      '<div style="font-weight:800;font-size:14px;margin-bottom:5px;">' + esc(c.title || "") + '</div>' +
+      (c.expectedLift ? ('<div style="font-size:12px;color:var(--accent-text);font-weight:700;margin-bottom:6px;">📈 ' + esc(c.expectedLift) + (hasImg ? ' · 🖼️ AI-макет' : '') + '</div>') : '') +
+      '<ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--text-muted);line-height:1.45;">' +
+        (c.changes || []).map(function(ch) { return '<li>' + esc(ch) + '</li>'; }).join("") +
+      '</ul></div>';
+  }).join("") + '</div>') : "";
+
+  box.innerHTML =
+    warnExt +
+    '<div class="f360-hero">' +
+      '<div>' + mediaHtml + candStrip + '</div>' +
+      '<div>' +
+        scoresHtml +
+        '<div style="font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:6px;">' + esc(fp.verdict || "") + '</div>' +
+        issuesHtml + legalHtml +
+        '<div style="font-size:11px;color:var(--text-light);margin-top:8px;">' + esc(fp.usedModel || "Vision AI") + (fp.elapsedSec ? (' · ' + fp.elapsedSec + 's') : '') + '</div>' +
+      '</div>' +
+    '</div>' +
+    conceptsHtml;
 }
 
 (async function initApp() {

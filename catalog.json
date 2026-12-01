@@ -1,5 +1,19 @@
 [
   {
+    "id": "1A4dbgez_TTv2c4IY-OFBXnPJvFJGFvuz",
+    "name": "Lavacoating",
+    "niche": "Музейний заклад у Клеве",
+    "country": "Німеччина",
+    "city": "Kleve",
+    "address": "Німеччина, Kleve, Feldmannstege 10",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 51,
+    "schemaVersion": "15.1.2",
+    "createdAt": "2026-12-01T13:31:34.495Z"
+  },
+  {
     "id": "1cs1tgJQ2uw5iTdYHtW-u05XQgGRBxyDb",
     "name": "'t Hollands visparadijs Fisch und Imbiss",
     "niche": "Рыбная лавка и фастфуд",
@@ -684,19 +698,5 @@
     "score": 38,
     "schemaVersion": "11.1",
     "createdAt": "2026-11-28T09:17:13.360Z"
-  },
-  {
-    "id": "1t4xjErIGWrzSM9RNHXDC49byWs4Vz-Iw",
-    "name": "Reed - Plaisir Végétal",
-    "niche": "веганский ресторан",
-    "country": "Люксембург",
-    "city": "Lëtzebuerg",
-    "address": "Люксембург, Lëtzebuerg, 25A Bd Royal",
-    "website": "https://www.reed-restaurant.lu/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=reed-restaurant.lu",
-    "rating": "4.7/5.0",
-    "score": 78,
-    "schemaVersion": "11.1",
-    "createdAt": "2026-11-28T09:16:32.206Z"
   }
 ]

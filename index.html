@@ -732,7 +732,6 @@ html[data-theme="light"] .spatial-stage {
  <option value="de">DE</option>
  <option value="en">EN</option>
  </select>
- <button class="btn btn-sm btn-danger hidden" id="btnAdminOpen" title="Owner Admin">⚙️</button>
  </div>
  </div>
 </header>
@@ -1111,7 +1110,6 @@ html[data-theme="light"] .spatial-stage {
  <div class="stack" style="gap:10px;">
  <div id="rfpTargetInfo" style="font-size:13px;color:var(--muted);"></div>
  <input class="inp" id="rfpEmailInput" type="email" placeholder="vendor@domain.com">
- <input class="inp" id="rfpPinInput" type="password" placeholder="ADMIN_PIN (if enabled)">
  <div class="row-start" style="justify-content:flex-end;">
  <button class="btn" id="btnRfpPreview" data-i18n="rfpPreview">Предпросмотр на почту</button>
  <button class="btn btn-primary" id="btnRfpSendLive" data-i18n="rfpSend">Отправить на языке страны</button>
@@ -1152,28 +1150,6 @@ html[data-theme="light"] .spatial-stage {
  </div>
  <div id="legalModalBody" style="font-size:13.5px;color:var(--text-2);line-height:1.6;"></div>
 </div>
-
-<!-- HIDDEN OWNER ADMIN DRAWER (?admin=1 ONLY) -->
-<aside class="drawer hidden" id="adminDrawer" aria-label="Owner Admin Panel">
- <div class="drawer-head">
- <strong>⚙️ Owner Admin (?admin=1)</strong>
- <button class="btn btn-xs" id="btnCloseAdmin">✕</button>
- </div>
- <div class="drawer-body">
- <input class="inp" id="admApiUrl" placeholder="GAS Web App URL">
- <input class="inp" id="admPin" type="password" placeholder="ADMIN_PIN">
- <label class="row-start" style="font-size:13px;"><input type="checkbox" id="admForceRefresh"> Force fresh scan (bypass 14-day cache)</label>
- <div class="bento-grid-2" style="gap:8px;">
- <button class="btn btn-sm" id="btnAdmPing">Ping API</button>
- <button class="btn btn-sm" id="btnAdmCleanup">Cleanup Drive</button>
- <button class="btn btn-sm btn-primary" id="btnAdmDeploy">Sync GitHub Now</button>
- <button class="btn btn-sm" id="btnAdmSaveUrl">Save Settings</button>
- </div>
- <input class="inp" id="admSerperKey" placeholder="Update SERPER_API_KEY">
- <button class="btn btn-sm" id="btnAdmSaveKey">Save Serper Key</button>
- <pre id="admLogBox" class="copy-box mono" style="font-size:11.5px;min-height:100px;">Ready.</pre>
- </div>
-</aside>
 
 <div class="toast hidden" id="toastBox"></div>
 
@@ -1342,7 +1318,7 @@ const ChromeIdle = {
  canSleep() {
  const activeEl = document.activeElement;
  if (activeEl && /^(INPUT|TEXTAREA|SELECT)$/.test(activeEl.tagName)) return false;
- const anyOverlay = ["advisorDrawer", "explainDrawer", "rfpModal", "qrModal", "spotlightModal", "legalModal", "adminDrawer"]
+ const anyOverlay = ["advisorDrawer", "explainDrawer", "rfpModal", "qrModal", "spotlightModal", "legalModal"]
  .some(id => !document.getElementById(id).classList.contains("hidden"));
  if (anyOverlay) return false;
  if (window.VoiceEngine && window.VoiceEngine.isListening) return false;
@@ -1365,8 +1341,7 @@ const ChromeIdle = {
 const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbx_-Bd82Pk93cpQF5dWDbYPcqOA426yVGyeX9yTcBetggCh8Q0r934n37vJtCZXA48/exec";
 
 const STATE = {
- apiUrl: localStorage.getItem("b2b_v16_api_url") || DEFAULT_API_URL,
- adminPin: sessionStorage.getItem("b2b_v16_admin_pin") || "",
+ apiUrl: DEFAULT_API_URL,
  lang: localStorage.getItem("b2b_v16_lang") || "ru",
  theme: localStorage.getItem("b2b_v16_theme") || "dark",
  renderMode: localStorage.getItem("b2b_v16_render_mode") || "auto", // auto | 3d | 2d
@@ -1468,14 +1443,12 @@ function logoHtml(name, logoUrl) {
 }
 
 function getApiUrl() {
- const u = String(STATE.apiUrl || "").trim();
- if (!u || u === "https://script.google.com/macros/s/AKfycbx_-Bd82Pk93cpQF5dWDbYPcqOA426yVGyeX9yTcBetggCh8Q0r934n37vJtCZXA48/exec") return "";
- return u;
+ return String(STATE.apiUrl || DEFAULT_API_URL || "").trim();
 }
 
 async function apiGet(params) {
  const base = getApiUrl();
- if (!base) throw new Error("API URL not configured (?admin=1)");
+ if (!base) throw new Error("Backend endpoint unavailable");
  const qs = new URLSearchParams(params).toString();
  const resp = await fetch(base + (base.indexOf("?") === -1 ? "?" : "&") + qs, { method: "GET" });
  return resp.json();
@@ -1483,7 +1456,7 @@ async function apiGet(params) {
 
 async function apiPost(payload) {
  const base = getApiUrl();
- if (!base) throw new Error("API URL not configured (?admin=1)");
+ if (!base) throw new Error("Backend endpoint unavailable");
  const resp = await fetch(base, {
  method: "POST",
  headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -2444,7 +2417,7 @@ function renderAuditReport(rep) {
  STATE.report = rep;
  STATE.fileId = rep.fileId || (rep.v10 && rep.v10.fileId) || "";
  if (STATE.fileId) {
- const newUrl = window.location.pathname + "?id=" + encodeURIComponent(STATE.fileId) + (isAdminUrl() ? "&admin=1" : "");
+ const newUrl = window.location.pathname + "?id=" + encodeURIComponent(STATE.fileId) ;
  try { window.history.replaceState({}, "", newUrl); } catch (e) {}
  }
 
@@ -2793,8 +2766,7 @@ async function runAuditScan() {
  language: STATE.lang,
  clientId: getClientId(),
  jobId,
- forceRefresh: Boolean($("admForceRefresh") && $("admForceRefresh").checked),
- adminPin: STATE.adminPin
+ forceRefresh: false
  });
  if (STATE.scanAbort) return;
  if (res.status === "rejected" || res.status === "error") {
@@ -2824,7 +2796,7 @@ async function runStartupScan() {
  $("scanStatusLine").textContent = "Resolving jurisdiction, legal forms & local specialists...";
  SpatialEngine.mount("scan", $("scanCanvasHost"), {});
  try {
- const res = await apiPost({ action: "startup_plan", niche, city, country, budget, language: STATE.lang, forceRefresh: Boolean($("admForceRefresh") && $("admForceRefresh").checked) });
+ const res = await apiPost({ action: "startup_plan", niche, city, country, budget, language: STATE.lang, forceRefresh: false });
  if (res.status !== "ok") { showToast(res.message || "Error", 4000); setView("viewHome"); return; }
  renderStartupReport(res);
  } catch (e) {
@@ -2871,7 +2843,7 @@ async function generateMarketingPack() {
 // 8. DRAWERS, MODALS (ADVISOR, EXPLAIN, RFP, QR, SPOTLIGHT, LEGAL, ADMIN)
 // ============================================================================
 function closeAllOverlays() {
- ["drawerBackdrop", "advisorDrawer", "explainDrawer", "rfpModal", "qrModal", "spotlightModal", "legalModal", "adminDrawer"]
+ ["drawerBackdrop", "advisorDrawer", "explainDrawer", "rfpModal", "qrModal", "spotlightModal", "legalModal"]
  .forEach(id => $(id).classList.add("hidden"));
  ChromeIdle.wake();
 }
@@ -2957,7 +2929,6 @@ function openRfpModal(stepIdx, stepTitle, spec) {
  STATE.rfpContext = { stepIndex: stepIdx, taskTitle: stepTitle, vendorName: spec.name };
  $("rfpTargetInfo").textContent = spec.name + " · " + stepTitle;
  $("rfpEmailInput").value = spec.email || "";
- $("rfpPinInput").value = STATE.adminPin;
  $("rfpResultBox").classList.add("hidden");
  openOverlay("rfpModal");
 }
@@ -2965,7 +2936,6 @@ function openRfpModal(stepIdx, stepTitle, spec) {
 async function submitRfp(liveSend) {
  if (!STATE.rfpContext || !STATE.fileId) return;
  const email = $("rfpEmailInput").value.trim();
- const pin = $("rfpPinInput").value.trim();
  if (!email) return showToast("Enter vendor email");
  try {
  const res = await apiPost({
@@ -2975,7 +2945,6 @@ async function submitRfp(liveSend) {
  taskTitle: STATE.rfpContext.taskTitle,
  vendorName: STATE.rfpContext.vendorName,
  vendorEmail: email,
- adminPin: pin,
  liveSend: Boolean(liveSend),
  language: STATE.lang
  });
@@ -3018,7 +2987,7 @@ function runSpotlightSearch(q) {
 // ============================================================================
 async function loadCatalog() {
  const grid = $("recentReportsGrid");
- if (!getApiUrl()) { grid.innerHTML = '<div style="font-size:13px;color:var(--muted);">Configure API URL in ?admin=1</div>'; return; }
+ if (!getApiUrl()) { grid.innerHTML = '<div style="font-size:13px;color:var(--muted);">Connecting to B2B Nexus cloud...</div>'; return; }
  try {
  const res = await apiGet({ action: "catalog", limit: 9 });
  const items = res.items || [];
@@ -3104,9 +3073,6 @@ function triggerAutocomplete() {
  }, 320);
 }
 
-function isAdminUrl() {
- return new URLSearchParams(window.location.search).get("admin") === "1";
-}
 
 function bindEvents() {
  $("brandHome").addEventListener("click", () => setView("viewHome"));
@@ -3191,7 +3157,7 @@ function bindEvents() {
  // Overlays
  $("drawerBackdrop").addEventListener("click", closeAllOverlays);
  $("btnOpenAdvisor").addEventListener("click", () => openOverlay("advisorDrawer"));
- ["btnCloseAdvisor", "btnCloseExplain", "btnCloseRfp", "btnCloseQr", "btnCloseSpotlight", "btnCloseLegal", "btnCloseAdmin"]
+ ["btnCloseAdvisor", "btnCloseExplain", "btnCloseRfp", "btnCloseQr", "btnCloseSpotlight", "btnCloseLegal"]
  .forEach(id => $(id).addEventListener("click", closeAllOverlays));
  $("btnAdvSend").addEventListener("click", () => sendAdvisorMessage(false));
  $("advInput").addEventListener("keydown", e => { if (e.key === "Enter") sendAdvisorMessage(false); });
@@ -3220,33 +3186,6 @@ function bindEvents() {
  $("legalModalBody").textContent = "B2B Nexus Next-Gen v16.0 — Global Business Intelligence OS. All financial benchmarks and legal/tax checks are informational only and do not constitute formal legal or tax advice.";
  openOverlay("legalModal");
  });
-
- // Hidden Admin (?admin=1)
- if (isAdminUrl()) {
- $("btnAdminOpen").classList.remove("hidden");
- $("admApiUrl").value = getApiUrl();
- $("admPin").value = STATE.adminPin;
- $("btnAdminOpen").addEventListener("click", () => openOverlay("adminDrawer"));
- $("btnAdmSaveUrl").addEventListener("click", () => {
- STATE.apiUrl = $("admApiUrl").value.trim();
- STATE.adminPin = $("admPin").value.trim();
- localStorage.setItem("b2b_v16_api_url", STATE.apiUrl);
- sessionStorage.setItem("b2b_v16_admin_pin", STATE.adminPin);
- $("admLogBox").textContent = "Saved API URL & PIN.";
- });
- $("btnAdmPing").addEventListener("click", async () => {
- try { $("admLogBox").textContent = JSON.stringify(await apiGet({ action: "ping" }), null, 2); } catch (e) { $("admLogBox").textContent = String(e); }
- });
- $("btnAdmCleanup").addEventListener("click", async () => {
- try { $("admLogBox").textContent = JSON.stringify(await apiGet({ action: "cleanupDuplicates", adminPin: $("admPin").value.trim() }), null, 2); } catch (e) { $("admLogBox").textContent = String(e); }
- });
- $("btnAdmDeploy").addEventListener("click", async () => {
- try { $("admLogBox").textContent = JSON.stringify(await apiGet({ action: "deploy_now", adminPin: $("admPin").value.trim() }), null, 2); } catch (e) { $("admLogBox").textContent = String(e); }
- });
- $("btnAdmSaveKey").addEventListener("click", async () => {
- try { $("admLogBox").textContent = JSON.stringify(await apiPost({ action: "save_ratings_key", adminPin: $("admPin").value.trim(), serperKey: $("admSerperKey").value.trim() }), null, 2); } catch (e) { $("admLogBox").textContent = String(e); }
- });
- }
 
  // Keyboard shortcuts (Ctrl+K Spotlight, Escape close)
  window.addEventListener("keydown", e => {

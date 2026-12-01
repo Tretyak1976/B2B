@@ -1,5 +1,19 @@
 [
   {
+    "id": "1VDImmvuzn4FwdXXnLLZildLR-2mWPQqz",
+    "name": "ARCHITEKTURBÜRO VAN DER LOUW",
+    "niche": "Архитектурное бюро в Клеве",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Postdeich 1",
+    "website": "http://www.vanderlouw-architekt.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=vanderlouw-architekt.de",
+    "rating": "N/A",
+    "score": 58,
+    "schemaVersion": "14.4",
+    "createdAt": "2026-12-01T10:40:27.640Z"
+  },
+  {
     "id": "1Q__ug8A_-iCIqLddmcYqbWuT8AKIvdH1",
     "name": "Sportbedarf Kleve Stefan Klümpen",
     "niche": "Магазин спортивных товаров в Клеве",
@@ -684,19 +698,5 @@
     "score": 58,
     "schemaVersion": "11.0",
     "createdAt": "2026-11-28T09:12:49.384Z"
-  },
-  {
-    "id": "1XaOTbaYtZdD8_uRNMESujISOEsvzyMPN",
-    "name": "Clemdastraße 5",
-    "niche": "Строительные материалы и товары для дома",
-    "country": "Германия",
-    "city": "Eisenach",
-    "address": "Германия, Eisenach, Clemdastraße 5",
-    "website": "",
-    "logoUrl": "",
-    "rating": "N/A",
-    "score": 58,
-    "schemaVersion": "11.0",
-    "createdAt": "2026-11-28T09:04:38.572Z"
   }
 ]

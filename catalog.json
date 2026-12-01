@@ -1,5 +1,19 @@
 [
   {
+    "id": "1cs1tgJQ2uw5iTdYHtW-u05XQgGRBxyDb",
+    "name": "'t Hollands visparadijs Fisch und Imbiss",
+    "niche": "Рыбная лавка и фастфуд",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Olmerstraße 1",
+    "website": "",
+    "logoUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeXU4QuyTVtiMjpg9ZG-Ll8ByaNm4E6A2pSv-vkENizFGn6iMUPlsmHuM0QlfF3KlEoJLu69i92DipCVQxuu6rPM0pq55wYjYI3zAlCliQi4LSwm50SED8-rMsJTyB7N0vpjtZTXZUw6G75",
+    "rating": "3.8/5.0",
+    "score": 48,
+    "schemaVersion": "15.0",
+    "createdAt": "2026-12-01T12:14:10.183Z"
+  },
+  {
     "id": "1_nOg2MvCGhRJOMa-dB7G_zPkpyH8JdwI",
     "name": "Kaufland Kleve, Flutstr.",
     "niche": "Супермаркет (филиальная сеть)",
@@ -684,19 +698,5 @@
     "score": 78,
     "schemaVersion": "11.1",
     "createdAt": "2026-11-28T09:16:32.206Z"
-  },
-  {
-    "id": "1HIpeGwr-hMZxhv_hBDCZv5OqK1qx4Oqd",
-    "name": "Eiscafe Il Gelato 2000",
-    "niche": "Кафе с мороженым",
-    "country": "Германия",
-    "city": "Eschborn-Niederhöchstadt",
-    "address": "Германия, Eschborn-Niederhöchstadt, Langer Weg 4",
-    "website": "https://ilgelato2000.metro.bar/?lang=de",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=ilgelato2000.metro.bar",
-    "rating": "4.5/5.0",
-    "score": 68,
-    "schemaVersion": "11.0",
-    "createdAt": "2026-11-28T09:14:28.478Z"
   }
 ]

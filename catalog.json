@@ -1,5 +1,19 @@
 [
   {
+    "id": "16J6tz4tps2mtmYj10WHOns4KU7b4kQLI",
+    "name": "123Apotopfit-Apotheke",
+    "niche": "Аптека в Клеве",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Albersallee 118",
+    "website": "http://www.123apotopfit.com/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=123apotopfit.com",
+    "rating": "4.1/5.0",
+    "score": 59,
+    "schemaVersion": "14.4",
+    "createdAt": "2026-12-01T08:32:17.124Z"
+  },
+  {
     "id": "1nDUVI6D1_n9gVDBGPzrgNi3I0-0OgFKN",
     "name": "Tierparadies Güdden",
     "niche": "Специализированный зоомагазин полного цикла",
@@ -684,19 +698,5 @@
     "score": 60,
     "schemaVersion": "11.0",
     "createdAt": "2026-11-28T09:03:12.668Z"
-  },
-  {
-    "id": "1nwoqspLTlR9M8EUJ0Cvr8vchik6TwBkW",
-    "name": "Jemy Kremy cukiernia, piekarnia i kawiarnia",
-    "niche": "Веганская кондитерская и кафе",
-    "country": "Польша",
-    "city": "90-263 Łódź",
-    "address": "Польша, 90-263 Łódź, Włókiennicza 1",
-    "website": "https://jemykremy.pl/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=jemykremy.pl",
-    "rating": "4.7/5.0",
-    "score": 78,
-    "schemaVersion": "11.0",
-    "createdAt": "2026-11-28T09:01:24.895Z"
   }
 ]

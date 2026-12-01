@@ -1,5 +1,19 @@
 [
   {
+    "id": "1QOaNcav4z4HsoMJBdYtODm6obVOJycQZ",
+    "name": "http://elektro-damas.de/",
+    "niche": "Электромонтаж и солнечные панели в Клеве",
+    "country": "Германия",
+    "city": "",
+    "address": "Германия",
+    "website": "http://elektro-damas.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=elektro-damas.de",
+    "rating": "N/A",
+    "score": 57,
+    "schemaVersion": "15.1.4",
+    "createdAt": "2026-12-01T18:38:39.499Z"
+  },
+  {
     "id": "12YWI8SLoGbe0dlOYovWehTMpB5sf4ub2",
     "name": "Habib Döner",
     "niche": "Фастфуд и шаурма в Клеве",
@@ -685,19 +699,5 @@
     "score": 70,
     "schemaVersion": "12.0",
     "createdAt": "2026-11-28T10:11:56.274Z"
-  },
-  {
-    "id": "1J91zWlf7MY7b0USOVMsBxJrowXTBYCI8",
-    "name": "De Geest Brussels",
-    "niche": "Прачечная",
-    "country": "Бельгия",
-    "city": "Bruxelles",
-    "address": "Бельгия, Bruxelles, Rue de l'Hôpital 41",
-    "website": "https://degeestteinturerie.be/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=degeestteinturerie.be",
-    "rating": "4.1/5.0",
-    "score": 70,
-    "schemaVersion": "11.2",
-    "createdAt": "2026-11-28T09:28:59.041Z"
   }
 ]

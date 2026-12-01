@@ -1,5 +1,19 @@
 [
   {
+    "id": "1CWup0tc-JuBP207M6cWgTlSobkZ9r1xW",
+    "name": "Markt Pharmacy",
+    "niche": "Аптека в центрі міста Клеве",
+    "country": "Німеччина",
+    "city": "Kleve",
+    "address": "Німеччина, Kleve, Hagsche Straße 100",
+    "website": "https://www.markt-apotheke-kleve.de",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=markt-apotheke-kleve.de",
+    "rating": "N/A",
+    "score": 59,
+    "schemaVersion": "15.1.2",
+    "createdAt": "2026-12-01T13:35:26.256Z"
+  },
+  {
     "id": "1zbtSfBwyYDP49cTdubp21Wd0gCLpjyCp",
     "name": "Lavacoating",
     "niche": "Частная галерея или музейное пространство в Клеве",
@@ -684,19 +698,5 @@
     "score": 72,
     "schemaVersion": "11.1",
     "createdAt": "2026-11-28T09:20:32.988Z"
-  },
-  {
-    "id": "1PUc8eGXWEMBbpphE-W1KEglEb323CeTJ",
-    "name": "K Kiosk - Interpresse",
-    "niche": "Киоск с закусками",
-    "country": "Люксембург",
-    "city": "Lëtzebuerg",
-    "address": "Люксембург, Lëtzebuerg, 16 Av. de la Porte-Neuve",
-    "website": "",
-    "logoUrl": "",
-    "rating": "2.4/5.0",
-    "score": 38,
-    "schemaVersion": "11.1",
-    "createdAt": "2026-11-28T09:17:13.360Z"
   }
 ]

@@ -1,5 +1,34 @@
 [
   {
+    "id": "12YWI8SLoGbe0dlOYovWehTMpB5sf4ub2",
+    "name": "Habib Döner",
+    "niche": "Фастфуд и шаурма в Клеве",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Hoffmannallee 3",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 47,
+    "schemaVersion": "15.1.3",
+    "createdAt": "2026-12-01T18:05:13.792Z"
+  },
+  {
+    "id": "1ACDzf7xxVthppzzUR-7Uhoh2bEeEP5wF",
+    "mode": "audit",
+    "name": "Клеве",
+    "niche": "Культурно‑туристический объект в городе Клеве, Северный Рейн‑Вестфалия",
+    "country": "Германия",
+    "city": "Cleeve",
+    "address": "Германия, Cleeve, Клеве, Land Nordrhein-Westfalen",
+    "website": "https://kleve-erleben.de/ru/landmarks/",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 46,
+    "schemaVersion": "16.0",
+    "createdAt": "2026-12-01T15:37:01.960Z"
+  },
+  {
     "id": "1CWup0tc-JuBP207M6cWgTlSobkZ9r1xW",
     "name": "Markt Pharmacy",
     "niche": "Аптека в центрі міста Клеве",
@@ -670,33 +699,5 @@
     "score": 70,
     "schemaVersion": "11.2",
     "createdAt": "2026-11-28T09:28:59.041Z"
-  },
-  {
-    "id": "17d91uPEvmbhoaOIEe4hAGwMfnGZXsEwj",
-    "name": "Billy King Pharmacy",
-    "niche": "Аптека",
-    "country": "Ирландия",
-    "city": "Co. Galway",
-    "address": "Ирландия, Co. Galway, 2 Dunlo Hill",
-    "website": "",
-    "logoUrl": "",
-    "rating": "4.7/5.0",
-    "score": 78,
-    "schemaVersion": "11.1",
-    "createdAt": "2026-11-28T09:21:21.989Z"
-  },
-  {
-    "id": "11_a6SziVSyklAL7q1mflyl7_16XDH1mL",
-    "name": "The Tuck Shop",
-    "niche": "Кафе‑закусочная",
-    "country": "ЮАР",
-    "city": "Cape Town",
-    "address": "ЮАР, Cape Town, 23 Putney Rd",
-    "website": "",
-    "logoUrl": "",
-    "rating": "4.6/5.0",
-    "score": 72,
-    "schemaVersion": "11.1",
-    "createdAt": "2026-11-28T09:20:32.988Z"
   }
 ]

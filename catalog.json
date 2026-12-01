@@ -1,5 +1,19 @@
 [
   {
+    "id": "1_nOg2MvCGhRJOMa-dB7G_zPkpyH8JdwI",
+    "name": "Kaufland Kleve, Flutstr.",
+    "niche": "Супермаркет (филиальная сеть)",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Flutstraße 81",
+    "website": "https://filiale.kaufland.de/service/filiale/kleve-flutstr--6610.html?cid=de:loc:google_2000000006525",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=filiale.kaufland.de",
+    "rating": "4.3/5.0",
+    "score": 82,
+    "schemaVersion": "15.0",
+    "createdAt": "2026-12-01T11:34:02.735Z"
+  },
+  {
     "id": "1rh9NkikCljv0CISI4tHj78Jk3LDpcU3L",
     "name": "TotalEnergies Tankstelle",
     "niche": "Автомобильная заправка сети TotalEnergies",
@@ -684,19 +698,5 @@
     "score": 68,
     "schemaVersion": "11.0",
     "createdAt": "2026-11-28T09:14:28.478Z"
-  },
-  {
-    "id": "1okVpboJ1fevJmLwOXhq9uoHka6ISJUIc",
-    "name": "Restaurant Westerbachhalle Eschborn",
-    "niche": "Средиземноморская кухня в ресторане",
-    "country": "Германия",
-    "city": "Eschborn-Niederhöchstadt",
-    "address": "Германия, Eschborn-Niederhöchstadt, Georg-Büchner-Straße 30",
-    "website": "https://www.restaurantwesterbachhalle.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=restaurantwesterbachhalle.de",
-    "rating": "4.5/5.0",
-    "score": 68,
-    "schemaVersion": "11.0",
-    "createdAt": "2026-11-28T09:13:40.290Z"
   }
 ]

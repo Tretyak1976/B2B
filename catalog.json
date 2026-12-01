@@ -1,5 +1,19 @@
 [
   {
+    "id": "1nDUVI6D1_n9gVDBGPzrgNi3I0-0OgFKN",
+    "name": "Tierparadies Güdden",
+    "niche": "Специализированный зоомагазин полного цикла",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Albersallee 118",
+    "website": "http://www.tierparadies-guedden.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=tierparadies-guedden.de",
+    "rating": "4.3/5.0",
+    "score": 74,
+    "schemaVersion": "14.4",
+    "createdAt": "2026-12-01T08:11:25.092Z"
+  },
+  {
     "id": "14oFhyisbY_Answ2OeoY-2VnhW1yGqyrq",
     "name": "Daggis Hundesnacks & BARF-Shop",
     "niche": "Магазин натуральных кормов и BARF-продукции для собак",
@@ -684,19 +698,5 @@
     "score": 78,
     "schemaVersion": "11.0",
     "createdAt": "2026-11-28T09:01:24.895Z"
-  },
-  {
-    "id": "1kE1FXE3milgmZ5BEZJ_84Ke7FU6TOjLU",
-    "name": "El Poncho",
-    "niche": "Стейкхаус",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 82",
-    "website": "https://elponcho.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=elponcho.de",
-    "rating": "4.7/5.0",
-    "score": 68,
-    "schemaVersion": "11.0",
-    "createdAt": "2026-11-28T08:57:24.870Z"
   }
 ]

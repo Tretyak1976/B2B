@@ -1,5 +1,19 @@
 [
   {
+    "id": "1Q__ug8A_-iCIqLddmcYqbWuT8AKIvdH1",
+    "name": "Sportbedarf Kleve Stefan Klümpen",
+    "niche": "Магазин спортивных товаров в Клеве",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Str. 91",
+    "website": "http://www.sportbedarf-kleve.de/",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=sportbedarf-kleve.de",
+    "rating": "5.0/5.0",
+    "score": 75,
+    "schemaVersion": "14.4",
+    "createdAt": "2026-12-01T10:20:40.236Z"
+  },
+  {
     "id": "1-LtnaN__TmP2KCZbQvVzoTE2kEEUX1bR",
     "name": "bananabyte IT-Systemhaus",
     "niche": "Локальный IT-консалтинг и системное администрирование",
@@ -558,20 +572,6 @@
     "score": 70,
     "schemaVersion": "12.0",
     "createdAt": "2026-11-28T10:11:56.274Z"
-  },
-  {
-    "id": "1Teh-Ep6S5vC16F5QOir9Rllxt6hn65yx",
-    "name": "Sportbedarf Kleve Stefan Klümpen",
-    "niche": "Спортивные товары",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 91",
-    "website": "http://www.sportbedarf-kleve.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=sportbedarf-kleve.de",
-    "rating": "5.0/5.0",
-    "score": 68,
-    "schemaVersion": "11.4",
-    "createdAt": "2026-11-28T10:01:35.645Z"
   },
   {
     "id": "1J91zWlf7MY7b0USOVMsBxJrowXTBYCI8",

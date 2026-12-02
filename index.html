@@ -56,9 +56,9 @@ button, input, select { font-family: inherit; }
  border-bottom: 1px solid var(--border);
 }
 .topbar-inner {
- max-width: 1120px; margin: 0 auto;
- height: 66px; padding: 0 20px;
- display: flex; align-items: center; justify-content: space-between; gap: 16px;
+ max-width: 1380px; margin: 0 auto;
+ min-height: 62px; padding: 0 14px;
+ display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .brand {
  display: flex; align-items: center; gap: 11px;
@@ -108,13 +108,14 @@ button, input, select { font-family: inherit; }
 
 /* NAV TABS */
 .nav-tabs {
- display: flex; align-items: center; gap: 6px;
- height: 66px; overflow-x: auto; scrollbar-width: none;
+ display: flex; align-items: center; justify-content: center; gap: 2px;
+ flex: 1; min-width: 0;
+ height: 62px; overflow-x: auto; scrollbar-width: none;
 }
 .nav-tabs::-webkit-scrollbar { display: none; }
 .nav-tab {
- background: none; border: none; height: 66px; padding: 0 14px;
- font-size: 14px; font-weight: 600; color: var(--text-muted);
+ background: none; border: none; height: 62px; padding: 0 9px;
+ font-size: 13px; font-weight: 600; color: var(--text-muted);
  cursor: pointer; position: relative; white-space: nowrap; transition: color .15s;
 }
 .nav-tab:hover { color: var(--text); }
@@ -138,15 +139,42 @@ button, input, select { font-family: inherit; }
  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); border: 1px solid var(--accent);
 }
 
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.lang-wrap { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
-.lang-btn {
- background: none; border: none; padding: 4px 6px; border-radius: 6px;
- font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer;
+.top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.lang-wrap { position: relative; display: inline-flex; align-items: center; }
+.lang-trigger {
+ display: inline-flex; align-items: center; gap: 4px;
+ height: 32px; padding: 0 9px; border-radius: 8px;
+ border: 1px solid var(--border-strong); background: var(--surface);
+ color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+ transition: all .15s; white-space: nowrap;
 }
-.lang-btn:hover { color: var(--text); background: var(--bg); }
-.lang-btn.active { color: var(--accent-text); background: var(--accent-soft); }
-.lang-sep { color: var(--border-strong); user-select: none; }
+.lang-trigger:hover { border-color: var(--accent); color: var(--accent-text); }
+.lang-menu {
+ position: absolute; top: calc(100% + 6px); right: 0; z-index: 95;
+ min-width: 142px; padding: 5px; border-radius: 12px;
+ background: var(--surface); border: 1px solid var(--border-strong);
+ box-shadow: 0 14px 32px rgba(2, 6, 23, 0.28);
+ display: flex; flex-direction: column; gap: 2px;
+}
+.lang-btn {
+ width: 100%; text-align: left; background: none; border: none;
+ padding: 7px 10px; border-radius: 8px;
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer;
+}
+.lang-btn:hover { background: var(--accent-soft); color: var(--accent-text); }
+.lang-btn.active { color: var(--accent-text); background: var(--accent-soft); font-weight: 800; }
+body.theme-obsidian .lang-trigger { background: rgba(15, 26, 31, 0.85); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); }
+body.theme-obsidian .lang-trigger:hover { border-color: #34d399; color: #34d399; }
+body.theme-obsidian .lang-menu { background: #0d171c; border-color: rgba(52, 211, 153, 0.34); }
+@media (max-width: 1220px) {
+ .brand-sub { display: none; }
+}
+@media (max-width: 1120px) {
+ .topbar-inner { height: auto; padding: 8px 14px; flex-wrap: wrap; row-gap: 4px; }
+ .nav-tabs { order: 3; flex: 0 0 100%; width: 100%; height: 42px; justify-content: flex-start; border-top: 1px solid var(--border); }
+ .nav-tab { height: 42px; padding: 0 10px; font-size: 13px; }
+}
 
 .btn {
  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -1552,7 +1580,7 @@ body.scanning-mode .mc-mod-card {
 
 <div id="adminBanner" class="admin-banner hidden">
  <div class="admin-banner-inner">
- <span><strong>Режим владельца B2B Nexus v15.3.0 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
+ <span><strong>Режим владельца B2B Nexus v15.3.1 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
  <div style="display:flex;gap:8px;flex-wrap:wrap;">
  <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
  <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -1581,7 +1609,7 @@ body.scanning-mode .mc-mod-card {
  </svg>
  </span>
  <span class="brand-text-wrap">
- <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v15.3.0</span></span>
+ <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v15.3.1</span></span>
  <span class="brand-sub">Global Business Compass</span>
  </span>
  </div>
@@ -1591,7 +1619,7 @@ body.scanning-mode .mc-mod-card {
  <button class="nav-tab" data-tab="plan" onclick="switchAuditTab('plan')" data-i18n="tab_plan">2. План действий</button>
  <button class="nav-tab" data-tab="competitors" onclick="switchAuditTab('competitors')" data-i18n="tab_comp">3. Конкуренты</button>
  <button class="nav-tab" data-tab="marketing" onclick="switchAuditTab('marketing')"><span data-i18n="tab_mkt">4. Маркетинг и SEO</span><span class="pro-tag">PRO</span></button>
- <button class="nav-tab" data-tab="partners" onclick="switchAuditTab('partners')">🤝 Партнёры и вендоры</button>
+ <button class="nav-tab" data-tab="partners" onclick="switchAuditTab('partners')">🤝 Партнёры</button>
  <button class="nav-tab" data-tab="facade" onclick="switchAuditTab('facade')">🏢 Фасад 360°</button>
  <button class="nav-tab" data-tab="qr" onclick="switchAuditTab('qr')">📱 QR-код</button>
  </nav>
@@ -1603,11 +1631,17 @@ body.scanning-mode .mc-mod-card {
 
  <div class="top-right">
  <div id="langSwitcher" class="lang-wrap" title="Language">
+ <button type="button" id="langTriggerBtn" class="lang-trigger" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false">
  <span aria-hidden="true">🌐</span>
- <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button><span class="lang-sep">|</span>
- <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button><span class="lang-sep">|</span>
- <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">UK</button><span class="lang-sep">|</span>
- <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
+ <span id="langCurrentCode">RU</span>
+ <span style="font-size:10px;opacity:0.75;">▾</span>
+ </button>
+ <div id="langMenu" class="lang-menu hidden" role="menu">
+ <button type="button" class="lang-btn active" data-lang="ru" onclick="setLang('ru')"><span>Русский</span><span>RU</span></button>
+ <button type="button" class="lang-btn" data-lang="uk" onclick="setLang('uk')"><span>Українська</span><span>UK</span></button>
+ <button type="button" class="lang-btn" data-lang="de" onclick="setLang('de')"><span>Deutsch</span><span>DE</span></button>
+ <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')"><span>English</span><span>EN</span></button>
+ </div>
  </div>
  <button id="btnThemeToggle" class="btn btn-outline btn-sm" onclick="toggleUiTheme()" title="Theme">☀️</button>
  <button id="btnPdfTop" class="btn btn-outline btn-sm hidden" onclick="exportPdf()">
@@ -3623,12 +3657,34 @@ function copyText(txt) {
  else showToast(t("lbl_copied"));
 }
 
+function toggleLangMenu(ev) {
+ if (ev) ev.stopPropagation();
+ const menu = document.getElementById("langMenu");
+ const btn = document.getElementById("langTriggerBtn");
+ if (!menu) return;
+ const willOpen = menu.classList.contains("hidden");
+ menu.classList.toggle("hidden", !willOpen);
+ if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+}
+function closeLangMenu() {
+ const menu = document.getElementById("langMenu");
+ const btn = document.getElementById("langTriggerBtn");
+ if (menu) menu.classList.add("hidden");
+ if (btn) btn.setAttribute("aria-expanded", "false");
+}
+document.addEventListener("click", function(ev) {
+ if (!ev.target || !ev.target.closest || !ev.target.closest("#langSwitcher")) closeLangMenu();
+});
+
 function setLang(code) {
  if (!I18N[code]) return;
  STATE.lang = code;
  localStorage.setItem("b2b_v10_lang", code);
  document.documentElement.lang = code;
+ const curEl = document.getElementById("langCurrentCode");
+ if (curEl) curEl.textContent = String(code).toUpperCase();
  document.querySelectorAll(".lang-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-lang") === code); });
+ closeLangMenu();
  document.querySelectorAll("[data-i18n]").forEach(function(el) { el.textContent = t(el.getAttribute("data-i18n")); });
  document.querySelectorAll("[data-i18n-ph]").forEach(function(el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
  if (STATE.v10) { renderAuditAll(false); }

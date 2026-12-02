@@ -1,5 +1,19 @@
 [
   {
+    "id": "1AoYp60g7vITodbEP6cDT9xMCyhkfMKft",
+    "name": "More Than Music",
+    "niche": "Музыкальный магазин и инструменты",
+    "country": "",
+    "city": "Kleve",
+    "address": "Kleve",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 45,
+    "schemaVersion": "15.3.2",
+    "createdAt": "2026-12-02T14:30:10.824Z"
+  },
+  {
     "id": "16fNquiQXnXcQitIYUol2m-7y5ewlV8wr",
     "name": "Thomas Philipps Sonderposten",
     "niche": "Специализированный магазин товаров для дома и сада (дисконт)",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "12.2",
     "createdAt": "2026-11-29T11:19:24.331Z"
-  },
-  {
-    "id": "10zHuPZCYng63CJ_B4w8v7TtrVFoJGdDz",
-    "name": "Museum Kurhaus Kleve",
-    "niche": "искусство и музейный сектор",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Tiergartenstraße 41",
-    "website": "http://www.museumkurhaus.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=museumkurhaus.de",
-    "rating": "4.4/5.0",
-    "score": 68,
-    "schemaVersion": "12.2",
-    "createdAt": "2026-11-29T11:17:30.703Z"
   }
 ]

@@ -1,5 +1,19 @@
 [
   {
+    "id": "1Tz2yG7S3jP_0kNjlfiAstnGT2wsJfjei",
+    "name": "Buena Ressa Music Club",
+    "niche": "Музыкальный клуб и магазин специализированной техники",
+    "country": "Германия",
+    "city": "Rees",
+    "address": "Германия, Rees, Empeler Straße 85",
+    "website": "https://buenaressa.de",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=buenaressa.de",
+    "rating": "N/A",
+    "score": 59,
+    "schemaVersion": "15.3.0",
+    "createdAt": "2026-12-02T14:06:36.423Z"
+  },
+  {
     "id": "1nyUAu_86Yn3bz8EcDJxnOLVPDBx_lnv8",
     "name": "Angelshop Verhey",
     "niche": "Магазин товаров для рыбалки",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "12.2",
     "createdAt": "2026-11-29T11:15:12.092Z"
-  },
-  {
-    "id": "1OrgAtnpF5hPyRccLDRL7f6AIQ4XhTyTl",
-    "name": "TÜV NORD Station Kleve",
-    "niche": "Автосервис",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Flutstraße 77-79",
-    "website": "https://www.tuev-nord.de/de/stationen/kleve/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=tuev-nord.de",
-    "rating": "4.3/5.0",
-    "score": 62,
-    "schemaVersion": "12.2",
-    "createdAt": "2026-11-29T11:10:54.065Z"
   }
 ]

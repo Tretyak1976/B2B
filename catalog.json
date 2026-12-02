@@ -1,5 +1,19 @@
 [
   {
+    "id": "1aVTg2QwJtJICCR5yNQQM45-Ixjo5YHyg",
+    "name": "Pebbles Kitty Cat Café",
+    "niche": "Кофейня с котами в Роттердаме",
+    "country": "Нидерланды",
+    "city": "Rotterdam",
+    "address": "Нидерланды, Rotterdam, Hoogstraat 30A",
+    "website": "https://www.pebbleskittycatcafe.nl/en",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=pebbleskittycatcafe.nl",
+    "rating": "N/A",
+    "score": 57,
+    "schemaVersion": "15.2.1",
+    "createdAt": "2026-12-02T13:23:14.369Z"
+  },
+  {
     "id": "1QPZuNvNSJh-J9Cc00xBxgZkaSKmdJtlw",
     "name": "Elektro Damas - Elektrofachbetrieb in Kleve für Photovoltaik & Elektroinstallation",
     "niche": "Электромонтаж и солнечные панели в Клеве",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "12.2",
     "createdAt": "2026-11-29T11:07:31.327Z"
-  },
-  {
-    "id": "1D_hYCaj-qCVQeBS8kczaU7uQh3BA-nQB",
-    "name": "KB-GRAPHIX",
-    "niche": "Веб‑дизайн",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Ackerstraße 39",
-    "website": "https://kb-graphix.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kb-graphix.de",
-    "rating": "5.0/5.0",
-    "score": 68,
-    "schemaVersion": "12.2",
-    "createdAt": "2026-11-29T11:05:02.555Z"
   }
 ]

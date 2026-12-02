@@ -1,5 +1,19 @@
 [
   {
+    "id": "16fNquiQXnXcQitIYUol2m-7y5ewlV8wr",
+    "name": "Thomas Philipps Sonderposten",
+    "niche": "Специализированный магазин товаров для дома и сада (дисконт)",
+    "country": "Германия",
+    "city": "Rees",
+    "address": "Германия, Rees, Rauhe Straße 8",
+    "website": "https://www.thomas-philipps.de",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=thomas-philipps.de",
+    "rating": "N/A",
+    "score": 58,
+    "schemaVersion": "15.3.0",
+    "createdAt": "2026-12-02T14:21:35.470Z"
+  },
+  {
     "id": "1Tz2yG7S3jP_0kNjlfiAstnGT2wsJfjei",
     "name": "Buena Ressa Music Club",
     "niche": "Музыкальный клуб и магазин специализированной техники",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "12.2",
     "createdAt": "2026-11-29T11:17:30.703Z"
-  },
-  {
-    "id": "1oAa80unp9NAscZ0mChCJbIe8NvUHCSYW",
-    "name": "Vergölst Reifen+Autoservice Struth",
-    "niche": "Автосервис и шины",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Daimlerstraße 1",
-    "website": "https://vergoelst.de/branches/reifen-autoservice-struth-kleve-daimlerstrasse.html",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=vergoelst.de",
-    "rating": "4.5/5.0",
-    "score": 68,
-    "schemaVersion": "12.2",
-    "createdAt": "2026-11-29T11:15:12.092Z"
   }
 ]

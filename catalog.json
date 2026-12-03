@@ -1,5 +1,19 @@
 [
   {
+    "id": "1w-iL4LjR5Rjz9BzE6-2SEOiUxbp6nl89",
+    "name": "TotalEnergies",
+    "niche": "Автомобильная заправка сети TotalEnergies",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Straße 99",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 57,
+    "schemaVersion": "15.3.2",
+    "createdAt": "2026-12-03T08:31:03.663Z"
+  },
+  {
     "id": "1AoYp60g7vITodbEP6cDT9xMCyhkfMKft",
     "name": "More Than Music",
     "niche": "Музыкальный магазин и инструменты",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "12.3",
     "createdAt": "2026-11-29T11:27:34.134Z"
-  },
-  {
-    "id": "1-GYR-sKQnHg8vr3F56ol5-SwU4KgNQGv",
-    "name": "Cafe Moritz",
-    "niche": "Кафе и завтрак",
-    "country": "Германия",
-    "city": "Lichtenfels",
-    "address": "Германия, Lichtenfels, Marktpl. 9",
-    "website": "https://www.cafemoritz.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=cafemoritz.de",
-    "rating": "4.5/5.0",
-    "score": 68,
-    "schemaVersion": "12.2",
-    "createdAt": "2026-11-29T11:19:24.331Z"
   }
 ]

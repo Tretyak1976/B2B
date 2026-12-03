@@ -1,5 +1,19 @@
 [
   {
+    "id": "1ndVAMGFWEt2rc68frul0RrJGYK4R2i7F",
+    "name": "Küchen Studio Peter Boekesteijn",
+    "niche": "Производство и установка кухонной мебели",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Straße 88",
+    "website": "https://www.kspb.nl",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
+    "rating": "N/A",
+    "score": 57,
+    "schemaVersion": "15.3.2",
+    "createdAt": "2026-12-03T08:50:37.790Z"
+  },
+  {
     "id": "1w-iL4LjR5Rjz9BzE6-2SEOiUxbp6nl89",
     "name": "TotalEnergies",
     "niche": "Автомобильная заправка сети TotalEnergies",
@@ -419,20 +433,6 @@
     "score": 84,
     "schemaVersion": "14.1",
     "createdAt": "2026-11-30T15:42:35.403Z"
-  },
-  {
-    "id": "1v26JmLyR3HziM9AyjqMnmatg4ObNHvpO",
-    "name": "Küchen Studio Peter Boekesteijn",
-    "niche": "Магазин кухонь",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 88",
-    "website": "http://www.kspb.nl/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kspb.nl",
-    "rating": "4.9/5.0",
-    "score": 62,
-    "schemaVersion": "14.1",
-    "createdAt": "2026-11-30T12:55:09.243Z"
   },
   {
     "id": "16drdt3vUKUh7hk7Z2zDzIW6n5MYBLszs",

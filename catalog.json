@@ -1,5 +1,19 @@
 [
   {
+    "id": "1xtqdwhDA_xlw51mhxa3wvOmMpzsSTI2S",
+    "name": "A.T.U Kleve",
+    "niche": "Автосервис (франшиза A.T.U)",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Emmericher Straße 62",
+    "website": "https://autowerkstatt.atu.de/nordrhein-westfalen/kleve/emmericher-strasse-62",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=autowerkstatt.atu.de",
+    "rating": "N/A",
+    "score": 62,
+    "schemaVersion": "15.4.0",
+    "createdAt": "2026-12-03T09:36:05.984Z"
+  },
+  {
     "id": "1ndVAMGFWEt2rc68frul0RrJGYK4R2i7F",
     "name": "Küchen Studio Peter Boekesteijn",
     "niche": "Производство и установка кухонной мебели",
@@ -685,19 +699,5 @@
     "score": 78,
     "schemaVersion": "12.3",
     "createdAt": "2026-11-29T11:32:40.075Z"
-  },
-  {
-    "id": "1tzI1sS2TNmveaRjg3Kz-NxRwbOKn0dPQ",
-    "name": "ATU Kleve",
-    "niche": "Автосервис",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 62",
-    "website": "https://autowerkstatt.atu.de/nordrhein-westfalen/kleve/emmericher-strasse-62",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=autowerkstatt.atu.de",
-    "rating": "4.2/5.0",
-    "score": 68,
-    "schemaVersion": "12.3",
-    "createdAt": "2026-11-29T11:27:34.134Z"
   }
 ]

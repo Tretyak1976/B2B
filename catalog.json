@@ -1,5 +1,19 @@
 [
   {
+    "id": "1ZbheUmViIGuX8D11LwdA3J9nmU0A0a2J",
+    "name": "Alma Küchen - Küchenstudio Kleve",
+    "niche": "Студия кухонь и мебели",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Materborner Allee 1",
+    "website": "https://www.alma-kuechen.de/kuechenstudio/kleve",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=alma-kuechen.de",
+    "rating": "N/A",
+    "score": 59,
+    "schemaVersion": "15.4.1",
+    "createdAt": "2026-12-04T11:57:15.011Z"
+  },
+  {
     "id": "1W31LAfui_4qiLjqs0xlHDs97BSrDSVyl",
     "name": "A.T.U Kleve",
     "niche": "Автосервис",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "12.3",
     "createdAt": "2026-11-29T11:35:44.487Z"
-  },
-  {
-    "id": "1eaokVI6TB2oSr99Jr5vhv1XzYMLWpodr",
-    "name": "NIEDERRHEIN.IT – Systemhaus Niederrhein GmbH",
-    "niche": "Поддержка и обслуживание компьютеров для бизнеса",
-    "country": "Германия",
-    "city": "Rees",
-    "address": "Германия, Rees, Empeler Str. 122",
-    "website": "https://www.niederrhein.it/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=niederrhein.it",
-    "rating": "4.9/5.0",
-    "score": 78,
-    "schemaVersion": "12.3",
-    "createdAt": "2026-11-29T11:32:40.075Z"
   }
 ]

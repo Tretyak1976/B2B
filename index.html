@@ -1578,17 +1578,7 @@ body.scanning-mode .mc-mod-card {
 </head>
 <body class="theme-obsidian">
 
-<div id="adminBanner" class="admin-banner hidden">
- <div class="admin-banner-inner">
- <span><strong>Режим владельца B2B Nexus v15.3.1 Mega-Swarm</strong> · Ключи и настройки скрыты от обычных пользователей</span>
- <div style="display:flex;gap:8px;flex-wrap:wrap;">
- <button class="btn btn-sm btn-soft" onclick="openAdminModal()">Панель управления</button>
- <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
- <input type="checkbox" id="adminForceRefresh"> Без кэша (свежий скан)
- </label>
- </div>
- </div>
-</div>
+
 
 <header class="topbar">
  <div class="topbar-inner">
@@ -1609,7 +1599,7 @@ body.scanning-mode .mc-mod-card {
  </svg>
  </span>
  <span class="brand-text-wrap">
- <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v15.3.1</span></span>
+ <span class="brand-word">B2B <span>NEXUS</span> <span class="build-ver-badge" title="Frontend Build">v15.5.0</span></span>
  <span class="brand-sub">Global Business Compass</span>
  </span>
  </div>
@@ -1751,7 +1741,7 @@ body.scanning-mode .mc-mod-card {
  <div class="mc-brand-left">
  <span class="mc-live-dot"></span>
  <div style="min-width:0;">
- <div class="mc-title-tag">CO-LAB SWARM MISSION CONTROL · v15.1.4 LIVE</div>
+ <div class="mc-title-tag">CO-LAB SWARM MISSION CONTROL · v15.5.0 LIVE</div>
  <div id="loaderTitle" class="mc-target-name">B2B Nexus</div>
  </div>
  </div>
@@ -1847,7 +1837,7 @@ body.scanning-mode .mc-mod-card {
  <div class="mc-mod-track"><div id="mcMod1Bar" class="mc-mod-fill" style="width:15%;"></div></div>
  </div>
  <div id="mcMod2" class="mc-mod-card">
- <div class="mc-mod-top"><span>2. План действий (6 шагов)</span><span id="mcMod2P">5%</span></div>
+ <div class="mc-mod-top"><span>2. План действий (динамический)</span><span id="mcMod2P">5%</span></div>
  <div id="mcMod2Sub" class="mc-mod-sub">Очередь Агента-Стратега</div>
  <div class="mc-mod-track"><div id="mcMod2Bar" class="mc-mod-fill" style="width:5%;"></div></div>
  </div>
@@ -1881,6 +1871,7 @@ body.scanning-mode .mc-mod-card {
  <div id="bizTitle" class="biz-name"></div>
  <span id="bizRatingBadge" class="pill" style="padding:3px 10px;font-size:12.5px;"></span>
  <span id="bizScoreBadge" class="pill pill-green" style="padding:3px 10px;font-size:12.5px;"></span>
+ <span id="bizModeBadge" class="pill hidden" style="padding:3px 9px;font-size:11.5px;"></span>
  <span id="bizCacheBadge" class="pill hidden" style="padding:3px 9px;font-size:11.5px;"></span>
  </div>
  <div class="biz-sub-line">
@@ -1892,6 +1883,7 @@ body.scanning-mode .mc-mod-card {
  </div>
  </div>
  <div class="biz-actions-right">
+ <button id="backTrailBtn" class="btn btn-soft btn-sm hidden" onclick="goBackTrail()"></button>
  <button class="btn btn-outline btn-sm" onclick="goHome('audit')" data-i18n="btn_new_search">Новый поиск</button>
  </div>
  </div>
@@ -1965,6 +1957,68 @@ body.scanning-mode .mc-mod-card {
  <div id="diagRisksList"></div>
  </div>
 
+ <!-- v15.5.0 RESTORED: Deep OSINT 360° + 5-Axis Radar -->
+ <div id="deep360Wrap" class="deep360-grid hidden">
+ <div class="card">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+ <h3 style="font-size:16px;font-weight:800;margin:0;">🛰️ Глубокая разведка OSINT 360°</h3>
+ <span class="pill pill-green" style="font-size:11.5px;padding:2px 9px;">Живые сигналы</span>
+ </div>
+ <div id="diagOsintList"></div>
+ </div>
+ <div class="card">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+ <h3 style="font-size:16px;font-weight:800;margin:0;">📡 Профиль бизнеса (5 осей)</h3>
+ <span id="radarAvgBadge" class="pill pill-green" style="font-size:12px;padding:2px 10px;">—</span>
+ </div>
+ <div id="diagRadarSvg" style="max-width:300px;margin:0 auto;"></div>
+ <div id="diagRadarLegend" class="radar-legend"></div>
+ </div>
+ </div>
+
+ <!-- v15.5.0 MOVED FROM PARTNERS: Current IT Infrastructure & Optimization Impact Summary -->
+ <div id="diagItInfraWrap" class="card" style="margin-bottom:20px;"></div>
+
+ <!-- v15.5.0 RESTORED: Honest "My Numbers" Calculator (Zero Artificial Profit Floor) -->
+ <div id="diagCalcWrap" class="card" style="margin-bottom:20px;">
+ <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+ <div>
+ <h3 style="font-size:17px;font-weight:800;margin:0;">📊 Ваши цифры и экономика (честный калькулятор)</h3>
+ <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Подставьте реальную выручку, постоянные расходы и средний чек — прибыль и запас прочности пересчитаются мгновенно без приукрашивания.</div>
+ </div>
+ <span id="calcTruthBadge" class="pill pill-amber">Ориентир</span>
+ </div>
+ <div class="calc-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;">
+ <div>
+ <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Выручка в месяц</label>
+ <input id="numRev" type="number" class="field-input" oninput="document.getElementById('sliderRev').value=this.value;recalcNumbers(true)">
+ <input id="sliderRev" type="range" style="width:100%;margin-top:6px;" oninput="syncSlider('Rev')">
+ </div>
+ <div>
+ <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Постоянные расходы / мес</label>
+ <input id="numCost" type="number" class="field-input" oninput="document.getElementById('sliderCost').value=this.value;recalcNumbers(true)">
+ <input id="sliderCost" type="range" style="width:100%;margin-top:6px;" oninput="syncSlider('Cost')">
+ </div>
+ <div>
+ <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Средний чек</label>
+ <input id="numCheck" type="number" class="field-input" oninput="document.getElementById('sliderCheck').value=this.value;recalcNumbers(true)">
+ <input id="sliderCheck" type="range" style="width:100%;margin-top:6px;" oninput="syncSlider('Check')">
+ </div>
+ </div>
+ <div class="pv-summary-grid" style="margin-bottom:12px;">
+ <div class="pv-kpi-card"><div class="pv-kpi-lbl">Чистая прибыль / мес</div><div id="outProfit" class="metric-val emerald" style="font-size:20px;font-weight:800;">—</div></div>
+ <div class="pv-kpi-card"><div class="pv-kpi-lbl">Запас прочности</div><div id="outCushion" class="metric-val" style="font-size:20px;font-weight:800;color:#0284c7;">—</div></div>
+ <div class="pv-kpi-card"><div class="pv-kpi-lbl">Клиентов в месяц</div><div id="outClients" class="metric-val" style="font-size:20px;font-weight:800;">—</div></div>
+ <div class="pv-kpi-card">
+ <div class="pv-kpi-lbl">Резерв для 2-й точки</div>
+ <div style="background:rgba(148,163,184,0.2);border-radius:99px;height:18px;overflow:hidden;margin:6px 0 4px;">
+ <div id="outReadyBar" style="height:100%;background:linear-gradient(90deg,#10b981,#06b6d4);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;width:25%;">—</div>
+ </div>
+ <div id="outReadyNote" style="font-size:11.5px;color:var(--text-muted);"></div>
+ </div>
+ </div>
+ </div>
+
  <div class="cta-center" style="margin-bottom:22px;">
  <button class="btn btn-primary" onclick="switchAuditTab('plan')" data-i18n="btn_open_plan">Открыть пошаговый план →</button>
  </div>
@@ -1990,8 +2044,14 @@ body.scanning-mode .mc-mod-card {
  <div id="planProgressCard" class="plan-progress-card hidden"></div>
  <div class="plan-layout">
  <aside class="card step-list-card">
- <div class="step-list-heading" data-i18n="lbl_steps">Порядок действий</div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+ <div class="step-list-heading" style="margin:0;" data-i18n="lbl_steps">Порядок действий</div>
+ <span id="planCountBadge" class="pill pill-green" style="font-size:11px;padding:2px 8px;"></span>
+ </div>
  <div id="planStepList"></div>
+ <div id="planExpandWrap" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+ <button id="btnExpandPlan" type="button" class="btn btn-soft btn-sm" style="width:100%;justify-content:center;" onclick="expandActionPlanV155()">➕ Углубить план (+6–7 шагов)</button>
+ </div>
  </aside>
  <div id="planStepDetail" class="card"></div>
  </div>
@@ -1999,7 +2059,7 @@ body.scanning-mode .mc-mod-card {
 
  <!-- TAB 3: COMPETITORS -->
  <div id="tabCompetitors" class="hidden">
- <div class="tab-guide"><span class="tab-guide-icon">🔍</span><span>Живые жалобы клиентов конкурентов, сравнение «Вы и конкуренты», проверка их рекламы (Ad Spy) и полезные соседи рядом — всё на полную ширину.</span></div>
+ <div class="tab-guide"><span class="tab-guide-icon">🔍</span><span>Единый радар конкурентов: сравнение с игроками в городе (карты + живая выдача Google), реальные жалобы 1–3★ и проверка рекламы конкурентов (Ad Spy).</span></div>
  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
  <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;" data-i18n="hdr_comp">Конкуренты рядом и их слабые места</h2>
@@ -2029,47 +2089,50 @@ body.scanning-mode .mc-mod-card {
  <div id="diagAdSpyList"></div>
  </div>
 
- <!-- 4. Полезные соседи рядом (в самом низу Конкурентов, 100% width) -->
- <div class="card" style="width:100%;">
- <h3 style="font-size:17px;font-weight:800;margin-bottom:10px;" data-i18n="hdr_neighbors">Полезные соседи рядом</h3>
- <div id="neighborsList"></div>
- </div>
+
  </div>
  </div>
 
- <!-- TAB 5: PARTNERS & IT VENDORS (v15.1.4) -->
+ <!-- TAB 5: PARTNERS & IT VENDORS (v15.5.0 — 4 CLEAN SECTIONS + SEND КП + NEIGHBORS) -->
  <div id="tabPartners" class="hidden">
- <div class="tab-guide"><span class="tab-guide-icon">🤝</span><span>Живой разбор текущей IT-инфраструктуры и связей компании, рекомендуемые стратегические партнёры и IT-вендоры с выгодой в деньгах и часах (только реальные email с сайтов).</span></div>
+ <div class="tab-guide"><span class="tab-guide-icon">🤝</span><span>Чёткое разделение: существующие физические и IT-партнёры компании → рекомендуемые бизнес-партнёры/поставщики в городе и IT-вендоры с выгодой в деньгах и часах + отправка КП в 1 клик. (Сводка IT-инфраструктуры перенесена в «1. Диагноз»).</span></div>
  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
- <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;">🤝 Партнёры и IT-вендоры</h2>
- <span class="pill pill-green">OSINT + ROI</span>
+ <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;">🤝 Партнёры, поставщики и IT-вендоры</h2>
+ <span class="pill pill-green">B2B + КП</span>
  </div>
  <div id="pvTopActions" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;">
- <button class="btn btn-soft btn-sm" onclick="sendPartnersEmailPrompt()">✉️ Отправить на почту</button>
+ <button class="btn btn-soft btn-sm" onclick="sendPartnersEmailPrompt()">✉️ Отправить отчёт себе</button>
  <button class="btn btn-outline btn-sm" onclick="generatePartnersPack(true)">↻ Обновить разбор</button>
  </div>
  </div>
 
  <div id="pvEmptyState" class="card mkt-hero-card">
  <div style="font-size:38px;margin-bottom:8px;">🤝</div>
- <h3 style="font-size:21px;font-weight:800;margin-bottom:8px;">Аудит IT-инфраструктуры, партнёров и вендоров</h3>
- <p style="font-size:14.5px;color:var(--text-muted);max-width:660px;margin:0 auto 18px;">Просканируем сайт, почту, оплаты, CRM и упоминания текущих партнёров. Покажем, какие стратегические партнёры и IT-платформы дадут выше маржу, больше трафика и сэкономят часы работы — с конкретными цифрами и реальными email с сайтов.</p>
- <button id="btnGenPartners" class="btn btn-primary" style="padding:14px 30px;font-size:15.5px;" onclick="generatePartnersPack(false)">Провести разбор «Партнёры и вендоры» →</button>
+ <h3 style="font-size:21px;font-weight:800;margin-bottom:8px;">Поиск существующих и новых B2B-партнёров, поставщиков и IT-вендоров</h3>
+ <p style="font-size:14.5px;color:var(--text-muted);max-width:680px;margin:0 auto 18px;">Выявим реальных текущих поставщиков и IT-подрядчиков с сайта компании, найдём профильных B2B-партнёров в вашем городе (по цепочке ценности), подберём выгодных IT-вендоров с расчётом в деньгах и часах и соберём реальные email для отправки коммерческого предложения.</p>
+ <button id="btnGenPartners" class="btn btn-primary" style="padding:14px 30px;font-size:15.5px;" onclick="generatePartnersPack(false)">Найти партнёров, поставщиков и вендоров →</button>
  </div>
 
  <div id="pvLoadingState" class="card hidden" style="text-align:center;padding:42px 24px;">
  <div class="spinner"></div>
- <div style="font-size:18px;font-weight:800;margin-bottom:6px;">Сканируем текущую IT-инфраструктуру, партнёров и реальные email...</div>
- <div style="font-size:14px;color:var(--text-muted);">Проверяем CMS, DNS, оплаты, аналитику и подбираем лучшие платформы с расчётом выгоды в деньгах и часах (12–20 сек).</div>
+ <div style="font-size:18px;font-weight:800;margin-bottom:6px;">Ищем текущих и новых B2B-партнёров, поставщиков и реальные email...</div>
+ <div style="font-size:14px;color:var(--text-muted);">Сканируем сайт компании, находим профильных партнёров в городе, считаем выгоду в деньгах/часах и подготавливаем тексты КП (15–25 сек).</div>
  </div>
 
  <div id="pvContent" class="hidden"></div>
+
+ <!-- Nearby street neighbors moved cleanly from Competitors into Partners -->
+ <div id="pvNeighborsCard" class="card" style="width:100%;margin-top:18px;">
+ <h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">📍 Ближайшие соседи на вашей улице (доп. кросс-промо)</h3>
+ <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Дополнительный канал — используйте только если соседний бизнес совпадает с вашей целевой аудиторией.</div>
+ <div id="neighborsList"></div>
+ </div>
  </div>
 
  <!-- TAB 6: FACADE 360° (STANDALONE TAB IN v15.1.4) -->
  <div id="tabFacade" class="hidden">
- <div class="tab-guide"><span class="tab-guide-icon">🏢</span><span>Автофото фасада, профессиональный Vision-аудит, 3 реально сгенерированных концепта редизайна со шторкой «До / После» и отправка полного отчёта со всеми фото на почту.</span></div>
+ <div class="tab-guide"><span class="tab-guide-icon">🏢</span><span>Честный редизайн строго поверх оригинального здания (без изменения постройки): ищем реальное фото фасада за 3–5 сек или сразу загрузите фото входа с телефона → 3 варианта «До / После» за ~20 сек.</span></div>
  <div class="card f360-card" id="toolFacadeBlock" style="width:100%;">
  <div class="tool-block-head" style="margin-bottom:14px;">
  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2079,7 +2142,7 @@ body.scanning-mode .mc-mod-card {
  <div style="display:flex;gap:8px;flex-wrap:wrap;">
  <button type="button" id="btnRunFacadeAuto" class="btn btn-primary btn-sm" onclick="runFacade360(false)">🛰️ Найти фасад и сделать аудит</button>
  <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('facadeUploadInp').click()">📷 Загрузить своё фото</button>
- <input type="file" id="facadeUploadInp" accept="image/*" class="hidden" onchange="onFacadePhotoUpload(event)">
+ <input type="file" id="facadeUploadInp" accept="image/*" capture="environment" class="hidden" onchange="onFacadePhotoUpload(event)">
  </div>
  </div>
  <div id="facade360Body"></div>
@@ -2217,7 +2280,7 @@ body.scanning-mode .mc-mod-card {
 
 <script>
 const GAS_URL = "https://script.google.com/macros/s/AKfycbx_-Bd82Pk93cpQF5dWDbYPcqOA426yVGyeX9yTcBetggCh8Q0r934n37vJtCZXA48/exec";
-const IS_ADMIN_URL = new URLSearchParams(window.location.search).get("admin") === "1";
+const FRONTEND_BUILD_VERSION = "15.5.0";
 
 const I18N = {
  ru: {
@@ -3368,7 +3431,9 @@ function openSpecialistMailByIdx(idx) {
  budgetLabel: item.budgetLabel || "", budgetLocal: item.budgetLocal, timeLabel: item.timeLabel || ""
  };
  window._ACTIVE_RFP_OPTS = rfpOpts;
- const rfp = buildProfessionalInquiry(rfpOpts);
+ const rfp = item.customPitch
+  ? { subject: item.customSubject || ("Kooperation / Anfrage — " + bizName), body: item.customPitch, langCode: inferLetterLang(bizCC, bizCountry, bizCity, sp, bizAddress), langLabel: (bizCC === "DE" || bizCC === "AT" || bizCC === "CH") ? "Deutsch" : "Local" }
+  : buildProfessionalInquiry(rfpOpts);
 
  const savedUserContact = localStorage.getItem("b2b_v13_user_contact") || "";
  const fullAddr = sp.address || [sp.country, sp.city || bizCity].filter(Boolean).join(", ");
@@ -3393,7 +3458,7 @@ function openSpecialistMailByIdx(idx) {
  '</div>' +
  '</div>' +
  '<div class="rfp-lang-bar"><span id="spMailLangNote">' + esc(t("mail_lang_note").replace("{lang}", rfp.langLabel)) + '</span><span class="rfp-lang-pills">' + langChoices + '</span></div>' +
- (!sp.email ? ('<div style="font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-bottom:12px;">' + esc(t("mail_no_email_hint")) + '</div>') : '') +
+ (!sp.email ? ('<div style="font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>' + esc(t("mail_no_email_hint")) + '</span>' + (sp.contactPageUrl ? ('<a class="btn btn-outline btn-sm" href="' + esc(sp.contactPageUrl) + '" target="_blank" rel="noopener" style="background:#fff;color:#0f172a;">📩 Открыть форму контакта ↗</a>') : '') + '</div>') : '') +
  '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_to_lbl")) + '</strong></label>' +
  '<input id="spMailTo" type="email" class="field-input" value="' + esc(sp.email || "") + '" placeholder="info@agency.de"></div>' +
  '<div class="admin-field" style="margin-bottom:10px;"><label><strong>' + esc(t("mail_from_lbl")) + '</strong></label>' +
@@ -3646,7 +3711,7 @@ function getClientId() {
  if (!id) { id = "u_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("b2b_v10_cid", id); }
  return id;
 }
-function getAdminPin() { return IS_ADMIN_URL ? (sessionStorage.getItem("b2b_v10_pin") || "") : ""; }
+function getAdminPin() { return ""; }
 function showToast(msg) {
  const el = document.getElementById("toast");
  el.textContent = msg; el.classList.remove("hidden");
@@ -4055,7 +4120,7 @@ async function startAudit() {
  const cityVal = sel.city || (cityInputEl ? cityInputEl.value.trim() : "") || STATE.selectedCity || "";
  const countryVal = sel.country || (countryInputEl ? countryInputEl.value.trim() : "") || STATE.selectedCountry.name || "";
  const fullQuery = (cityVal && q.toLowerCase().indexOf(cityVal.toLowerCase()) === -1) ? (q + ", " + cityVal) : q;
- const forceRefresh = IS_ADMIN_URL && document.getElementById("adminForceRefresh").checked;
+ const forceRefresh = false;
  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
  STATE.activeScanAbort = ctrl;
  STATE.activeScanRecovered = false;
@@ -4243,7 +4308,7 @@ function startMcHeartbeat(title) {
  { sec: 5.0, phase: "web", spk: "WEB X-RAY", tone: "info", msg: "Проверяю сайт, SSL-сертификат, скорость TTFB и почтовые записи DNS (SPF / DMARC)...", mod: 1, mp: 42, prov: "dns" },
  { sec: 8.2, phase: "peers", spk: "MARKET RADAR", tone: "info", msg: "Ищу ближайших конкурентов в радиусе 5 км и выгружаю реальные жалобы 1–3★...", mod: 3, mp: 38, prov: "maps" },
  { sec: 12.0, phase: "swarm", spk: "MEGA-SWARM", tone: "info", msg: "Параллельный залп 3 ИИ-агентов (Аналитик + Стратег + Охотник) на быстрых узлах Роя...", mod: 2, mp: 48, prov: "groq" },
- { sec: 17.5, phase: "plan", spk: "STRATEGIST", tone: "info", msg: "Собираю 6 шагов плана, смету в местной валюте, готовые шаблоны и подбор местных мастеров...", mod: 2, mp: 74, prov: "gemini" },
+ { sec: 17.5, phase: "plan", spk: "STRATEGIST", tone: "info", msg: "Собираю пошаговый план, смету в местной валюте, готовые шаблоны и подбор местных мастеров...", mod: 2, mp: 74, prov: "gemini" },
  { sec: 23.0, phase: "critic", spk: "CRITIC GATE", tone: "warn", msg: "Запускаю ИИ-Судью: проверяю маржинальность акций, язык клиентских текстов и местные законы...", mod: 4, mp: 68, prov: "critic" }
  ];
  MC_STATE.hbStep = 0;
@@ -4435,13 +4500,13 @@ function applyMcTelemetryEvent(ev) {
  setMcAgentState("analyst", "active", a.analyst || "AI Analyst");
  setMcAgentState("strategist", "active", a.strategist || "AI Strategist");
  setMcAgentState("copywriter", "active", a.copywriter || "AI Hunter");
- setMcModule(2, 48, "Параллельная генерация 6 шагов...");
+ setMcModule(2, 48, "Параллельная генерация шагов плана...");
  setMcModule(3, 78, "Анализ жалоб и партнёрств...");
  } else if (ev.agentsDone) {
  Object.keys(ev.agentsDone).forEach(function(k) {
  setMcAgentState(k, "done", ev.agentsDone[k]);
  if (k === "analyst") setMcModule(1, 100, "Диагноз, риски и цифры готовы ✓");
- if (k === "strategist") { MC_STATE.serverGotPhase.plan = true; setMcModule(2, 100, "План из 6 шагов и шаблоны готовы ✓"); }
+ if (k === "strategist") { MC_STATE.serverGotPhase.plan = true; setMcModule(2, 100, "План действий и шаблоны готовы ✓"); }
  if (k === "copywriter") setMcModule(3, 100, "Конкуренты и партнёрства готовы ✓");
  if (k === "critic") { MC_STATE.serverGotPhase.critic = true; setMcModule(4, 100, "Critic Gate подтверждён ✓"); }
  });
@@ -4661,6 +4726,11 @@ function renderAuditAll(isCached) {
  }).join("");
  sRow.classList.remove("hidden");
  } else sRow.classList.add("hidden");
+ const mb = document.getElementById("bizModeBadge");
+ if (mb) {
+  if (b.isNetwork) { mb.textContent = "🏢 Филиал сети"; mb.className = "pill pill-amber"; mb.classList.remove("hidden"); }
+  else { mb.classList.add("hidden"); }
+ }
  const cb = document.getElementById("bizCacheBadge");
  if (isCached) { cb.textContent = "⚡ Cache"; cb.classList.remove("hidden"); } else cb.classList.add("hidden");
 
@@ -4706,6 +4776,7 @@ function renderAuditAll(isCached) {
  renderCompetitorsTab();
  if (document.getElementById("numRev")) initCalculator();
  if (document.getElementById("wiRev")) initToolsHubV14();
+ renderDiagItInfra();
  renderPartnersTab();
  renderFacade360();
  renderMarketingTab();
@@ -5048,6 +5119,19 @@ function renderPlanSidebar() {
  '<span class="step-nav-left"><span>' + st.id + '.</span><span class="step-nav-text">' + esc(st.title) + '</span></span>' +
  '<span class="dot ' + dotCls + '" style="margin-top:0;"></span></button>';
  }).join("");
+ const cntB = document.getElementById("planCountBadge");
+ if (cntB) cntB.textContent = steps.length + " шагов";
+ const expWrap = document.getElementById("planExpandWrap");
+ const expBtn = document.getElementById("btnExpandPlan");
+ if (expWrap && expBtn) {
+  if (steps.length >= 20 || !STATE.fileId) {
+   expWrap.classList.add("hidden");
+  } else {
+   expWrap.classList.remove("hidden");
+   expBtn.disabled = Boolean(STATE.planExpanding);
+   expBtn.textContent = STATE.planExpanding ? "⏳ Добираем глубокие шаги..." : ("➕ Углубить план (+6–7 шагов · сейчас " + steps.length + ")");
+  }
+ }
  const pCard = document.getElementById("planProgressCard");
  if (pCard && steps.length) {
  const doneCnt = steps.filter(function(s) { return Boolean(STATE.solvedSteps[s.id]); }).length;
@@ -5199,7 +5283,7 @@ function renderSpecialistBlock(taskText, specs, isPrimary, city) {
  return '<div class="spec-card"><div class="spec-head">' + logoBadgeHtml(sp.logoUrl, sp.name, "") +
  '<div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><div class="spec-name">' + esc(sp.name) + '</div>' + (roleLbl ? ('<span class="role-badge">' + esc(roleLbl) + '</span>') : '') + '</div>' +
  (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
- (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ' + esc(sp.email)) : '') + '</div>') : '') +
+ (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ✉️ ' + esc(sp.email)) : (sp.contactPageUrl ? (' · <a href="' + esc(sp.contactPageUrl) + '" target="_blank" rel="noopener">📩 Контакты ↗</a>') : '')) + '</div>') : '') +
  '</div></div><div class="spec-actions">' +
  sendBtnHtml +
  '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + sIdx + ')">' + esc(t("btn_scan_biz")) + '</button>' +
@@ -5459,7 +5543,7 @@ async function runStartupPlan() {
  body: JSON.stringify({
  action: "startup_plan", country: country, city: city, niche: niche, budget: budget,
  language: t("langCode"), clientId: getClientId(),
- forceRefresh: IS_ADMIN_URL && document.getElementById("adminForceRefresh").checked,
+ forceRefresh: false,
  adminPin: getAdminPin()
  })
  });
@@ -5510,7 +5594,7 @@ function renderStartupAll() {
  return '<div class="spec-card"><div class="spec-head">' + logoBadgeHtml(sp.logoUrl, sp.name, "") +
  '<div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><div class="spec-name">' + esc(sp.name) + '</div>' + (roleLbl ? ('<span class="role-badge">' + esc(roleLbl) + '</span>') : '') + '</div>' +
  (fullAddr ? ('<div class="addr-line">📍 ' + esc(fullAddr) + '</div>') : '') +
- (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ' + esc(sp.email)) : '') + '</div>') : '') +
+ (sp.website ? ('<div class="spec-meta"><a href="' + esc(sp.website) + '" target="_blank" rel="noopener">' + esc(t("lbl_site")) + ' ↗</a>' + (sp.phone ? (' · ' + esc(sp.phone)) : '') + (sp.email ? (' · ✉️ ' + esc(sp.email)) : (sp.contactPageUrl ? (' · <a href="' + esc(sp.contactPageUrl) + '" target="_blank" rel="noopener">📩 Контакты ↗</a>') : '')) + '</div>') : '') +
  '</div></div><div class="spec-actions">' +
  '<button class="btn btn-primary btn-sm" onclick="openSpecialistMailByIdx(' + mIdx + ')">✉️ ' + esc(t("btn_send_task")) + '</button>' +
  '<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + sIdx + ')">' + esc(t("btn_scan_biz")) + '</button>' +
@@ -5646,35 +5730,22 @@ function renderMarketingTab() {
  esc(pk.localCustomerLang || "") + (pk.usedModel ? (' · ' + esc(pk.usedModel)) : '') + (pk.elapsedSec ? (' · ' + pk.elapsedSec + 's') : '') +
  '</div></div>';
 
- // 1. Live Google SERP + Ready SEO Meta Tags
+ // 1. Compact Google Position Summary (full live organic competitors list lives exclusively in Tab 3 "Конкуренты" — ZERO duplication!)
  html += '<div class="mkt-full-stack mkt-section">';
- // Left: Live Google TOP-5
  const top10Badge = serp.targetRanksInTop10
  ? '<span class="pill pill-green">' + esc(t("mkt_in_top10").replace("{pos}", serp.targetRankPos)) + '</span>'
  : '<span class="pill pill-red">' + esc(t("mkt_not_top10")) + '</span>';
- html += '<div class="card"><div class="mkt-section-head"><h3 class="mkt-section-title">' + esc(t("mkt_serp_hdr")) + '<button type="button" class="help-q" onclick="showHelpTip(\'serp\')">?</button></h3>' + top10Badge + '</div>' +
- (serp.query ? ('<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Google: <strong>«' + esc(serp.query) + '»</strong></div>') : '') +
- ((serp.topOrganic && serp.topOrganic.length) ? serp.topOrganic.map(function(o) {
- const curNiche = (STATE.v10 && STATE.v10.business && STATE.v10.business.niche) || "";
- const oLogo = o.logoUrl || (o.domain ? ("https://www.google.com/s2/favicons?sz=128&domain=" + encodeURIComponent(o.domain)) : "");
- const rolePill = o.isTarget
- ? ('<span class="role-badge you">' + esc(t("serp_you")) + '</span>')
- : (o.isDirectory
- ? ('<span class="role-badge dir">' + esc(t("serp_dir")) + '</span>')
- : ('<span class="role-badge comp">' + esc(t("serp_comp")) + (curNiche ? (' · ' + esc(curNiche.slice(0, 22))) : '') + '</span>'));
- const scanBtn = (!o.isDirectory && !o.isTarget)
- ? ('<button class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + regScanEntity({ name: String(o.title || o.domain).split(/[|\-–—»]/)[0].trim() || o.domain, city: (STATE.v10 && STATE.v10.business && STATE.v10.business.city) || "", country: (STATE.v10 && STATE.v10.business && STATE.v10.business.country) || "", website: o.url || "" }) + ')">' + esc(t("btn_scan_short")) + '</button>')
- : '';
- return '<div class="serp-row"><span class="serp-pos' + (o.isTarget ? ' is-you' : '') + '">' + o.pos + '</span>' +
- logoBadgeHtml(oLogo, o.title || o.domain, "sm") +
- '<div style="min-width:0;flex:1;"><div><a href="' + esc(o.url) + '" target="_blank" rel="noopener" style="font-weight:700;">' + esc(o.title) + '</a></div>' +
- '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:12px;color:var(--text-muted);"><span>' + esc(o.domain) + '</span>' + rolePill + '</div></div>' + scanBtn + '</div>';
- }).join("") : '<div style="font-size:13px;color:var(--text-muted);">—</div>');
- if (serp.relatedSearches && serp.relatedSearches.length) {
- html += '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bg);">' +
- serp.relatedSearches.slice(0, 6).map(function(q) { return '<span class="flag-chip info">🔎 ' + esc(q) + '</span>'; }).join("") + '</div>';
- }
- html += '</div>';
+ html += '<div class="card" style="padding:14px 18px;"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
+ '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+ '<span style="font-size:14.5px;font-weight:800;">🔎 Позиция в Google' + (serp.query ? (' («' + esc(serp.query) + '»)') : '') + ':</span>' +
+ top10Badge + '</div>' +
+ '<button type="button" class="btn btn-soft btn-sm" onclick="switchAuditTab(\'competitors\')">🔍 Все конкуренты в выдаче →</button>' +
+ '</div>' +
+ ((serp.relatedSearches && serp.relatedSearches.length)
+  ? ('<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">' +
+    serp.relatedSearches.slice(0, 6).map(function(q) { return '<span class="flag-chip info">🔎 ' + esc(q) + '</span>'; }).join("") + '</div>')
+  : '') +
+ '</div>';
 
  // Right: Ready SEO Meta Tags + Local SEO Checklist
  const metaCopyBlob = "Title: " + (meta.titleTag || "") + "\nDescription: " + (meta.metaDescription || "") + "\nH1: " + (meta.h1 || "");
@@ -5979,74 +6050,8 @@ function openLegalModal(kind) {
  }
 }
 
-async function openAdminModal() {
- openModal("Панель владельца B2B Nexus v15.1.4 Mega-Swarm",
- '<div class="admin-field"><label><strong>Admin PIN</strong></label>' +
- '<input id="admPinInput" type="password" class="field-input" value="' + esc(getAdminPin()) + '" placeholder="PIN"></div>' +
- '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">' +
- '<button class="btn btn-primary btn-sm" onclick="adminSavePinSession()">Применить PIN</button>' +
- '<button class="btn btn-outline btn-sm" onclick="adminPing()">Пинг 12 провайдеров</button>' +
- '<button class="btn btn-soft btn-sm" onclick="adminTestSwarmLive()">⚡ Живой тест Мега-Роя</button>' +
- '<button class="btn btn-outline btn-sm" onclick="adminCleanup()">Убрать дубли</button>' +
- '<button class="btn btn-outline btn-sm" onclick="adminDeployNow()">Обновить GitHub</button></div>' +
- '<div class="divider"></div>' +
- '<div class="admin-field" style="margin-bottom:10px;">' +
- '<label><strong>🚀 Умный импорт ключей Мега-Роя (вставьте текст прямо из письма)</strong></label>' +
- '<textarea id="admSwarmRaw" class="field-input" rows="5" style="height:auto;resize:vertical;font-family:monospace;font-size:12px;" placeholder="Вставьте сюда весь текст письма с ключами (GitHub Models, Cloudflare ID + Token, SambaNova, Z.ai, SiliconFlow, ModelScope, OVH) — парсер сам распознает каждый ключ и сохранит в ScriptProperties!"></textarea>' +
- '</div>' +
- '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' +
- '<button class="btn btn-primary btn-sm" onclick="adminImportSwarmKeys(true)">💾 Сохранить ключи и протестировать весь Рой</button>' +
- '</div>' +
- '<div class="divider"></div>' +
- '<div class="admin-grid">' +
- '<div class="admin-field"><label>Ключ Serper (на сервере)</label><input id="admSerper" type="password" class="field-input" placeholder="Оставьте пустым чтобы не менять"></div>' +
- '<div class="admin-field"><label>Новый Admin PIN</label><input id="admNewPin" type="password" class="field-input" placeholder="Мин. 4 символа"></div></div>' +
- '<div style="margin-top:12px;"><button class="btn btn-outline btn-sm" onclick="adminSaveKeys()">Сохранить Serper / PIN</button></div>' +
- '<pre id="admOutput" style="margin-top:14px;background:#0f172a;color:#34d399;padding:12px;border-radius:10px;font-size:12px;overflow:auto;max-height:240px;">Готов к запуску Мега-Роя v14.0...</pre>');
-}
+// v15.5.0: Zero-Admin-UI on public frontend (Constitution Rule #10)
 
-function adminSavePinSession() { sessionStorage.setItem("b2b_v10_pin", document.getElementById("admPinInput").value.trim()); showToast("PIN OK"); }
-async function adminPing() { const o = document.getElementById("admOutput"); o.textContent = "pinging 12 providers..."; const r = await fetch(GAS_URL + "?action=ping&refresh=1"); o.textContent = JSON.stringify(await r.json(), null, 2); }
-async function adminTestSwarmLive() {
- const o = document.getElementById("admOutput");
- o.textContent = "⚡ Запускаем параллельный боевой тест всех подключённых моделей...";
- const pin = document.getElementById("admPinInput").value.trim();
- const r = await fetch(GAS_URL + "?action=test_swarm_live&adminPin=" + encodeURIComponent(pin));
- o.textContent = JSON.stringify(await r.json(), null, 2);
-}
-async function adminImportSwarmKeys(runTest) {
- const o = document.getElementById("admOutput");
- const rawText = (document.getElementById("admSwarmRaw").value || "").trim();
- const pin = document.getElementById("admPinInput").value.trim();
- if (!rawText) { showToast("Вставьте текст с ключами"); return; }
- o.textContent = "💾 Распознаём ключи, сохраняем в ScriptProperties и тестируем Рой...";
- try {
- const r = await fetch(GAS_URL, {
- method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
- body: JSON.stringify({ action: "save_swarm_keys", rawText: rawText, runLiveTest: Boolean(runTest), adminPin: pin })
- });
- const j = await r.json();
- o.textContent = JSON.stringify(j, null, 2);
- if (j.status === "success") {
- document.getElementById("admSwarmRaw").value = "";
- showToast("✓ Сохранено ключей: " + ((j.savedKeys && j.savedKeys.length) || 0));
- }
- } catch (e) { o.textContent = "Ошибка: " + e.message; }
-}
-async function adminCleanup() { const o = document.getElementById("admOutput"); o.textContent = "cleanup..."; const r = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cleanupDuplicates", adminPin: document.getElementById("admPinInput").value.trim() }) }); o.textContent = JSON.stringify(await r.json(), null, 2); }
-async function adminDeployNow() { const o = document.getElementById("admOutput"); o.textContent = "deploy..."; const r = await fetch(GAS_URL + "?action=deploy_now&adminPin=" + encodeURIComponent(document.getElementById("admPinInput").value.trim())); o.textContent = JSON.stringify(await r.json(), null, 2); }
-async function adminSaveKeys() {
- const pin = document.getElementById("admPinInput").value.trim(), sKey = document.getElementById("admSerper").value.trim(), newPin = document.getElementById("admNewPin").value.trim();
- const o = document.getElementById("admOutput"), res = {};
- if (sKey) { const r1 = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "save_ratings_key", serperKey: sKey, adminPin: pin }) }); res.keys = await r1.json(); }
- if (newPin.length >= 4) { const r2 = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "save_admin_pin", currentPin: pin, newPin: newPin }) }); res.pin = await r2.json(); if (res.pin.status === "success") sessionStorage.setItem("b2b_v10_pin", newPin); }
- o.textContent = JSON.stringify(res, null, 2);
-}
-
-
-// =========================================================================
-// TAB 5: TOOLS HUB (TIER FILTER + PORTED v6.0 SIMULATORS, RFM & SWARM EXPORT)
-// =========================================================================
 function filterToolsTier(tier, btn) {
  document.querySelectorAll("#toolsTierPills .tier-pill-btn").forEach(function(b) {
  b.classList.toggle("active", b.getAttribute("data-tier-f") === tier);
@@ -6393,7 +6398,7 @@ function renderFacade360() {
  '<div class="spinner" style="width:38px;height:38px;margin-bottom:12px;"></div>' +
  '<div style="font-size:15.5px;font-weight:800;color:#ffffff;margin-bottom:4px;">🏢 Работает студия «Фасад 360°» · <span id="f360LiveSec" style="color:#f59e0b;">0.0 сек</span></div>' +
  '<div id="f360LiveStep" style="font-size:13px;color:#93c5fd;">Шаг 1/3 · Ищем реальное фото фасада (Сайт компании / Panoramax / Wikimedia / Карты)...</div>' +
- '<div style="font-size:11.5px;color:#94a3b8;margin-top:8px;">Готовим 3 реально изменённых варианта фасада + архитектурный разбор по 4 зонам и смету (обычно 14–25 сек)</div>' +
+ '<div style="font-size:11.5px;color:#94a3b8;margin-top:8px;">Ищем реальный оригинал фасада (3–5 сек). Если фото найдено — рендерим 3 варианта строго поверх вашей постройки (~20 сек); если нет — сразу попросим фото с телефона.</div>' +
  '</div>';
  return;
  }
@@ -6408,6 +6413,21 @@ function renderFacade360() {
  'Нажмите <strong>«🛰️ Найти фасад и сделать аудит»</strong> — система автоматически найдёт HD-фото фасада, проведёт профессиональный аудит архитектора и параллельно сгенерирует <strong>3 реально изменённых варианта фасада</strong> со шторкой <strong>«До / После»</strong>, разбором по 4 зонам, сметой и проверкой местных норм. Или сразу загрузите своё фото с телефона.' +
  '</div></div>';
  return;
+ }
+
+ // v15.5.0 Zero-Hallucination Facade Gate: if no real original photo was found, show clean instant upload card!
+ if (fp.needsUpload || fp.status === "needs_photo") {
+  box.innerHTML =
+  '<div style="border:2px dashed var(--accent);border-radius:16px;padding:28px 22px;text-align:center;background:rgba(16,185,129,0.06);">' +
+  '<div style="font-size:42px;margin-bottom:8px;">📷</div>' +
+  '<h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">Нужно 1 реальное фото вашего фасада (оригинал)</h3>' +
+  '<p style="font-size:14px;color:var(--text-muted);max-width:620px;margin:0 auto 18px;line-height:1.55;">' + esc(fp.verdict || fp.photoNote || "В открытых базах нет уличного фото здания по этому адресу. Мы не рисуем выдуманные дома — загрузите 1 фото вашего входа с телефона, и за ~20 секунд студия сделает 3 варианта редизайна строго поверх вашей постройки (стены, окна и крыша останутся 1-в-1).") + '</p>' +
+  '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+  '<button type="button" class="btn btn-primary" style="padding:12px 24px;font-size:15px;" onclick="document.getElementById(\'facadeUploadInp\').click()">📷 Сфотографировать / загрузить фасад</button>' +
+  '</div>' +
+  '<div style="font-size:12px;color:var(--text-muted);margin-top:10px;">Проверка заняла ' + esc(String(fp.elapsedSec || 0)) + ' сек · 0 выдуманных картинок</div>' +
+  '</div>';
+  return;
  }
 
  const concepts = Array.isArray(fp.concepts) ? fp.concepts : [];
@@ -6666,6 +6686,7 @@ async function generatePartnersPack(forceRefresh) {
  showToast("Network error: " + e.message);
  } finally {
  STATE.partnersLoading = false;
+ renderDiagItInfra();
  renderPartnersTab();
  }
 }
@@ -6686,12 +6707,123 @@ async function sendPartnersEmailPrompt() {
  } catch (e) { showToast("Network error: " + e.message); }
 }
 
-function copyPvPitch(idx) {
+function renderDiagItInfra() {
+ const wrap = document.getElementById("diagItInfraWrap");
+ if (!wrap) return;
  const pk = STATE.partnersPack;
- if (!pk || !pk.recommendedPartners || !pk.recommendedPartners[idx]) return;
- const txt = pk.recommendedPartners[idx].pitchText || "";
+ if (!pk) {
+  wrap.innerHTML =
+  '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">' +
+  '<div><h3 style="font-size:16.5px;font-weight:800;margin:0;">🖥️ Текущая IT-инфраструктура и потенциал оптимизации</h3>' +
+  '<div style="font-size:13px;color:var(--text-muted);margin-top:3px;">Запустите разбор партнёров и IT-стека — здесь появятся сводка эффекта в деньгах/часах и таблица вашей текущей IT-инфраструктуры (CMS, DNS, почта, оплаты, CRM, аналитика).</div></div>' +
+  '<button type="button" class="btn btn-soft btn-sm" onclick="switchAuditTab(\'partners\');generatePartnersPack(false);">🖥️ Проверить IT-стек и партнёров →</button>' +
+  '</div>';
+  return;
+ }
+
+ const ts = pk.totalSummary || {};
+ const stack = Array.isArray(pk.currentItStack) ? pk.currentItStack : [];
+ let html = '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
+ '<h3 style="font-size:17px;font-weight:800;margin:0;">🖥️ Текущая IT-инфраструктура и сводный эффект оптимизации</h3>' +
+ '<button type="button" class="btn btn-outline btn-sm" onclick="switchAuditTab(\'partners\')">🤝 Перейти к партнёрам и вендорам →</button>' +
+ '</div>';
+
+ if (pk.executiveSummary) {
+  html += '<div class="verdict-box" style="margin-bottom:14px;padding:12px 14px;font-size:13.5px;"><strong>🎯 Итог аудита IT и партнёрств:</strong> ' + esc(pk.executiveSummary) + '</div>';
+ }
+
+ if (ts.monthlyMoneyImpact || ts.yearlyMoneyImpact || ts.monthlyHoursSaved || ts.paybackPeriod) {
+  html += '<div class="pv-summary-grid" style="margin-bottom:14px;">' +
+  '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Эффект в месяц</div><div class="pv-kpi-val">' + esc(ts.monthlyMoneyImpact || "—") + '</div></div>' +
+  '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Эффект за год</div><div class="pv-kpi-val">' + esc(ts.yearlyMoneyImpact || "—") + '</div></div>' +
+  '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Экономия времени</div><div class="pv-kpi-val" style="color:#0284c7;">' + esc(ts.monthlyHoursSaved || "—") + '</div></div>' +
+  '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Окупаемость</div><div class="pv-kpi-val" style="color:#d97706;">' + esc(ts.paybackPeriod || "—") + '</div></div>' +
+  '</div>';
+ }
+
+ if (stack.length) {
+  html += stack.map(function(s) {
+   const cls = s.status === "ok" ? "pill-green" : (s.status === "gap" ? "pill-red" : "pill-amber");
+   const lbl = s.status === "ok" ? "Работает" : (s.status === "gap" ? "Пробел / утечка" : "Можно усилить");
+   return '<div class="pv-stack-row">' +
+   '<div><strong>' + esc(s.area || "") + '</strong></div>' +
+   '<div style="color:var(--text-muted);font-weight:600;">' + esc(s.currentTool || "Не обнаружено") + '</div>' +
+   '<div>' + esc(s.assessment || "") + (s.leakEstimate ? ('<div style="font-size:12.5px;color:var(--red-text);font-weight:700;margin-top:2px;">📉 ' + esc(s.leakEstimate) + '</div>') : '') + '</div>' +
+   '<div><span class="pill ' + cls + '" style="font-size:11.5px;padding:3px 9px;">' + lbl + '</span></div>' +
+   '</div>';
+  }).join("");
+ }
+ wrap.innerHTML = html;
+}
+
+async function expandActionPlanV155() {
+ if (!STATE.fileId || STATE.planExpanding) return;
+ STATE.planExpanding = true;
+ renderPlanSidebar();
+ try {
+  const resp = await fetch(GAS_URL, {
+   method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+   body: JSON.stringify({
+    action: "expand_plan",
+    fileId: STATE.fileId,
+    language: t("langCode"),
+    clientId: getClientId()
+   })
+  });
+  const j = await resp.json();
+  if (j.status === "success" && Array.isArray(j.plan)) {
+   STATE.v10.plan = j.plan;
+   if (STATE.v10.numbers) {
+    STATE.v10.numbers.planBudgetTotal = j.plan.reduce(function(a, s) { return a + (Number(s.budgetLocal) || 0); }, 0);
+   }
+   showToast("🧭 Добавлено новых шагов: " + (j.addedCount || 0) + " (всего " + j.plan.length + ")!");
+  } else {
+   showToast(j.message || "Не удалось расширить план");
+  }
+ } catch (e) {
+  showToast("Network error: " + e.message);
+ } finally {
+  STATE.planExpanding = false;
+  renderPlanSidebar();
+  renderPlanDetail();
+ }
+}
+
+function copyPvPitch(kind, idx) {
+ const pk = STATE.partnersPack;
+ const arr = kind === "vendor" ? (pk && pk.recommendedVendors) : (pk && pk.recommendedPartners);
+ if (!arr || !arr[idx]) return;
+ const txt = arr[idx].pitchText || "";
  if (!txt) return;
- navigator.clipboard.writeText(txt).then(function() { showToast("📋 Текст предложения скопирован!"); }).catch(function() {});
+ copyText(txt);
+}
+
+function openPvProposalMail(kind, idx) {
+ const pk = STATE.partnersPack;
+ const arr = kind === "vendor" ? (pk && pk.recommendedVendors) : (pk && pk.recommendedPartners);
+ if (!arr || !arr[idx]) return;
+ const it = arr[idx];
+ const b = (STATE.v10 && STATE.v10.business) || {};
+ const spObj = {
+  name: kind === "vendor" ? (it.vendorName || "") : (it.name || ""),
+  role: kind === "vendor" ? (it.category || "IT-вендор") : (it.category || "B2B-партнёр"),
+  city: it.city || b.city || "",
+  country: b.country || "",
+  website: it.website || "",
+  email: it.email || "",
+  contactPageUrl: it.contactPageUrl || "",
+  logoUrl: it.website ? ("https://www.google.com/s2/favicons?sz=128&domain=" + encodeURIComponent(String(it.website).replace(/^https?:\/\/(www\.)?/i, "").split("/")[0])) : ""
+ };
+ const mIdx = regSpecialistItem({
+  sp: spObj,
+  bizName: b.name || "",
+  city: spObj.city,
+  country: spObj.country,
+  stepTitle: (kind === "vendor" ? "IT-запрос: " : "КП партнёру: ") + spObj.name,
+  customSubject: it.outreachSubject || ((kind === "vendor" ? "Anfrage / Demo — " : "Kooperation / Partnerschaft — ") + (b.name || "")),
+  customPitch: it.pitchText || ""
+ });
+ openSpecialistMailByIdx(mIdx);
 }
 
 function renderPartnersTab() {
@@ -6702,141 +6834,140 @@ function renderPartnersTab() {
  if (!emptyEl || !loadEl || !contEl) return;
 
  if (STATE.partnersLoading) {
- emptyEl.classList.add("hidden");
- contEl.classList.add("hidden");
- if (actsEl) actsEl.classList.add("hidden");
- loadEl.classList.remove("hidden");
- return;
+  emptyEl.classList.add("hidden");
+  contEl.classList.add("hidden");
+  if (actsEl) actsEl.classList.add("hidden");
+  loadEl.classList.remove("hidden");
+  return;
  }
  loadEl.classList.add("hidden");
 
  const pk = STATE.partnersPack;
  if (!pk) {
- emptyEl.classList.remove("hidden");
- contEl.classList.add("hidden");
- if (actsEl) actsEl.classList.add("hidden");
- return;
+  emptyEl.classList.remove("hidden");
+  contEl.classList.add("hidden");
+  if (actsEl) actsEl.classList.add("hidden");
+  return;
  }
 
  emptyEl.classList.add("hidden");
  contEl.classList.remove("hidden");
  if (actsEl) actsEl.classList.remove("hidden");
 
- const ts = pk.totalSummary || {};
- let html = '<div class="verdict-box" style="margin-bottom:18px;">' +
- '<strong>🎯 Итог аудита IT и партнёрств:</strong> ' + esc(pk.executiveSummary || "") +
- '<div style="margin-top:6px;font-size:12px;color:var(--text-muted);">' +
- (pk.usedModel ? esc(pk.usedModel) : "") + (pk.elapsedSec ? (' · ' + pk.elapsedSec + 's') : '') +
- '</div></div>';
-
- // Total ROI summary bar
- if (ts.monthlyMoneyImpact || ts.yearlyMoneyImpact || ts.monthlyHoursSaved || ts.paybackPeriod) {
- html += '<div class="pv-summary-grid">' +
- '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Эффект в месяц</div><div class="pv-kpi-val">' + esc(ts.monthlyMoneyImpact || "—") + '</div></div>' +
- '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Эффект за год</div><div class="pv-kpi-val">' + esc(ts.yearlyMoneyImpact || "—") + '</div></div>' +
- '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Экономия времени</div><div class="pv-kpi-val" style="color:#0284c7;">' + esc(ts.monthlyHoursSaved || "—") + '</div></div>' +
- '<div class="pv-kpi-card"><div class="pv-kpi-lbl">Окупаемость</div><div class="pv-kpi-val" style="color:#d97706;">' + esc(ts.paybackPeriod || "—") + '</div></div>' +
+ const b = (STATE.v10 && STATE.v10.business) || {};
+ const domOf = function(u) { return u ? String(u).replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "") : ""; };
+ let html = '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:12.5px;color:var(--text-muted);">' +
+ '<span>Сводка IT-инфраструктуры и общей окупаемости доступна во вкладке <a href="#" onclick="switchAuditTab(\'diagnosis\');return false;" style="font-weight:700;">1. Диагноз →</a></span>' +
+ '<span>' + (pk.usedModel ? esc(pk.usedModel) : "") + (pk.elapsedSec ? (' · ' + pk.elapsedSec + 's') : '') + '</span>' +
  '</div>';
+
+ // SECTION 1: EXISTING PHYSICAL PARTNERS & SUPPLIERS
+ const exPhys = Array.isArray(pk.existingPhysicalPartners) ? pk.existingPhysicalPartners : (Array.isArray(pk.currentPartners) ? pk.currentPartners : []);
+ html += '<div class="card" style="width:100%;margin-bottom:18px;">' +
+ '<h3 style="font-size:17px;font-weight:800;margin-bottom:10px;">🏭 1. Существующие физические партнёры и поставщики</h3>';
+ if (exPhys.length) {
+  html += exPhys.map(function(p) {
+   return '<div class="pv-item-card">' +
+   '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+   '<div style="font-weight:800;font-size:15px;">' + esc(p.name) + (p.role ? (' <span class="pill" style="font-size:11.5px;padding:2px 8px;margin-left:6px;">' + esc(p.role) + '</span>') : '') + '</div>' +
+   '<div style="display:flex;gap:10px;font-size:12.5px;flex-wrap:wrap;">' +
+   (p.website ? ('<a href="' + esc(p.website) + '" target="_blank" rel="noopener">🌐 ' + esc(domOf(p.website)) + ' ↗</a>') : '') +
+   (p.email ? ('<a href="mailto:' + esc(p.email) + '">✉️ ' + esc(p.email) + '</a>') : '') +
+   '</div></div>' +
+   (p.assessment ? ('<div style="font-size:13.5px;color:var(--text-muted);margin-top:6px;">' + esc(p.assessment) + '</div>') : '') +
+   '</div>';
+  }).join("");
+ } else {
+  html += '<div style="font-size:13.5px;color:var(--text-muted);">На открытых страницах сайта не найдено явных упоминаний брендов-поставщиков.</div>';
  }
+ html += '</div>';
 
- // 1. Current IT Stack (Live OSINT)
- const stack = Array.isArray(pk.currentItStack) ? pk.currentItStack : [];
- if (stack.length) {
- html += '<div class="card" style="width:100%;margin-bottom:20px;">' +
- '<h3 style="font-size:17px;font-weight:800;margin-bottom:10px;">🖥️ 1. Текущая IT-инфраструктура (живой OSINT-разбор)</h3>' +
- stack.map(function(s) {
- const cls = s.status === "ok" ? "pill-green" : (s.status === "gap" ? "pill-red" : "pill-amber");
- const lbl = s.status === "ok" ? "Работает" : (s.status === "gap" ? "Пробел / утечка" : "Можно усилить");
- return '<div class="pv-stack-row">' +
- '<div><strong>' + esc(s.area || "") + '</strong></div>' +
- '<div style="color:var(--text-muted);font-weight:600;">' + esc(s.currentTool || "Не обнаружено") + '</div>' +
- '<div>' + esc(s.assessment || "") + (s.leakEstimate ? ('<div style="font-size:12.5px;color:var(--red-text);font-weight:700;margin-top:2px;">📉 ' + esc(s.leakEstimate) + '</div>') : '') + '</div>' +
- '<div><span class="pill ' + cls + '" style="font-size:11.5px;padding:3px 9px;">' + lbl + '</span></div>' +
- '</div>';
- }).join("") +
- '</div>';
+ // SECTION 2: EXISTING IT PARTNERS & SERVICES
+ const exIt = Array.isArray(pk.existingItPartners) ? pk.existingItPartners : [];
+ html += '<div class="card" style="width:100%;margin-bottom:18px;">' +
+ '<h3 style="font-size:17px;font-weight:800;margin-bottom:10px;">🖥️ 2. Существующие IT-партнёры и сервисы (обслуживают бизнес сейчас)</h3>';
+ if (exIt.length) {
+  html += exIt.map(function(p) {
+   return '<div class="pv-item-card">' +
+   '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+   '<div style="font-weight:800;font-size:15px;">' + esc(p.name) + (p.role ? (' <span class="pill pill-green" style="font-size:11.5px;padding:2px 8px;margin-left:6px;">' + esc(p.role) + '</span>') : '') + '</div>' +
+   '<div style="display:flex;gap:10px;font-size:12.5px;flex-wrap:wrap;">' +
+   (p.website ? ('<a href="' + esc(p.website) + '" target="_blank" rel="noopener">🌐 ' + esc(domOf(p.website)) + ' ↗</a>') : '') +
+   (p.email ? ('<a href="mailto:' + esc(p.email) + '">✉️ ' + esc(p.email) + '</a>') : '') +
+   '</div></div>' +
+   (p.assessment ? ('<div style="font-size:13.5px;color:var(--text-muted);margin-top:6px;">' + esc(p.assessment) + '</div>') : '') +
+   '</div>';
+  }).join("");
+ } else {
+  html += '<div style="font-size:13.5px;color:var(--text-muted);">Явные внешние IT-подрядчики в коде и DNS сайта не обнаружены.</div>';
  }
+ html += '</div>';
 
- // 1b. Detected Existing Partners
- const curP = Array.isArray(pk.currentPartners) ? pk.currentPartners : [];
- if (curP.length) {
- html += '<div class="card" style="width:100%;margin-bottom:20px;">' +
- '<h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">🔗 Обнаруженные текущие партнёры и поставщики</h3>' +
- curP.map(function(p) {
- return '<div class="pv-item-card">' +
- '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
- '<div style="font-weight:800;font-size:15px;">' + esc(p.name) + (p.role ? (' <span class="pill" style="font-size:11.5px;padding:2px 8px;margin-left:6px;">' + esc(p.role) + '</span>') : '') + '</div>' +
- '<div style="display:flex;gap:10px;font-size:12.5px;flex-wrap:wrap;">' +
- (p.website ? ('<a href="' + esc(p.website) + '" target="_blank" rel="noopener">🌐 ' + esc(p.website.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")) + ' ↗</a>') : '') +
- (p.email ? ('<a href="mailto:' + esc(p.email) + '">✉️ ' + esc(p.email) + '</a>') : '') +
- '</div>' +
- '</div>' +
- '<div style="font-size:13.5px;color:var(--text-muted);margin-top:6px;">' + esc(p.assessment || "") + '</div>' +
- '</div>';
- }).join("") +
- '</div>';
- }
-
- // 2. Recommended Strategic Partners (Higher margin / warmer traffic)
+ // SECTION 3: RECOMMENDED VALUE-CHAIN B2B PARTNERS & SUPPLIERS (PRIORITY #1)
  const recP = Array.isArray(pk.recommendedPartners) ? pk.recommendedPartners : [];
  if (recP.length) {
- html += '<div class="card" style="width:100%;margin-bottom:20px;">' +
- '<h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">🚀 2. Рекомендуемые стратегические партнёры (выше маржа и трафик)</h3>' +
- recP.map(function(p, idx) {
- return '<div class="pv-item-card">' +
- '<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
- '<div>' +
- '<div style="font-weight:800;font-size:16px;">' + esc(p.name) + (p.category ? (' <span class="pill" style="font-size:11.5px;padding:2px 8px;margin-left:6px;">' + esc(p.category) + '</span>') : '') + '</div>' +
- '</div>' +
- '<div style="display:flex;gap:10px;font-size:12.5px;flex-wrap:wrap;">' +
- (p.website ? ('<a href="' + esc(p.website) + '" target="_blank" rel="noopener">🌐 ' + esc(p.website.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")) + ' ↗</a>') : '') +
- (p.email ? ('<a href="mailto:' + esc(p.email) + '">✉️ ' + esc(p.email) + '</a>') : '') +
- '</div>' +
- '</div>' +
- '<div class="pv-badges">' +
- (p.moneyImpact ? ('<span class="pill pill-green">💰 ' + esc(p.moneyImpact) + '</span>') : '') +
- (p.timeToLaunch ? ('<span class="pill" style="background:rgba(2,132,199,0.12);color:#0284c7;">⏱️ ' + esc(p.timeToLaunch) + '</span>') : '') +
- '</div>' +
- '<div style="font-size:13.8px;color:var(--text);line-height:1.55;"><strong>Почему выгоднее:</strong> ' + esc(p.whyBetter || "") + '</div>' +
- (p.pitchText ? ('<div class="pv-pitch-box">' + esc(p.pitchText) + '<div style="margin-top:8px;"><button type="button" class="btn btn-outline btn-sm" onclick="copyPvPitch(' + idx + ')">📋 Скопировать текст предложения</button></div></div>') : '') +
- '</div>';
- }).join("") +
- '</div>';
+  html += '<div class="card" style="width:100%;margin-bottom:18px;">' +
+  '<h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">🚀 3. Рекомендуемые бизнес-партнёры и поставщики (поднимут выручку и маржу)</h3>' +
+  recP.map(function(p, idx) {
+   const sIdx = regScanEntity({ name: p.name, city: p.city || b.city || "", country: b.country || "", website: p.website || "" });
+   return '<div class="pv-item-card">' +
+   '<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
+   '<div><div style="font-weight:800;font-size:16px;">' + esc(p.name) + (p.category ? (' <span class="pill" style="font-size:11.5px;padding:2px 8px;margin-left:6px;">' + esc(p.category) + '</span>') : '') + '</div></div>' +
+   '<div style="display:flex;gap:10px;font-size:12.5px;flex-wrap:wrap;align-items:center;">' +
+   (p.website ? ('<a href="' + esc(p.website) + '" target="_blank" rel="noopener">🌐 ' + esc(domOf(p.website)) + ' ↗</a>') : '') +
+   (p.email ? ('<a href="mailto:' + esc(p.email) + '" style="font-weight:700;color:var(--accent-text);">✉️ ' + esc(p.email) + '</a>') : (p.contactPageUrl ? ('<a href="' + esc(p.contactPageUrl) + '" target="_blank" rel="noopener">📩 Форма контакта ↗</a>') : '')) +
+   '</div></div>' +
+   '<div class="pv-badges">' +
+   (p.moneyImpact ? ('<span class="pill pill-green">💰 ' + esc(p.moneyImpact) + '</span>') : '') +
+   (p.timeSaved ? ('<span class="pill" style="background:rgba(2,132,199,0.12);color:#0284c7;">⏱️ ' + esc(p.timeSaved) + '</span>') : '') +
+   (p.timeToLaunch ? ('<span class="pill">🚀 Запуск: ' + esc(p.timeToLaunch) + '</span>') : '') +
+   '</div>' +
+   '<div style="font-size:13.8px;color:var(--text);line-height:1.55;"><strong>Почему выгодно:</strong> ' + esc(p.whyBetter || "") + '</div>' +
+   (p.pitchText ? ('<div class="pv-pitch-box">' + esc(p.pitchText) + '</div>') : '') +
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+   '<button type="button" class="btn btn-primary btn-sm" onclick="openPvProposalMail(\'partner\', ' + idx + ')">✉️ Отправить КП партнёру</button>' +
+   (p.pitchText ? ('<button type="button" class="btn btn-outline btn-sm" onclick="copyPvPitch(\'partner\', ' + idx + ')">📋 Копировать КП</button>') : '') +
+   '<button type="button" class="btn btn-outline btn-sm btn-mini-scan" onclick="scanEntityByIdx(' + sIdx + ')">🔍 Скан</button>' +
+   '</div></div>';
+  }).join("") +
+  '</div>';
  }
 
- // 3. Recommended IT Vendors & Platforms (Before -> After in money & hours)
+ // SECTION 4: RECOMMENDED IT VENDORS (REPLACEMENT / UPGRADE)
  const recV = Array.isArray(pk.recommendedVendors) ? pk.recommendedVendors : [];
  if (recV.length) {
- html += '<div class="card" style="width:100%;margin-bottom:20px;">' +
- '<h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">⚙️ 3. Рекомендуемые IT-вендоры и платформы (Было → Стало в деньгах и часах)</h3>' +
- recV.map(function(vd) {
- return '<div class="pv-item-card">' +
- '<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
- '<div>' +
- '<div style="font-size:11.5px;font-weight:800;color:var(--accent-text);text-transform:uppercase;">' + esc(vd.category || "") + '</div>' +
- '<div style="font-weight:800;font-size:16px;margin-top:2px;"><span style="color:var(--text-muted);font-weight:600;">' + esc(vd.currentState || "Сейчас") + '</span> → ' + esc(vd.vendorName || "") + '</div>' +
- '</div>' +
- '<div style="display:flex;gap:10px;font-size:12.5px;flex-wrap:wrap;">' +
- (vd.website ? ('<a href="' + esc(vd.website) + '" target="_blank" rel="noopener">🌐 ' + esc(vd.website.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")) + ' ↗</a>') : '') +
- (vd.email ? ('<a href="mailto:' + esc(vd.email) + '">✉️ ' + esc(vd.email) + '</a>') : '') +
- '</div>' +
- '</div>' +
- '<div class="pv-badges">' +
- (vd.pricing ? ('<span class="pill">💳 Тариф: ' + esc(vd.pricing) + '</span>') : '') +
- (vd.moneyBenefit ? ('<span class="pill pill-green">💰 Выгода: ' + esc(vd.moneyBenefit) + '</span>') : '') +
- (vd.timeSaved ? ('<span class="pill" style="background:rgba(2,132,199,0.12);color:#0284c7;">⏱️ Экономия: ' + esc(vd.timeSaved) + '</span>') : '') +
- '</div>' +
- '<div style="font-size:13.8px;color:var(--text);line-height:1.55;"><strong>Почему выгодно перейти:</strong> ' + esc(vd.whyBetter || "") + '</div>' +
- '</div>';
- }).join("") +
- '</div>';
+  html += '<div class="card" style="width:100%;margin-bottom:18px;">' +
+  '<h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">⚙️ 4. Рекомендуемые IT-вендоры (замена или усиление систем)</h3>' +
+  recV.map(function(vd, idx) {
+   return '<div class="pv-item-card">' +
+   '<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
+   '<div>' +
+   '<div style="font-size:11.5px;font-weight:800;color:var(--accent-text);text-transform:uppercase;">' + esc(vd.category || "") + '</div>' +
+   '<div style="font-weight:800;font-size:16px;margin-top:2px;"><span style="color:var(--text-muted);font-weight:600;">' + esc(vd.currentState || "Сейчас") + '</span> → ' + esc(vd.vendorName || "") + '</div>' +
+   '</div>' +
+   '<div style="display:flex;gap:10px;font-size:12.5px;flex-wrap:wrap;align-items:center;">' +
+   (vd.website ? ('<a href="' + esc(vd.website) + '" target="_blank" rel="noopener">🌐 ' + esc(domOf(vd.website)) + ' ↗</a>') : '') +
+   (vd.email ? ('<a href="mailto:' + esc(vd.email) + '" style="font-weight:700;color:var(--accent-text);">✉️ ' + esc(vd.email) + '</a>') : (vd.contactPageUrl ? ('<a href="' + esc(vd.contactPageUrl) + '" target="_blank" rel="noopener">📩 Контакты ↗</a>') : '')) +
+   '</div></div>' +
+   '<div class="pv-badges">' +
+   (vd.pricing ? ('<span class="pill">💳 Тариф: ' + esc(vd.pricing) + '</span>') : '') +
+   (vd.moneyBenefit ? ('<span class="pill pill-green">💰 Выгода: ' + esc(vd.moneyBenefit) + '</span>') : '') +
+   (vd.timeSaved ? ('<span class="pill" style="background:rgba(2,132,199,0.12);color:#0284c7;">⏱️ Экономия: ' + esc(vd.timeSaved) + '</span>') : '') +
+   '</div>' +
+   '<div style="font-size:13.8px;color:var(--text);line-height:1.55;"><strong>Почему выгодно перейти:</strong> ' + esc(vd.whyBetter || "") + '</div>' +
+   (vd.pitchText ? ('<div class="pv-pitch-box">' + esc(vd.pitchText) + '</div>') : '') +
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+   '<button type="button" class="btn btn-primary btn-sm" onclick="openPvProposalMail(\'vendor\', ' + idx + ')">✉️ Отправить запрос / КП</button>' +
+   (vd.pitchText ? ('<button type="button" class="btn btn-outline btn-sm" onclick="copyPvPitch(\'vendor\', ' + idx + ')">📋 Копировать текст</button>') : '') +
+   '</div></div>';
+  }).join("") +
+  '</div>';
  }
 
  contEl.innerHTML = html;
 }
 
 (async function initApp() {
- if (IS_ADMIN_URL) document.getElementById("adminBanner").classList.remove("hidden");
  initUiTheme();
  setLang(STATE.lang);
  const idParam = new URLSearchParams(window.location.search).get("id");

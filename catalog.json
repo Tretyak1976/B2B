@@ -1,5 +1,19 @@
 [
   {
+    "id": "1wJyKIw-Gzn61YHmFfntm40wjbL2rG06d",
+    "name": "ARCHITEKTURBÜRO VAN DER LOUW",
+    "niche": "Архитектурное бюро",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 45,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-04T13:22:14.818Z"
+  },
+  {
     "id": "1Ich4Orj1bfKQsdfMeoO3LZ0Rylf3i7iR",
     "name": "Eoc",
     "niche": "Розничная торговля в торговом центре",
@@ -349,20 +363,6 @@
     "score": 75,
     "schemaVersion": "15.0",
     "createdAt": "2026-12-01T10:56:08.659Z"
-  },
-  {
-    "id": "1VDImmvuzn4FwdXXnLLZildLR-2mWPQqz",
-    "name": "ARCHITEKTURBÜRO VAN DER LOUW",
-    "niche": "Архитектурное бюро в Клеве",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Postdeich 1",
-    "website": "http://www.vanderlouw-architekt.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=vanderlouw-architekt.de",
-    "rating": "N/A",
-    "score": 58,
-    "schemaVersion": "14.4",
-    "createdAt": "2026-12-01T10:40:27.640Z"
   },
   {
     "id": "1Q__ug8A_-iCIqLddmcYqbWuT8AKIvdH1",

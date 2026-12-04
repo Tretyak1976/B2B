@@ -1,5 +1,19 @@
 [
   {
+    "id": "1JJwZ0Zp0cdxzjAawUSD-w2X2CsKkYYAg",
+    "name": "Klever Clean Gebäudereinigung",
+    "niche": "Коммерческая и бытовая уборка помещений в Клеве",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 47,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-04T12:52:31.747Z"
+  },
+  {
     "id": "1rGvZTiTVqx7Yhje9qLeQYTztNPUaFA8d",
     "name": "Wohnwagenservice-Flock",
     "niche": "Сервис и обслуживание кемперов и автофургонов",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "12.3",
     "createdAt": "2026-11-29T12:30:06.469Z"
-  },
-  {
-    "id": "1IbF5W1Ll4UbbAvC-T2Wj4RTVVp4pPAcl",
-    "name": "Faas Audiovisuele Dienstverlening BV",
-    "niche": "Аудио‑визуальное оборудование для бизнеса",
-    "country": "Нидерланды",
-    "city": "Westervoort",
-    "address": "Нидерланды, Westervoort, Het Ambacht 6",
-    "website": "http://www.jfad.nl/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=jfad.nl",
-    "rating": "N/A",
-    "score": 62,
-    "schemaVersion": "12.3",
-    "createdAt": "2026-11-29T12:28:16.319Z"
   }
 ]

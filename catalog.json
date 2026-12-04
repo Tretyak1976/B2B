@@ -1,5 +1,19 @@
 [
   {
+    "id": "1Ich4Orj1bfKQsdfMeoO3LZ0Rylf3i7iR",
+    "name": "Eoc",
+    "niche": "Розничная торговля в торговом центре",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Hoffmannallee 53",
+    "website": "https://www.eoc-kleve.de",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=eoc-kleve.de",
+    "rating": "N/A",
+    "score": 62,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-04T13:15:34.017Z"
+  },
+  {
     "id": "1JJwZ0Zp0cdxzjAawUSD-w2X2CsKkYYAg",
     "name": "Klever Clean Gebäudereinigung",
     "niche": "Коммерческая и бытовая уборка помещений в Клеве",
@@ -685,19 +699,5 @@
     "score": 70,
     "schemaVersion": "12.3",
     "createdAt": "2026-11-29T12:32:28.372Z"
-  },
-  {
-    "id": "1Wz7dnzB1nPUGTGLQvYLqLIPqS3rFh81v",
-    "name": "HTM Meyer Venn & Partner in Kleve",
-    "niche": "Налоговое консультирование",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Emmericher Str. 113",
-    "website": "http://www.htm-meyer-venn.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=htm-meyer-venn.de",
-    "rating": "5.0/5.0",
-    "score": 68,
-    "schemaVersion": "12.3",
-    "createdAt": "2026-11-29T12:30:06.469Z"
   }
 ]

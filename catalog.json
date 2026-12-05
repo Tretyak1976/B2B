@@ -1,5 +1,19 @@
 [
   {
+    "id": "1rPAdVWFw_tLQvSjA6ab0QOvZIq2pU-74",
+    "name": "Architekturbüro van der Louw (Innenarchitekturbüro)",
+    "niche": "Бюро интерьерного дизайна",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 45,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-05T09:32:57.821Z"
+  },
+  {
     "id": "1wJyKIw-Gzn61YHmFfntm40wjbL2rG06d",
     "name": "ARCHITEKTURBÜRO VAN DER LOUW",
     "niche": "Архитектурное бюро",
@@ -685,19 +699,5 @@
     "score": 78,
     "schemaVersion": "12.3",
     "createdAt": "2026-11-29T12:57:22.844Z"
-  },
-  {
-    "id": "1klCrM8uFlsXKeuRiEAga1WyWggM5_Xip",
-    "name": "BHU Brinkmann Hermanns Ulrich PartG mbB Steuerberatungsgesellschaft",
-    "niche": "Налоговое консультирование",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Gocher Landstraße 2",
-    "website": "http://www.bhu-beratung.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=bhu-beratung.de",
-    "rating": "4.4/5.0",
-    "score": 70,
-    "schemaVersion": "12.3",
-    "createdAt": "2026-11-29T12:32:28.372Z"
   }
 ]

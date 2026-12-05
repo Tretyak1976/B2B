@@ -1,5 +1,19 @@
 [
   {
+    "id": "1FDho35lIUkxr4vhFNpaRPe4uGPVrnAKM",
+    "name": "Kaufland",
+    "niche": "Супермаркет (филиал сети Kaufland)",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Flutstraße 81",
+    "website": "https://filiale.kaufland.de/service/filiale/kleve-flutstr--6610.html",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=filiale.kaufland.de",
+    "rating": "N/A",
+    "score": 64,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-05T09:35:06.667Z"
+  },
+  {
     "id": "1rPAdVWFw_tLQvSjA6ab0QOvZIq2pU-74",
     "name": "Architekturbüro van der Louw (Innenarchitekturbüro)",
     "niche": "Бюро интерьерного дизайна",
@@ -685,19 +699,5 @@
     "score": 55,
     "schemaVersion": "13.0",
     "createdAt": "2026-11-29T13:06:52.885Z"
-  },
-  {
-    "id": "1jPY4iYS10iFoTWjt0s3wCzD3RaRgj39K",
-    "name": "Kück Stephan Kälte & Klima-Technik Kück",
-    "niche": "Heizungs‑ und Klimatechnik",
-    "country": "Deutschland",
-    "city": "Kleve",
-    "address": "Deutschland, Kleve, In de Kamp 17 A",
-    "website": "https://kueck-kaelte.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=kueck-kaelte.de",
-    "rating": "4.9/5.0",
-    "score": 78,
-    "schemaVersion": "12.3",
-    "createdAt": "2026-11-29T12:57:22.844Z"
   }
 ]

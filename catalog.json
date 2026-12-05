@@ -1,5 +1,19 @@
 [
   {
+    "id": "1fFpsntCXIP_sSC-Pbvw79eCP8sxOAqWO",
+    "name": "Supermarkt Filialen in Kleve",
+    "niche": "Сетевые продуктовые магазины в Клеве",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 47,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-05T09:46:14.917Z"
+  },
+  {
     "id": "1FDho35lIUkxr4vhFNpaRPe4uGPVrnAKM",
     "name": "Kaufland",
     "niche": "Супермаркет (филиал сети Kaufland)",
@@ -685,19 +699,5 @@
     "score": 58,
     "schemaVersion": "13.0",
     "createdAt": "2026-11-29T14:53:28.355Z"
-  },
-  {
-    "id": "1QxVIZo2-_uRPAj5LvGlhbc3R3XcIqiAy",
-    "name": "Planungsbüro",
-    "niche": "Holzwerkstoffhandel",
-    "country": "Deutschland",
-    "city": "Kleve",
-    "address": "Deutschland, Kleve, Schweizer Str. 45",
-    "website": "",
-    "logoUrl": "",
-    "rating": "4.5/5.0",
-    "score": 55,
-    "schemaVersion": "13.0",
-    "createdAt": "2026-11-29T13:06:52.885Z"
   }
 ]

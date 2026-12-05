@@ -1,5 +1,19 @@
 [
   {
+    "id": "1cox9sbgFBXdx6yQVxS0ZU9WstDr-Iv1k",
+    "name": "Hotel Yaenomidori Tokyo",
+    "niche": "Независимая гостиница в центре Токио",
+    "country": "Япония",
+    "city": "Tokyo",
+    "address": "Япония, Tokyo, Hotel Yaenomidori Tokyo",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 47,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-05T09:54:50.082Z"
+  },
+  {
     "id": "1fFpsntCXIP_sSC-Pbvw79eCP8sxOAqWO",
     "name": "Supermarkt Filialen in Kleve",
     "niche": "Сетевые продуктовые магазины в Клеве",
@@ -685,19 +699,5 @@
     "score": 78,
     "schemaVersion": "13.0",
     "createdAt": "2026-11-29T15:48:25.589Z"
-  },
-  {
-    "id": "12DtH2yIuSBUyIbrD-18rzp-hk4An8rgr",
-    "name": "Sublime Surface",
-    "niche": "Салон красоты",
-    "country": "Франция",
-    "city": "Paris",
-    "address": "Франция, Paris, 30 Bd Saint-Germain",
-    "website": "https://www.sublimesurface.fr/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=sublimesurface.fr",
-    "rating": "N/A",
-    "score": 58,
-    "schemaVersion": "13.0",
-    "createdAt": "2026-11-29T14:53:28.355Z"
   }
 ]

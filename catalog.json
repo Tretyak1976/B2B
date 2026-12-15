@@ -1,5 +1,19 @@
 [
   {
+    "id": "12C4Ohvp1XQiCr9LoydhaYtzm5ZMxtTY9",
+    "name": "JET Tankstelle",
+    "niche": "Автомобильная заправка с магазином",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Kalkarer Straße 49",
+    "website": "https://www.jet.de/tankstellen/kleve/kalkarer-str-49",
+    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=jet.de",
+    "rating": "N/A",
+    "score": 64,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-15T08:41:10.685Z"
+  },
+  {
     "id": "1cS99B8U4w6jnWr5mzBX1HLRraohVtTsJ",
     "name": "TOTAL Deutschland - Charging Solutions",
     "niche": "Автомобильная заправка с магазином",
@@ -587,20 +601,6 @@
     "score": 70,
     "schemaVersion": "14.1",
     "createdAt": "2026-11-30T15:45:56.074Z"
-  },
-  {
-    "id": "1W49RdqXavHJwA1uU-d-1ZvlTbxHXn0C9",
-    "name": "JET Tankstelle",
-    "niche": "Заправна станція",
-    "country": "Німеччина",
-    "city": "Kleve",
-    "address": "Німеччина, Kleve, Klever Ring 3",
-    "website": "https://www.jet.de/tankstellen/kleve/klever-ring-3",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=jet.de",
-    "rating": "4.5/5.0",
-    "score": 84,
-    "schemaVersion": "14.1",
-    "createdAt": "2026-11-30T15:42:35.403Z"
   },
   {
     "id": "16drdt3vUKUh7hk7Z2zDzIW6n5MYBLszs",

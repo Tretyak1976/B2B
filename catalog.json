@@ -1,5 +1,19 @@
 [
   {
+    "id": "1Sg-gxzzbkWlWBwMYlUY6dpJ4LCY4FWmT",
+    "name": "TOTAL Deutschland - Charging Solutions",
+    "niche": "Автомобильная заправка с сопутствующими услугами",
+    "country": "Германия",
+    "city": "Kleve",
+    "address": "Германия, Kleve, Siemensstraße 19",
+    "website": "",
+    "logoUrl": "",
+    "rating": "N/A",
+    "score": 57,
+    "schemaVersion": "15.5.0",
+    "createdAt": "2026-12-15T08:34:40.152Z"
+  },
+  {
     "id": "1yghunzmWQU34bBXtvs3cCy0Y9Yp5lQ_5",
     "name": "Rodríguez Ballón International Airport",
     "niche": "Международный аэропорт",
@@ -685,19 +699,5 @@
     "score": 68,
     "schemaVersion": "13.0",
     "createdAt": "2026-11-30T08:33:59.446Z"
-  },
-  {
-    "id": "1h3ugAwXK3CJYCi5o3A2uDkvlz1ll9SPK",
-    "name": "eoc. Elefanten Oberstadt Centrum",
-    "niche": "Торговый центр",
-    "country": "Германия",
-    "city": "Kleve",
-    "address": "Германия, Kleve, Hoffmannallee 53",
-    "website": "http://www.eoc-kleve.de/",
-    "logoUrl": "https://www.google.com/s2/favicons?sz=128&domain=eoc-kleve.de",
-    "rating": "4.3/5.0",
-    "score": 68,
-    "schemaVersion": "13.0",
-    "createdAt": "2026-11-30T08:28:30.275Z"
   }
 ]

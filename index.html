@@ -2,551 +2,654 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#04070d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050811">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>VERITAS 12 — Живая Ассамблея 12 Разумов</title>
-<meta name="description" content="12 независимых ИИ-организмов в одном окне: проверка писем, счетов, договоров, объявлений и сложных решений за 10 секунд.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='45%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2304070d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%2304070d'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-dasharray='5 4'/%3E%3Cpolygon points='32,14 47,32 32,50 17,32' fill='url(%23g)'/%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22VERITAS%2012%22%2C%22short_name%22%3A%22VERITAS%2012%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2304070d%22%2C%22theme_color%22%3A%22%2304070d%22%7D">
+<meta name="description" content="12 независимых ИИ-моделей спорят вживую в 3D и выносят честный вердикт по письмам, счетам, сделкам и решениям. Бесплатно и приватно (PII-щит).">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23050811' stroke='url(%23g)' stroke-width='3'/%3E%3Cpolygon points='32,12 50,32 32,52 14,32' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fef08a'/%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';document.head.appendChild(s);"></script>
 <style>
 :root {
-  --bg: #04070d;
-  --glass: rgba(9, 15, 26, 0.72);
-  --glass-strong: rgba(8, 14, 24, 0.90);
-  --border: rgba(148, 163, 184, 0.18);
-  --border-glow: rgba(16, 185, 129, 0.42);
+  --bg: #04070e;
+  --surface: rgba(11, 17, 30, 0.78);
+  --surface-strong: rgba(13, 21, 37, 0.94);
+  --surface-2: rgba(23, 35, 59, 0.72);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-hi: rgba(56, 189, 248, 0.42);
   --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #10b981;
-  --cyan: #06b6d4;
-  --gold: #fef08a;
-  --red: #ff3b5c;
-  --amber: #f59e0b;
+  --text-2: #cbd5e1;
+  --muted: #8fa3be;
+  --soft: #64748b;
   --green: #10b981;
+  --cyan: #06b6d4;
+  --amber: #f59e0b;
+  --red: #ff3b5c;
+  --violet: #a855f7;
+  --gold: #fef08a;
+  --radius: 16px;
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%; overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, #0b1628 0%, #050a14 55%, #020408 100%);
+  background: radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.10), transparent 42%),
+              radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.10), transparent 40%),
+              radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.08), transparent 46%),
+              var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
+  user-select: none;
 }
 button, input, textarea, select { font-family: inherit; color: inherit; }
 .hidden { display: none !important; }
 
-/* FULLSCREEN 3D / 2D LIVING ARENA */
-#arenaHost {
+/* FULLSCREEN 3D/2D LIVING ARENA */
+#arenaWrap {
   position: fixed; inset: 0; z-index: 1;
-  width: 100vw; height: 100dvh;
-  overflow: hidden; cursor: grab;
+  width: 100vw; height: 100dvh; overflow: hidden;
 }
-#arenaHost:active { cursor: grabbing; }
-#arenaHost canvas { width: 100% !important; height: 100% !important; display: block; }
+#arena3d, #arena2d {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+#arenaLabels {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden;
+}
+.org-tag {
+  position: absolute; transform: translate(-50%, -50%);
+  pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(6, 11, 22, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(8px);
+  font-size: 11px; font-weight: 700; color: #e2e8f0;
+  white-space: nowrap;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.25s ease;
+}
+.org-tag:hover { transform: translate(-50%, -50%) scale(1.09); border-color: var(--border-hi); z-index: 10; }
+.org-tag.speaking {
+  transform: translate(-50%, -50%) scale(1.18);
+  background: rgba(9, 15, 30, 0.94);
+  box-shadow: 0 0 22px var(--org-col, #38bdf8);
+  border-color: var(--org-col, #38bdf8);
+  z-index: 15;
+}
+.org-tag .odot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--org-col, #38bdf8);
+  box-shadow: 0 0 8px var(--org-col, #38bdf8);
+  flex-shrink: 0;
+}
+.org-tag .ovote {
+  font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 99px;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.ovote-APPROVE { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+.ovote-CAUTION { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+.ovote-VETO { background: rgba(255, 59, 92, 0.26); color: #fda4af; }
 
-/* AUTO-HIDE CHROME TRANSITION (CINEMA MODE) */
-.ui-chrome {
-  transition: opacity 0.45s ease, transform 0.35s ease;
-}
-body.cinema-idle .ui-chrome-soft {
-  opacity: 0.16;
-}
-body.cinema-idle .ui-chrome-soft:hover,
-body.cinema-idle .ui-chrome-soft:focus-within {
-  opacity: 1;
-}
+/* CINEMA AUTO-HIDE CHROME (4s IDLE) */
+.chrome-ui { transition: opacity 0.4s ease, transform 0.4s ease; }
+body.chrome-idle .chrome-fade { opacity: 0.16; }
+body.chrome-idle .topbar.chrome-fade { transform: translateY(-4px); }
 
-/* TOP HUD BAR */
+/* TOP GLASS BAR */
 .topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-  padding: 12px 16px;
+  position: fixed; top: 10px; left: 12px; right: 12px; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   pointer-events: none;
 }
-.topbar > * { pointer-events: auto; }
-.brand-pill {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 7px 14px 7px 9px; border-radius: 999px;
-  background: var(--glass); backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
-  cursor: pointer;
+.topbar-group {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  background: var(--surface); backdrop-filter: blur(16px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 5px 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
 }
-.brand-orb {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fef08a, #10b981 58%, #06b6d4 100%);
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.7);
-  animation: orbBreath 3s ease-in-out infinite;
+.brand-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: none; border: none; cursor: pointer; padding: 2px 4px;
 }
-@keyframes orbBreath { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
-.brand-name { font-size: 14.5px; font-weight: 900; letter-spacing: 0.06em; }
-.brand-name span { color: #34d399; }
-.brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-left: 4px; }
-
-.top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
-.hud-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 36px; padding: 0 12px; border-radius: 999px;
-  background: var(--glass); backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  font-size: 12.5px; font-weight: 700; color: var(--text);
-  cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+.brand-gem {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--green), var(--cyan), var(--violet));
+  display: grid; place-items: center; font-weight: 900; font-size: 13px; color: #04070e;
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.42);
 }
-.hud-btn:hover { border-color: var(--border-glow); background: rgba(16, 185, 129, 0.16); color: #fff; }
-.hud-btn.active { border-color: #34d399; background: rgba(16, 185, 129, 0.24); color: #a7f3d0; }
-.hud-btn.rec-on { border-color: #ff3b5c; background: rgba(255, 59, 92, 0.28); color: #fecdd3; animation: recPulse 1.1s infinite; }
-@keyframes recPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,59,92,0.5);} 50%{box-shadow:0 0 0 8px rgba(255,59,92,0);} }
-.lang-sel {
-  height: 36px; padding: 0 10px; border-radius: 999px;
-  background: var(--glass); backdrop-filter: blur(14px);
-  border: 1px solid var(--border); font-size: 12px; font-weight: 800; cursor: pointer; outline: none;
-}
-.lang-sel option { background: #090f1a; color: #f1f5f9; }
-
-/* LIVE SPEAKER SUBTITLE STAGE (CENTER-UPPER) */
-.stage-overlay {
-  position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 16;
-  width: min(680px, calc(100vw - 28px));
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  pointer-events: none;
-}
-.stage-overlay > * { pointer-events: auto; }
-
-.verdict-pill-bar {
-  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
-  padding: 8px 16px; border-radius: 999px;
-  background: var(--glass-strong); backdrop-filter: blur(16px);
-  border: 1.5px solid var(--border);
-  box-shadow: 0 12px 34px rgba(0,0,0,0.55);
-  font-size: 13px; font-weight: 800;
-}
-.verdict-pill-bar.v-RED { border-color: rgba(255,59,92,0.72); box-shadow: 0 0 28px rgba(255,59,92,0.22); }
-.verdict-pill-bar.v-YELLOW { border-color: rgba(245,158,11,0.72); box-shadow: 0 0 28px rgba(245,158,11,0.22); }
-.verdict-pill-bar.v-GREEN { border-color: rgba(16,185,129,0.72); box-shadow: 0 0 28px rgba(16,185,129,0.22); }
-.v-stamp {
-  padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; letter-spacing: 0.08em;
-}
-.v-stamp.RED { background: #ff3b5c; color: #fff; }
-.v-stamp.YELLOW { background: #f59e0b; color: #05080f; }
-.v-stamp.GREEN { background: #10b981; color: #04120e; }
-
-.speaker-card {
-  width: 100%;
-  background: rgba(6, 11, 20, 0.84); backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-left: 4px solid #34d399;
-  border-radius: 18px; padding: 13px 16px;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
-  transition: border-color 0.25s ease;
-}
-.spk-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  margin-bottom: 6px;
-}
-.spk-id { display: flex; align-items: center; gap: 8px; }
-.spk-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 12px currentColor; }
-.spk-name { font-size: 14.5px; font-weight: 900; letter-spacing: 0.02em; }
-.spk-species { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-.spk-model {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px; padding: 2px 8px; border-radius: 999px;
-  background: rgba(148, 163, 184, 0.14); color: #cbd5e1;
-}
-.spk-vote {
-  font-size: 10.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.06em;
-}
-.spk-vote.VETO { background: rgba(255,59,92,0.22); color: #fda4af; border: 1px solid rgba(255,59,92,0.5); }
-.spk-vote.CAUTION { background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
-.spk-vote.APPROVE { background: rgba(16,185,129,0.22); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); }
-.spk-spoken { font-size: 15.5px; font-weight: 700; line-height: 1.42; color: #ffffff; }
-.spk-arg { font-size: 12.8px; color: #cbd5e1; line-height: 1.48; margin-top: 6px; }
-.spk-controls {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(148, 163, 184, 0.14);
-}
-.mini-btn {
+.brand-name { font-weight: 900; font-size: 14.5px; letter-spacing: 0.04em; color: #fff; }
+.brand-name span { color: var(--gold); }
+.pill-btn {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-  background: rgba(30, 41, 59, 0.72); border: 1px solid rgba(148, 163, 184, 0.22);
-  color: #e2e8f0; cursor: pointer; transition: all 0.14s;
+  height: 30px; padding: 0 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+  color: var(--text-2); font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: all 0.16s ease; white-space: nowrap;
 }
-.mini-btn:hover { border-color: #34d399; color: #fff; background: rgba(16, 185, 129, 0.2); }
-.mini-btn.primary { background: linear-gradient(135deg, #10b981, #06b6d4); color: #04120e; border: none; font-weight: 800; }
+.pill-btn:hover { border-color: var(--border-hi); color: #fff; background: rgba(56, 189, 248, 0.12); }
+.pill-btn.active { border-color: var(--green); color: #34d399; background: rgba(16, 185, 129, 0.14); }
+.pill-btn.rec { border-color: var(--red); color: #fda4af; background: rgba(255, 59, 92, 0.22); animation: pulseGlow 1.1s infinite; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.status-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.status-dot.err { background: var(--red); }
+.lang-sel {
+  height: 30px; padding: 0 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+  color: var(--text); font-size: 11.5px; font-weight: 800; cursor: pointer; outline: none;
+}
+.lang-sel option { background: #0b111e; color: #f1f5f9; }
 
-/* WELCOME HERO OVERLAY (ONLY IN IDLE BEFORE FIRST SCAN) */
-.hero-hint {
-  position: fixed; top: 15%; left: 50%; transform: translateX(-50%); z-index: 10;
-  width: min(640px, calc(100vw - 32px)); text-align: center;
-  pointer-events: none; transition: opacity 0.35s ease;
+/* LIVE SPEAKER SUBTITLE STAGE (CENTER TOP) */
+.live-stage {
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+  width: min(680px, calc(100vw - 24px)); z-index: 25;
+  pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
-.hero-hint h1 {
-  font-size: clamp(24px, 4.2vw, 40px); font-weight: 900; letter-spacing: -0.03em;
-  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.85);
+.hero-intro {
+  pointer-events: auto; text-align: center;
+  background: rgba(6, 11, 22, 0.68); backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 20px;
+  padding: 14px 20px; max-width: 620px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
-.hero-hint h1 span {
-  background: linear-gradient(135deg, #fef08a 0%, #34d399 52%, #38bdf8 100%);
+.hero-intro h1 {
+  font-size: clamp(19px, 3vw, 25px); font-weight: 900; letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #fff, #a5f3fc, #fef08a);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-.hero-hint p {
-  font-size: 14px; color: #cbd5e1; margin-top: 7px;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+.hero-intro p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.quick-chips {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px;
+}
+.qchip {
+  padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.30);
+  color: #a7f3d0; cursor: pointer; transition: all 0.15s;
+}
+.qchip:hover { background: rgba(16, 185, 129, 0.22); transform: translateY(-1px); color: #fff; }
+
+/* ACTIVE SUBTITLE CARD DURING DEBATE OR SCAN */
+.subtitle-card {
+  pointer-events: auto; width: 100%;
+  background: rgba(7, 12, 24, 0.86); backdrop-filter: blur(16px);
+  border: 1px solid var(--border-hi); border-left: 4px solid var(--spk-col, var(--cyan));
+  border-radius: 16px; padding: 12px 16px;
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.56);
+  animation: fadeSlide 0.25s ease;
+}
+.spk-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.spk-who { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13.5px; }
+.spk-badge {
+  font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07); color: var(--muted); font-family: var(--mono);
+}
+.spk-text { font-size: 15px; font-weight: 600; color: #f8fafc; line-height: 1.45; user-select: text; }
+.spk-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.scan-bar-track {
+  width: 100%; height: 6px; border-radius: 99px;
+  background: rgba(148, 163, 184, 0.16); overflow: hidden; margin-top: 8px;
+}
+.scan-bar-fill {
+  height: 100%; width: 10%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--green), var(--cyan), var(--violet));
+  transition: width 0.4s ease;
 }
 
-/* 12-ORGANISM INTERACTIVE DOCK (BOTTOM ABOVE INPUT) */
-.org-dock {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 116px; z-index: 18;
-  width: min(980px, calc(100vw - 20px));
-  display: flex; align-items: center; gap: 6px;
-  overflow-x: auto; scrollbar-width: none; padding: 4px 2px;
-  justify-content: flex-start;
+/* VERDICT FLOATING BANNER */
+.verdict-pill-bar {
+  pointer-events: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  width: 100%; padding: 9px 14px; border-radius: 14px;
+  background: rgba(8, 14, 27, 0.88); backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
-.org-dock::-webkit-scrollbar { display: none; }
-@media (min-width: 980px) { .org-dock { justify-content: center; } }
-.org-chip {
-  flex-shrink: 0;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px; border-radius: 999px;
-  background: rgba(9, 15, 26, 0.78); backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  font-size: 11.5px; font-weight: 700; color: #cbd5e1;
-  cursor: pointer; transition: all 0.18s ease;
+.v-stamp {
+  font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 99px;
 }
-.org-chip:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.45); color: #fff; }
-.org-chip.speaking {
-  transform: translateY(-3px) scale(1.06);
-  background: rgba(15, 23, 42, 0.95); color: #ffffff;
-  box-shadow: 0 0 18px var(--oc, #34d399);
-  border-color: var(--oc, #34d399);
-}
-.org-chip .oc-dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--oc, #34d399);
-  box-shadow: 0 0 8px var(--oc, #34d399);
-}
-.org-chip .oc-vote {
-  font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 4px;
-}
-.org-chip .oc-vote.VETO { background: rgba(255,59,92,0.28); color: #fda4af; }
-.org-chip .oc-vote.CAUTION { background: rgba(245,158,11,0.26); color: #fde68a; }
-.org-chip .oc-vote.APPROVE { background: rgba(16,185,129,0.28); color: #6ee7b7; }
+.v-GREEN { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.55); }
+.v-YELLOW { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.55); }
+.v-RED { background: rgba(255, 59, 92, 0.24); color: #fda4af; border: 1px solid rgba(255, 59, 92, 0.6); }
 
-/* OMNI-DROP FLOATING INPUT BAR (BOTTOM) */
-.omni-wrap {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 22;
-  width: min(820px, calc(100vw - 20px));
+/* BOTTOM OMNI-DROP COMMAND DOCK */
+.dock-wrap {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: min(860px, calc(100vw - 20px)); z-index: 30;
   display: flex; flex-direction: column; gap: 7px;
 }
-.quick-examples {
-  display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none;
-  padding: 0 2px;
+.minds-strip {
+  display: flex; gap: 5px; overflow-x: auto; padding: 2px 2px 4px;
+  scrollbar-width: none;
 }
-.quick-examples::-webkit-scrollbar { display: none; }
-.q-pill {
-  flex-shrink: 0; border: 1px solid rgba(148,163,184,0.24);
-  background: rgba(9, 15, 26, 0.72); backdrop-filter: blur(10px);
-  color: #cbd5e1; font-size: 11.5px; font-weight: 600;
-  padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+.minds-strip::-webkit-scrollbar { display: none; }
+.mind-chip {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(10, 16, 30, 0.78); backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--text-2); font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: all 0.16s;
 }
-.q-pill:hover { border-color: #34d399; color: #fff; background: rgba(16, 185, 129, 0.16); }
+.mind-chip:hover { border-color: var(--mc, #38bdf8); color: #fff; }
+.mind-chip.speaking {
+  border-color: var(--mc, #38bdf8);
+  background: rgba(15, 25, 45, 0.96);
+  box-shadow: 0 0 14px var(--mc, #38bdf8);
+  color: #fff;
+}
+.mind-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--mc, #38bdf8); display: inline-block; }
 
-.omni-bar {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 9px 8px 11px; border-radius: 20px;
-  background: rgba(8, 14, 24, 0.88); backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(16, 185, 129, 0.32);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 32px rgba(16, 185, 129, 0.08);
+.photo-preview-bar {
+  display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+  background: var(--surface-strong); border: 1px solid var(--border-hi);
+  border-radius: 12px; padding: 6px 10px; font-size: 12px;
 }
-.omni-bar:focus-within { border-color: #34d399; box-shadow: 0 18px 46px rgba(0,0,0,0.7), 0 0 26px rgba(16,185,129,0.22); }
-.icon-btn {
-  width: 40px; height: 40px; border-radius: 13px; border: 1px solid rgba(148,163,184,0.2);
-  background: rgba(30, 41, 59, 0.65); color: #e2e8f0;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 17px;
-  cursor: pointer; flex-shrink: 0; transition: all 0.16s;
+.photo-preview-bar img { width: 38px; height: 38px; border-radius: 7px; object-fit: cover; }
+
+.omni-dock {
+  background: var(--surface-strong); backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 20px; padding: 8px 10px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex; align-items: flex-end; gap: 8px;
 }
-.icon-btn:hover { border-color: #34d399; color: #fff; background: rgba(16, 185, 129, 0.22); }
-.icon-btn.mic-live {
-  background: rgba(255, 59, 92, 0.32); border-color: #ff3b5c; color: #fff;
-  animation: recPulse 1s infinite;
+.omni-dock:focus-within { border-color: var(--cyan); box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(6, 182, 212, 0.22); }
+.dock-icon-btn {
+  width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+  color: var(--text); font-size: 18px; cursor: pointer;
+  display: grid; place-items: center; transition: all 0.16s;
 }
+.dock-icon-btn:hover { border-color: var(--cyan); background: rgba(6, 182, 212, 0.14); }
+.dock-icon-btn.mic-live { background: var(--red); border-color: var(--red); color: #fff; animation: pulseGlow 1s infinite; }
 .omni-input {
-  flex: 1; min-width: 0; background: transparent; border: none; outline: none;
-  font-size: 14.5px; color: #ffffff; padding: 6px 4px;
+  flex: 1; min-width: 0; border: none; outline: none; resize: none;
+  background: transparent; color: #fff; font-size: 14.5px; line-height: 1.4;
+  min-height: 42px; max-height: 112px; padding: 9px 6px; user-select: text;
 }
-.omni-input::placeholder { color: #64748b; }
+.omni-input::placeholder { color: var(--soft); }
 .launch-btn {
-  height: 40px; padding: 0 18px; border-radius: 13px; border: none;
-  background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-  color: #04120e; font-size: 13.5px; font-weight: 900; letter-spacing: 0.02em;
-  cursor: pointer; flex-shrink: 0; transition: transform 0.14s, filter 0.14s;
-  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+  height: 42px; padding: 0 18px; border-radius: 13px; flex-shrink: 0;
+  border: none; cursor: pointer; font-weight: 800; font-size: 13.5px;
+  background: linear-gradient(135deg, var(--green) 0%, var(--cyan) 100%);
+  color: #04120e; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.34);
+  transition: transform 0.14s, filter 0.14s; white-space: nowrap;
 }
 .launch-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.launch-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.launch-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-.attach-strip {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 5px 12px; border-radius: 12px;
-  background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.38);
-  font-size: 12px; color: #a7f3d0;
-}
-.target-tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
-  background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.45); color: #bae6fd;
-  white-space: nowrap; flex-shrink: 0;
+.dock-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 0 6px; font-size: 11px; color: var(--muted);
 }
 
-/* SLIDE-OVER DOSSIER / DAILY / VAULT DRAWER */
+/* SLIDE-OVER DOSSIER & ACTION DRAWER */
 .drawer-backdrop {
-  position: fixed; inset: 0; z-index: 40;
-  background: rgba(2, 6, 14, 0.58); backdrop-filter: blur(6px);
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(2, 6, 14, 0.55); backdrop-filter: blur(4px);
   display: flex; justify-content: flex-end;
 }
-.drawer-panel {
-  width: min(500px, 100vw); height: 100dvh;
-  background: rgba(7, 13, 24, 0.96);
-  border-left: 1px solid rgba(148, 163, 184, 0.22);
-  display: flex; flex-direction: column;
-  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
+.drawer {
+  width: min(520px, 100vw); height: 100dvh;
+  background: #080e1b; border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: -18px 0 60px rgba(0, 0, 0, 0.72);
+  user-select: text;
 }
 .drawer-head {
-  padding: 16px 18px; border-bottom: 1px solid var(--border);
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(13, 21, 37, 0.96);
 }
-.drawer-head h3 { font-size: 16px; font-weight: 900; letter-spacing: 0.02em; }
 .drawer-body {
-  flex: 1; overflow-y: auto; padding: 16px 18px 28px;
-  display: flex; flex-direction: column; gap: 14px;
+  flex: 1; overflow-y: auto; padding: 14px 16px 28px;
+  display: flex; flex-direction: column; gap: 12px;
 }
-.d-card {
+.card-glass {
   background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
-  border-radius: 14px; padding: 14px;
+  border-radius: 14px; padding: 13px 14px;
 }
-.d-card-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin-bottom: 8px; }
-.action-letter-box {
-  background: rgba(4, 7, 13, 0.86); border: 1px dashed rgba(52, 211, 153, 0.45);
-  border-radius: 11px; padding: 12px; font-size: 13px; line-height: 1.55;
-  color: #e2e8f0; white-space: pre-wrap; max-height: 280px; overflow-y: auto;
+.action-pre {
+  background: rgba(4, 7, 14, 0.85); border: 1px dashed rgba(56, 189, 248, 0.38);
+  border-radius: 10px; padding: 11px 12px; margin-top: 8px;
+  font-size: 13px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5;
 }
-.mind-list-item {
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-left: 3px solid var(--mc, #34d399);
-  border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
-  background: rgba(10, 17, 30, 0.8); cursor: pointer; transition: border-color 0.15s;
+.org-card {
+  background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
+  border-left: 3px solid var(--oc, #38bdf8); border-radius: 12px; padding: 11px 12px;
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
 }
-.mind-list-item:hover { border-color: var(--mc, #34d399); }
+.org-card:hover { background: rgba(23, 35, 59, 0.85); border-color: var(--oc, #38bdf8); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.btn-sm {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-sm:hover { border-color: var(--cyan); color: #fff; }
+.btn-sm.primary { background: linear-gradient(135deg, var(--green), var(--cyan)); color: #04120e; border: none; }
+.btn-sm.danger { background: rgba(255, 59, 92, 0.18); border-color: rgba(255, 59, 92, 0.5); color: #fda4af; }
 
-/* LOADING PULSE BAR */
-.scan-status {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 16px; border-radius: 999px;
-  background: rgba(6, 11, 20, 0.88); backdrop-filter: blur(16px);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
-  font-size: 13px; font-weight: 700; color: #bae6fd;
+/* MODAL (DAILY CASE, SAFE, 1-ON-1 ORGANISM, SWARM DIAGNOSTICS) */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(2, 6, 14, 0.68); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
 }
-.spin-mini {
-  width: 16px; height: 16px; border-radius: 50%;
-  border: 2.5px solid rgba(56, 189, 248, 0.25); border-top-color: #38bdf8;
-  animation: spin 0.75s linear infinite; flex-shrink: 0;
+.modal-box {
+  width: min(560px, 100%); max-height: 86dvh; overflow-y: auto;
+  background: #0b1222; border: 1px solid var(--border-hi); border-radius: 18px;
+  padding: 18px; box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78); user-select: text;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* TOAST */
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+}
 .toast {
-  position: fixed; top: 64px; right: 16px; z-index: 60;
-  background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(52, 211, 153, 0.5);
-  color: #ecfdf5; padding: 10px 15px; border-radius: 12px;
-  font-size: 13px; font-weight: 700; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
+  position: fixed; top: 66px; right: 14px; z-index: 95;
+  background: rgba(11, 18, 34, 0.96); border: 1px solid var(--green);
+  color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
-/* MOBILE TWEAKS */
-@media (max-width: 680px) {
-  .brand-sub { display: none; }
-  .hud-btn span.lbl { display: none; }
-  .org-dock { bottom: 112px; }
-  .stage-overlay { top: 58px; }
-  .spk-spoken { font-size: 14px; }
-  .launch-btn { padding: 0 13px; font-size: 12.5px; }
+/* REELS 9:16 RECORDER OVERLAY */
+.reels-badge {
+  position: fixed; top: 64px; left: 14px; z-index: 80;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 99px;
+  background: rgba(255, 59, 92, 0.9); color: #fff; font-size: 12px; font-weight: 800;
+  box-shadow: 0 0 24px rgba(255, 59, 92, 0.6);
+}
+
+@keyframes pulseGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 720px) {
+  .topbar { top: 6px; left: 6px; right: 6px; }
+  .topbar-group { padding: 4px 7px; gap: 4px; }
+  .brand-name { font-size: 13px; }
+  .pill-btn { height: 28px; padding: 0 8px; font-size: 11px; }
+  .live-stage { top: 56px; }
+  .hero-intro { padding: 11px 13px; }
+  .spk-text { font-size: 13.5px; }
+  .omni-dock { padding: 6px 7px; gap: 6px; border-radius: 16px; }
+  .dock-icon-btn { width: 38px; height: 38px; font-size: 16px; }
+  .launch-btn { height: 38px; padding: 0 13px; font-size: 12.5px; }
 }
 </style>
 </head>
 <body>
 
-<!-- LIVING 3D / 2D ARENA CANVAS -->
-<div id="arenaHost" aria-label="VERITAS 12 Living 3D Assembly"></div>
+<!-- FULLSCREEN LIVING 12-ORGANISM ARENA -->
+<div id="arenaWrap">
+  <canvas id="arena3d"></canvas>
+  <canvas id="arena2d" class="hidden"></canvas>
+  <div id="arenaLabels"></div>
+</div>
 
-<!-- TOP HUD -->
-<header class="topbar ui-chrome ui-chrome-soft">
-  <div class="brand-pill" onclick="resetToIdle()">
-    <span class="brand-orb"></span>
-    <span class="brand-name">VERITAS <span>12</span></span>
-    <span class="brand-sub">Живая Ассамблея Разумов</span>
+<!-- TOP GLASS NAVIGATION -->
+<header class="topbar chrome-ui chrome-fade">
+  <div class="topbar-group">
+    <button type="button" class="brand-btn" onclick="resetArenaHome()">
+      <span class="brand-gem">V</span>
+      <span class="brand-name">VERITAS <span>12</span></span>
+    </button>
+    <button type="button" id="btnSwarmStatus" class="pill-btn" onclick="openSwarmDiagModal()" title="Проверить все 12 моделей">
+      <span id="swarmDot" class="status-dot"></span>
+      <span id="swarmStatusTxt">12 моделей</span>
+    </button>
   </div>
-  <div class="top-actions">
-    <button type="button" id="btnDaily" class="hud-btn" onclick="openDailyDrawer()">🔥 <span class="lbl">Дело дня</span></button>
-    <button type="button" id="btnVault" class="hud-btn" onclick="openVaultDrawer()">🗂️ <span class="lbl">Сейф</span></button>
-    <button type="button" id="btnAudioMode" class="hud-btn active" onclick="cycleAudioMode()">🔊 <span class="lbl" id="audioModeLbl">Эфир 5</span></button>
-    <button type="button" id="btnReelsRec" class="hud-btn" onclick="toggleReelsRecording()" title="Записать вертикальное видео Reels 9:16">🎬 <span class="lbl">Reels</span></button>
-    <button type="button" id="btnSwarmHealth" class="hud-btn" onclick="openSwarmHealthDrawer()" title="Статус 12 моделей">⚡ <span class="lbl">12 ИИ</span></button>
-    <select id="langSelect" class="lang-sel" onchange="setUiLang(this.value)" aria-label="Language">
+
+  <div class="topbar-group">
+    <button type="button" class="pill-btn" onclick="openDailyCaseModal()" id="btnDailyTop">📅 Дело дня</button>
+    <button type="button" class="pill-btn" onclick="openSafeModal()" id="btnSafeTop">📁 Сейф</button>
+    <button type="button" class="pill-btn active" onclick="toggleVoiceAuto()" id="btnVoiceToggle">🔊 12 голосов</button>
+    <button type="button" class="pill-btn" onclick="toggleRenderEngine()" id="btnEngineToggle" title="Переключить 3D / 2D">3D</button>
+    <select id="langSelect" class="lang-sel" onchange="setLanguage(this.value)" aria-label="Language">
       <option value="ru">RU</option>
-      <option value="uk">UK</option>
       <option value="de">DE</option>
+      <option value="uk">UK</option>
       <option value="en">EN</option>
     </select>
   </div>
 </header>
 
-<!-- HERO IDLE TITLE -->
-<section id="heroHint" class="hero-hint">
-  <h1>Спор <span>12 живых ИИ-организмов</span></h1>
-  <p>Загрузите фото письма, счёт, ссылку или задайте вопрос голосом — 12 независимых моделей разберут правду за 10 секунд</p>
-</section>
+<div id="reelsRecBadge" class="reels-badge hidden">
+  <span>● REC Reels 9:16</span>
+  <button type="button" class="pill-btn" style="height:22px;padding:0 8px;background:#050811;color:#fff;border:none;" onclick="stopReelsRecording()">Стоп</button>
+</div>
 
-<!-- LIVE STAGE OVERLAY (TELEMETRY / VERDICT / SPEAKING ORGANISM SUBTITLES) -->
-<section class="stage-overlay">
-  <div id="scanStatusPill" class="scan-status hidden">
-    <span class="spin-mini"></span>
-    <span id="scanStatusText">Пробуждение 12 организмов...</span>
-    <span id="scanTimer" style="font-family:monospace;color:#fef08a;">0.0s</span>
+<!-- CENTER STAGE: HERO OR LIVE DEBATE SUBTITLES -->
+<section class="live-stage">
+  <div id="heroIntro" class="hero-intro">
+    <h1 id="heroTitle">12 живых ИИ-разумов спорят за вашу правду</h1>
+    <p id="heroSub">Сфоткайте письмо или счёт, вставьте ссылку на объявление или скажите голосом — 12 разных моделей разберут подвохи за 10 секунд.</p>
+    <div class="quick-chips" id="quickChips">
+      <button type="button" class="qchip" onclick="fillDemoCase(0)">📄 Счёт автосервиса 1 180 € вместо 450 €</button>
+      <button type="button" class="qchip" onclick="fillDemoCase(1)">⚠️ Письмо Inkasso / штраф за парковку</button>
+      <button type="button" class="qchip" onclick="fillDemoCase(2)">🛒 Подозрительный iPhone на Kleinanzeigen</button>
+    </div>
   </div>
 
   <div id="verdictBar" class="verdict-pill-bar hidden">
-    <span id="verdictStamp" class="v-stamp YELLOW">VERDICT</span>
-    <span id="verdictHeadline">—</span>
-    <span id="verdictTally" style="font-size:11.5px;color:#cbd5e1;"></span>
-    <button type="button" class="mini-btn primary" onclick="openDossierDrawer()">📋 Досье и ответ</button>
-    <button type="button" class="mini-btn" onclick="generateViralPngCard()">🖼️ Карточка PNG</button>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1;">
+      <span id="verdictStamp" class="v-stamp v-YELLOW">VERITAS 12</span>
+      <strong id="verdictHeadline" style="font-size:13.5px;color:#fff;">—</strong>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <span id="verdictTally" style="font-size:11.5px;font-weight:800;color:var(--muted);">—</span>
+      <button type="button" class="pill-btn active" onclick="openDossierDrawer()">📋 Досье и ответ</button>
+      <button type="button" class="pill-btn" onclick="downloadViralPngCard()">🖼️ PNG-карточка</button>
+      <button type="button" class="pill-btn" id="btnReelsRec" onclick="startReelsRecording()">🎬 Reels 9:16</button>
+    </div>
   </div>
 
-  <div id="speakerCard" class="speaker-card hidden">
+  <div id="subtitleCard" class="subtitle-card hidden">
     <div class="spk-head">
-      <div class="spk-id">
-        <span id="spkDot" class="spk-dot"></span>
-        <span id="spkName" class="spk-name">—</span>
-        <span id="spkSpecies" class="spk-species"></span>
+      <div class="spk-who">
+        <span id="spkDot" style="width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);"></span>
+        <span id="spkName">Ассамблея VERITAS 12</span>
+        <span id="spkVoteBadge" class="ovote ovote-CAUTION hidden">CAUTION</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span id="spkModel" class="spk-model"></span>
-        <span id="spkVote" class="spk-vote CAUTION">CAUTION</span>
-      </div>
+      <span id="spkModelTag" class="spk-badge">12-Model Swarm</span>
     </div>
-    <div id="spkSpoken" class="spk-spoken"></div>
-    <div id="spkArg" class="spk-arg"></div>
-    <div class="spk-controls">
+    <div id="spkText" class="spk-text">Пробуждаем 12 организмов...</div>
+    <div id="scanProgressWrap" class="hidden">
+      <div class="scan-bar-track"><div id="scanBarFill" class="scan-bar-fill"></div></div>
+    </div>
+    <div id="debateControls" class="spk-controls hidden">
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="mini-btn" onclick="playDebateFromStart(false)">▶ Острый спор (5)</button>
-        <button type="button" class="mini-btn" onclick="playDebateFromStart(true)">🔊 Все 12 по кругу</button>
-        <button type="button" id="btnStopVoice" class="mini-btn" onclick="stopAllSpeech()">⏹ Пауза</button>
+        <button type="button" class="pill-btn" id="btnPlayPause" onclick="toggleDebatePlayback()">⏸ Пауза</button>
+        <button type="button" class="pill-btn" onclick="nextDebateSpeaker()">⏭ Следующий</button>
+        <button type="button" class="pill-btn" id="btnAll12Mode" onclick="playAll12Organisms()">🌀 Все 12 по кругу</button>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="mini-btn" onclick="lockDirectOrganismTarget()">🎯 Спросить лично</button>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="pill-btn" onclick="openOrganismChat(STATE.speakingOrgId || 'prosecutor')">💬 Спросить лично</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 LIVING ORGANISMS DOCK -->
-<div id="orgDock" class="org-dock ui-chrome ui-chrome-soft"></div>
+<!-- BOTTOM COMMAND DOCK -->
+<div class="dock-wrap chrome-ui">
+  <div id="mindsStrip" class="minds-strip"></div>
 
-<!-- OMNI-DROP FLOATING COMMAND BAR -->
-<section class="omni-wrap ui-chrome">
-  <div id="quickExamples" class="quick-examples ui-chrome-soft">
-    <button type="button" class="q-pill" onclick="runQuickDemo('workshop')">🚗 Счёт СТО 1 180€ вместо 450€</button>
-    <button type="button" class="q-pill" onclick="runQuickDemo('inkasso')">📩 Письмо Inkasso / штраф</button>
-    <button type="button" class="q-pill" onclick="runQuickDemo('kleinanzeigen')">📱 Подозрительный iPhone на Kleinanzeigen</button>
-    <button type="button" class="q-pill" onclick="runQuickDemo('landlord')">🏠 Повышение аренды / Nebenkosten</button>
+  <div id="photoPreviewBar" class="photo-preview-bar hidden">
+    <img id="photoPreviewImg" src="" alt="Doc">
+    <div>
+      <div style="font-weight:800;color:#fff;">Фото документа прикреплено</div>
+      <div style="font-size:11px;color:var(--muted);">Vision OCR + PII-щит обработают его автоматически</div>
+    </div>
+    <button type="button" class="pill-btn" onclick="clearAttachedPhoto()">✕</button>
   </div>
 
-  <div id="attachStrip" class="attach-strip hidden">
-    <span id="attachLabel">📷 Фото готово к Vision OCR (PII-щит активен)</span>
-    <button type="button" class="mini-btn" onclick="clearAttachment()">✕ Убрать</button>
+  <div class="omni-dock">
+    <button type="button" id="btnMic" class="dock-icon-btn" onclick="toggleMicInput()" title="Голосовой ввод">🎙️</button>
+    <button type="button" class="dock-icon-btn" onclick="document.getElementById('filePhotoInput').click()" title="Фото письма, счёта или скриншот">📷</button>
+    <input type="file" id="filePhotoInput" accept="image/*" class="hidden" onchange="onPhotoSelected(event)">
+    <textarea id="omniInput" class="omni-input" rows="1" placeholder="Опишите ситуацию, вставьте ссылку или сфоткайте письмо... (или скажите голосом)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();launchCouncil12();}"></textarea>
+    <button type="button" id="btnLaunch" class="launch-btn" onclick="launchCouncil12()">⚡ Созвать 12</button>
   </div>
 
-  <div id="piiBadgeStrip" class="attach-strip hidden" style="background:rgba(6,182,212,0.14);border-color:rgba(6,182,212,0.42);color:#bae6fd;">
-    <span id="piiBadgeText">🛡️ Локальный PII-щит скрыл личные данные до отправки</span>
+  <div class="dock-meta chrome-fade">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button type="button" id="btnPiiShield" class="pill-btn active" style="height:22px;padding:0 8px;font-size:10.5px;" onclick="togglePiiShield()">🛡️ PII-Щит: ВКЛ</button>
+      <span id="piiStatsNote">IBAN, телефоны и email маскируются в браузере</span>
+    </div>
+    <div>Клик по любому из 12 организмов — личный допрос голосом</div>
   </div>
+</div>
 
-  <div class="omni-bar">
-    <button type="button" id="btnMic" class="icon-btn" onclick="toggleVoiceInput()" title="Голосовой ввод">🎙️</button>
-    <button type="button" class="icon-btn" onclick="document.getElementById('photoInput').click()" title="Фото письма, чека или скриншота">📷</button>
-    <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelected(event)">
-    <span id="directTargetBadge" class="target-tag hidden">
-      <span id="directTargetName"></span>
-      <button type="button" style="background:none;border:none;cursor:pointer;font-weight:900;" onclick="clearDirectTarget()">✕</button>
-    </span>
-    <input type="text" id="omniInput" class="omni-input" placeholder="Вставьте текст, ссылку, вопрос или сфоткайте документ..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitOmni();}">
-    <button type="button" id="btnLaunch" class="launch-btn" onclick="submitOmni()">Залп 12 ИИ</button>
-  </div>
-</section>
-
-<!-- UNIVERSAL SLIDE-OVER DRAWER (DOSSIER / DAILY / VAULT / 12-AI HEALTH) -->
-<div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this) closeDrawer()">
-  <aside class="drawer-panel">
+<!-- FULL DOSSIER SLIDE-OVER DRAWER -->
+<div id="dossierBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this) closeDossierDrawer()">
+  <aside class="drawer">
     <div class="drawer-head">
-      <h3 id="drawerTitle">VERITAS 12</h3>
-      <button type="button" class="mini-btn" onclick="closeDrawer()">✕ Закрыть</button>
+      <div>
+        <div style="font-size:15px;font-weight:900;color:#fff;">📋 Досье Ассамблеи VERITAS 12</div>
+        <div id="dossierSub" style="font-size:11.5px;color:var(--muted);">—</div>
+      </div>
+      <button type="button" class="pill-btn" onclick="closeDossierDrawer()">✕ Закрыть</button>
     </div>
-    <div id="drawerBody" class="drawer-body"></div>
+    <div id="dossierBody" class="drawer-body"></div>
   </aside>
+</div>
+
+<!-- UNIVERSAL MODAL -->
+<div id="modalBg" class="modal-bg hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle" style="font-size:16px;font-weight:900;color:#fff;">VERITAS 12</h3>
+      <button type="button" class="pill-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
 </div>
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-// ============================================================================
-// VERITAS 12 — LIVING ASSEMBLY OF 12 MINDS (FRONTEND v1.0.0)
-// Connected seamlessly to existing Google Apps Script Hot-Reload + GitHub Pages
-// ============================================================================
+// =========================================================================
+// VERITAS 12 — CORE CONFIG, 12 LIVING ORGANISMS & VOICE PASSPORTS
+// =========================================================================
 const GAS_URL = "https://script.google.com/macros/s/AKfycbx_-Bd82Pk93cpQF5dWDbYPcqOA426yVGyeX9yTcBetggCh8Q0r934n37vJtCZXA48/exec";
-const SITE_URL = "https://tretyak1976.github.io/B2B/";
+const APP_VERSION = "1.0.0-VERITAS12";
 
-const ROSTER_12 = [
-  { id: "prosecutor",   num: 1,  provider: "groq",        species: "Crimson Hydra",         color: "#ff3b5c", shape: "hydra",    pitch: 0.78, rate: 1.10, freq: 196, wave: "sawtooth", pan: -0.85, names: { ru:"Прокурор", uk:"Прокурор", de:"Staatsanwalt", en:"Prosecutor" }, aliases: ["прокурор","prosecutor","staatsanwalt"] },
-  { id: "lawyer",       num: 2,  provider: "gemini",      species: "Crystal Medusa",        color: "#3b82f6", shape: "medusa",   pitch: 0.90, rate: 0.98, freq: 261, wave: "sine",     pan: -0.68, names: { ru:"Юрист-Щит", uk:"Юрист-Щит", de:"Rechts-Schild", en:"Legal Shield" }, aliases: ["юрист","lawyer","recht"] },
-  { id: "financier",    num: 3,  provider: "mistral",     species: "Golden Nautilus",       color: "#f59e0b", shape: "nautilus", pitch: 0.85, rate: 1.05, freq: 293, wave: "triangle", pan: -0.50, names: { ru:"Финансист", uk:"Фінансист", de:"Finanzprüfer", en:"Financier" }, aliases: ["финансист","фінансист","financier","finanz"] },
-  { id: "detective",    num: 4,  provider: "nvidia",      species: "Cyan Ocular",           color: "#06b6d4", shape: "ocular",   pitch: 0.96, rate: 1.08, freq: 329, wave: "sine",     pan: -0.32, names: { ru:"Детектив OSINT", uk:"Детектив OSINT", de:"OSINT-Detektiv", en:"OSINT Detective" }, aliases: ["детектив","detective","osint"] },
-  { id: "negotiator",   num: 5,  provider: "openrouter",  species: "Emerald Ray",           color: "#10b981", shape: "ray",      pitch: 1.02, rate: 1.00, freq: 349, wave: "sine",     pan: -0.14, names: { ru:"Переговорщик", uk:"Перемовник", de:"Verhandler", en:"Negotiator" }, aliases: ["переговорщик","перемовник","negotiator"] },
-  { id: "psychologist", num: 6,  provider: "github",      species: "Violet Synapse",        color: "#a855f7", shape: "synapse",  pitch: 1.14, rate: 0.94, freq: 392, wave: "sine",     pan:  0.08, names: { ru:"Психолог", uk:"Психолог", de:"Psychologe", en:"Psychologist" }, aliases: ["психолог","psychologist","psychologe"] },
-  { id: "engineer",     num: 7,  provider: "cloudflare",  species: "Steel Gyro-Cortex",     color: "#94a3b8", shape: "gyro",     pitch: 0.82, rate: 1.09, freq: 220, wave: "triangle", pan:  0.26, names: { ru:"Инженер-Скептик", uk:"Інженер-Скептик", de:"Ingenieur", en:"Chief Engineer" }, aliases: ["инженер","інженер","engineer","ingenieur"] },
-  { id: "scout",        num: 8,  provider: "sambanova",   species: "Lime Spore Swarm",      color: "#84cc16", shape: "swarm",    pitch: 1.10, rate: 1.12, freq: 440, wave: "sine",     pan:  0.44, names: { ru:"Скаут Рынка", uk:"Скаут Ринку", de:"Markt-Scout", en:"Market Scout" }, aliases: ["скаут","scout","рынок"] },
-  { id: "strategist",   num: 9,  provider: "zai",         species: "Indigo Comet",          color: "#6366f1", shape: "comet",    pitch: 0.88, rate: 0.93, freq: 246, wave: "triangle", pan:  0.62, names: { ru:"Стратег Будущего", uk:"Стратег Майбутнього", de:"Zukunfts-Stratege", en:"Future Strategist" }, aliases: ["стратег","strategist"] },
-  { id: "advocate",     num: 10, provider: "siliconflow", species: "Amber Symbiont",        color: "#fb923c", shape: "symbiont", pitch: 1.06, rate: 1.02, freq: 311, wave: "triangle", pan:  0.78, names: { ru:"Адвокат Оппонента", uk:"Адвокат Опонента", de:"Gegen-Anwalt", en:"Devil's Advocate" }, aliases: ["адвокат","advocate","оппонент"] },
-  { id: "everyman",     num: 11, provider: "modelscope",  species: "Pearl Cocoon",          color: "#f8fafc", shape: "cocoon",   pitch: 1.16, rate: 1.02, freq: 370, wave: "sine",     pan:  0.90, names: { ru:"Простой Человек", uk:"Проста Людина", de:"Klartext-Stimme", en:"Common Sense" }, aliases: ["человек","простой","common"] },
-  { id: "arbiter",      num: 12, provider: "ovh",         species: "White-Gold Core Prism", color: "#fef08a", shape: "prism",    pitch: 0.80, rate: 0.95, freq: 523, wave: "sine",     pan:  0.00, names: { ru:"Арбитр-Сердце", uk:"Арбітр-Серце", de:"Herz-Arbiter", en:"Core Arbiter" }, aliases: ["арбитр","арбітр","arbiter","сердце"] }
+const ORGANISMS_META = [
+  { id: "prosecutor", num: 1, provider: "groq", color: "#ff3b5c", shape: "hydra", pitch: 0.78, rate: 1.12, freq: 196, wave: "sawtooth", pan: -0.75, name: { ru: "Прокурор", uk: "Прокурор", de: "Staatsanwalt", en: "Prosecutor" }, bio: "Багровая Гидра" },
+  { id: "lawyer", num: 2, provider: "gemini", color: "#3b82f6", shape: "medusa", pitch: 0.90, rate: 0.98, freq: 293.6, wave: "sine", pan: -0.55, name: { ru: "Юрист-Щит", uk: "Юрист-Щит", de: "Rechts-Schild", en: "Legal Shield" }, bio: "Кристальная Медуза" },
+  { id: "financier", num: 3, provider: "mistral", color: "#f59e0b", shape: "nautilus", pitch: 0.85, rate: 1.05, freq: 329.6, wave: "triangle", pan: -0.35, name: { ru: "Финансист", uk: "Фінансист", de: "Finanzprüfer", en: "Financier" }, bio: "Золотой Наутилус" },
+  { id: "detective", num: 4, provider: "nvidia", color: "#06b6d4", shape: "ocular", pitch: 0.96, rate: 1.08, freq: 440, wave: "sine", pan: -0.15, name: { ru: "Детектив OSINT", uk: "Детектив OSINT", de: "OSINT-Detektiv", en: "OSINT Detective" }, bio: "Бирюзовый Окуляр" },
+  { id: "negotiator", num: 5, provider: "openrouter", color: "#10b981", shape: "ray", pitch: 1.02, rate: 1.00, freq: 392, wave: "triangle", pan: 0.15, name: { ru: "Переговорщик", uk: "Перемовник", de: "Verhandler", en: "Negotiator" }, bio: "Изумрудный Скат" },
+  { id: "psychologist", num: 6, provider: "github", color: "#a855f7", shape: "synapse", pitch: 1.14, rate: 0.94, freq: 523.2, wave: "sine", pan: 0.35, name: { ru: "Психолог", uk: "Психолог", de: "Psychologe", en: "Psychologist" }, bio: "Нейрон-Осьминог" },
+  { id: "engineer", num: 7, provider: "cloudflare", color: "#94a3b8", shape: "gyro", pitch: 0.82, rate: 1.10, freq: 246.9, wave: "square", pan: 0.55, name: { ru: "Инженер-Скептик", uk: "Інженер-Скептик", de: "Ingenieur", en: "Chief Engineer" }, bio: "Гиро-Кортекс" },
+  { id: "scout", num: 8, provider: "sambanova", color: "#84cc16", shape: "swarm", pitch: 1.10, rate: 1.12, freq: 587.3, wave: "triangle", pan: 0.75, name: { ru: "Скаут Рынка", uk: "Скаут Ринку", de: "Markt-Scout", en: "Market Scout" }, bio: "Рой Спор" },
+  { id: "strategist", num: 9, provider: "zai", color: "#6366f1", shape: "comet", pitch: 0.88, rate: 0.93, freq: 261.6, wave: "sine", pan: -0.45, name: { ru: "Стратег Будущего", uk: "Стратег Майбутнього", de: "Zukunfts-Stratege", en: "Future Strategist" }, bio: "Индиго-Комета" },
+  { id: "advocate", num: 10, provider: "siliconflow", color: "#fb923c", shape: "symbiont", pitch: 1.06, rate: 1.03, freq: 349.2, wave: "triangle", pan: 0.45, name: { ru: "Адвокат Оппонента", uk: "Адвокат Опонента", de: "Gegen-Anwalt", en: "Devil's Advocate" }, bio: "Двойной Симбионт" },
+  { id: "everyman", num: 11, provider: "modelscope", color: "#f8fafc", shape: "cocoon", pitch: 1.16, rate: 1.02, freq: 493.8, wave: "sine", pan: 0.0, name: { ru: "Простой Человек", uk: "Проста Людина", de: "Klartext-Stimme", en: "Common Sense" }, bio: "Жемчужный Кокон" },
+  { id: "arbiter", num: 12, provider: "ovh", color: "#fef08a", shape: "prism", pitch: 0.80, rate: 0.96, freq: 220, wave: "sine", pan: 0.0, name: { ru: "Арбитр-Сердце", uk: "Арбітр-Серце", de: "Herz-Arbiter", en: "Core Arbiter" }, bio: "Живая Призма" }
 ];
 
-const APP = {
+const DEMO_CASES = [
+  "Автосервис в Германии устно оценил ремонт сцепления в 450 €, а при выдаче машины выставил счёт на 1 180 € без моего письменного согласия на допработы и отказывается отдавать ключи. Что мне сказать мастеру и какое официальное письмо написать?",
+  "Пришло письмо от Inkasso с требованием оплатить 194 € за якобы неоплаченную парковку у супермаркета 3 месяца назад (срок оплаты 7 дней, угрожают судом и SCHUFA). Никакого талона под дворником не было. Это развод или реально? Напиши Widerspruch на немецком.",
+  "Продавец на Kleinanzeigen продаёт почти новый iPhone 15 Pro за 480 € (рынок 780 €), пишет что сейчас в командировке, просит перевести оплату через PayPal Freunde und Familie и обещает отправить DHL завтра с треком. Какие здесь риски?"
+];
+
+const UI_TEXT = {
+  ru: {
+    heroTitle: "12 живых ИИ-разумов спорят за вашу правду",
+    heroSub: "Сфоткайте письмо или счёт, вставьте ссылку на объявление или скажите голосом — 12 разных моделей разберут подвохи за 10 секунд.",
+    launch: "⚡ Созвать 12",
+    daily: "📅 Дело дня",
+    safe: "📁 Сейф",
+    voiceOn: "🔊 12 голосов",
+    voiceOff: "🔇 Без звука",
+    ph: "Опишите ситуацию, вставьте ссылку или сфоткайте письмо... (или скажите голосом)",
+    langCode: "ru-RU"
+  },
+  de: {
+    heroTitle: "12 lebende KI-Geister prüfen Ihre Wahrheit",
+    heroSub: "Brief oder Rechnung fotografieren, Link einfügen oder sprechen — 12 verschiedene Modelle decken Fallen in 10 Sekunden auf.",
+    launch: "⚡ 12 rufen",
+    daily: "📅 Fall des Tages",
+    safe: "📁 Tresor",
+    voiceOn: "🔊 12 Stimmen",
+    voiceOff: "🔇 Stumm",
+    ph: "Fall beschreiben, Link einfügen oder Brief fotografieren...",
+    langCode: "de-DE"
+  },
+  uk: {
+    heroTitle: "12 живих ШІ-розумів сперечаються за вашу правду",
+    heroSub: "Сфотографуйте лист або рахунок, вставте посилання чи скажіть голосом — 12 різних моделей розберуть пастки за 10 секунд.",
+    launch: "⚡ Скликати 12",
+    daily: "📅 Справа дня",
+    safe: "📁 Сейф",
+    voiceOn: "🔊 12 голосів",
+    voiceOff: "🔇 Без звуку",
+    ph: "Опишіть ситуацію, вставте посилання або сфотографуйте лист...",
+    langCode: "uk-UA"
+  },
+  en: {
+    heroTitle: "12 Living AI Minds Debate Your Case",
+    heroSub: "Snap a letter or bill, paste a listing URL, or speak aloud — 12 distinct models expose hidden traps in 10 seconds.",
+    launch: "⚡ Summon 12",
+    daily: "📅 Daily Case",
+    safe: "📁 Vault",
+    voiceOn: "🔊 12 Voices",
+    voiceOff: "🔇 Muted",
+    ph: "Describe your situation, paste a URL, or snap a document photo...",
+    langCode: "en-US"
+  }
+};
+
+const STATE = {
   lang: localStorage.getItem("v12_lang") || "ru",
-  audioMode: "spotlight", // spotlight | all12 | mute
-  busy: false,
-  photoBase64: "",
-  photoName: "",
-  piiMap: {},
-  piiCount: 0,
-  directTargetId: "",
-  currentCase: null,
-  activeSpeakerId: "",
-  speakingEnergy: 0,
-  debateQueue: [],
-  debateRunning: false,
+  piiEnabled: true,
+  piiVault: {},
+  voiceEnabled: true,
+  use3D: true,
+  scanning: false,
   pollTimer: null,
-  scanTimerId: null,
-  scanStartMs: 0,
-  dailyCache: null,
-  voiceRec: null,
+  attachedPhotoB64: "",
+  currentCase: null,
+  debateQueue: [],
+  debateIdx: -1,
+  debatePaused: false,
+  speakingOrgId: null,
+  speechPulse: 0,
   micActive: false,
+  recognition: null,
+  audioCtx: null,
+  voices: [],
+  dailyCache: null,
+  reelsRecording: false,
   reelsRecorder: null,
   reelsChunks: [],
-  reelsActive: false,
-  reelsRaf: null
+  reelsTimer: null
 };
 
 function esc(s) {
   return String(s === null || s === undefined ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function getOrgName(meta) {
+  return (meta.name && (meta.name[STATE.lang] || meta.name.ru)) || meta.id;
 }
 
 function showToast(msg) {
@@ -557,806 +660,812 @@ function showToast(msg) {
   el._t = setTimeout(function() { el.classList.add("hidden"); }, 3200);
 }
 
-function copyText(txt) {
-  if (!txt) return;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(function() { showToast("✓ Скопировано в буфер"); }).catch(function() { showToast("✓ Готово"); });
-  } else {
-    const ta = document.createElement("textarea");
-    ta.value = txt; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); showToast("✓ Скопировано"); } catch (e) {}
-    document.body.removeChild(ta);
-  }
+// =========================================================================
+// 1. CINEMA AUTO-HIDE (4s IDLE)
+// =========================================================================
+let _idleTimer = null;
+function wakeChrome() {
+  document.body.classList.remove("chrome-idle");
+  clearTimeout(_idleTimer);
+  _idleTimer = setTimeout(function() {
+    const activeEl = document.activeElement;
+    const typing = activeEl && (activeEl.tagName === "TEXTAREA" || activeEl.tagName === "INPUT");
+    const drawerOpen = !document.getElementById("dossierBackdrop").classList.contains("hidden");
+    const modalOpen = !document.getElementById("modalBg").classList.contains("hidden");
+    if (!typing && !drawerOpen && !modalOpen && !STATE.scanning) {
+      document.body.classList.add("chrome-idle");
+    }
+  }, 4200);
 }
-
-function getOrgName(org) {
-  return (org.names && org.names[APP.lang]) || (org.names && org.names.ru) || org.id;
-}
-
-function getLangBcp47() {
-  return { ru: "ru-RU", uk: "uk-UA", de: "de-DE", en: "en-US" }[APP.lang] || "ru-RU";
-}
-
-function setUiLang(code) {
-  APP.lang = code;
-  localStorage.setItem("v12_lang", code);
-  document.documentElement.lang = code;
-  renderOrgDock();
-}
-
-// ============================================================================
-// 1. CINEMA AUTO-HIDE IDLE DETECTOR (4.5s)
-// ============================================================================
-let cinemaIdleTimer = null;
-function bumpCinemaActivity() {
-  document.body.classList.remove("cinema-idle");
-  clearTimeout(cinemaIdleTimer);
-  if (APP.currentCase || APP.debateRunning) {
-    cinemaIdleTimer = setTimeout(function() {
-      const inp = document.getElementById("omniInput");
-      const dr = document.getElementById("drawerBackdrop");
-      if (document.activeElement !== inp && dr.classList.contains("hidden")) {
-        document.body.classList.add("cinema-idle");
-      }
-    }, 4500);
-  }
-}
-["pointermove", "pointerdown", "keydown", "touchstart"].forEach(function(ev) {
-  window.addEventListener(ev, bumpCinemaActivity, { passive: true });
+["mousemove", "mousedown", "touchstart", "keydown"].forEach(function(ev) {
+  window.addEventListener(ev, wakeChrome, { passive: true });
 });
 
-// ============================================================================
-// 2. CLIENT-SIDE PII SHIELD (ZERO PERSONAL DATA LEAKS BEFORE NETWORK)
-// ============================================================================
-function maskPiiLocally(rawText) {
-  const map = {};
+// =========================================================================
+// 2. CLIENT-SIDE PII SHIELD (LOCAL MASK & RESTORE)
+// =========================================================================
+function togglePiiShield() {
+  STATE.piiEnabled = !STATE.piiEnabled;
+  const b = document.getElementById("btnPiiShield");
+  b.classList.toggle("active", STATE.piiEnabled);
+  b.textContent = STATE.piiEnabled ? "🛡️ PII-Щит: ВКЛ" : "🛡️ PII-Щит: ВЫКЛ";
+}
+
+function maskPiiLocal(text) {
+  STATE.piiVault = {};
+  if (!STATE.piiEnabled) return { masked: text, count: 0 };
+  let out = String(text || "");
   let count = 0;
-  let txt = String(rawText || "");
   const rules = [
-    { label: "IBAN", re: /\b[A-Z]{2}\d{2}[\s-]?[A-Z0-9]{4}(?:[\s-]?[A-Z0-9]{4}){2,5}(?:[\s-]?[A-Z0-9]{1,4})?\b/g },
-    { label: "CARD", re: /\b(?:\d{4}[\s-]?){3}\d{4}\b/g },
-    { label: "EMAIL", re: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi },
-    { label: "PHONE", re: /(?:\+\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)?\d{3,4}[\s.-]?\d{3,5}\b/g }
+    { re: /\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}\b/gi, tag: "IBAN" },
+    { re: /\b(?:\d[ -]?){13,19}\b/g, tag: "CARD" },
+    { re: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, tag: "EMAIL" },
+    { re: /(?:\+|00)\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{2,5}/g, tag: "PHONE" }
   ];
   rules.forEach(function(r) {
-    txt = txt.replace(r.re, function(match) {
-      // Avoid masking short years or plain prices like "1 180" or "2026"
-      const digits = match.replace(/\D/g, "");
-      if (r.label === "PHONE" && digits.length < 9) return match;
-      count++;
-      const token = "[" + r.label + "_" + count + "]";
-      map[token] = match;
+    let idx = 0;
+    out = out.replace(r.re, function(match) {
+      idx++; count++;
+      const token = "[" + r.tag + "_" + idx + "]";
+      STATE.piiVault[token] = match;
       return token;
     });
   });
-  APP.piiMap = map;
-  APP.piiCount = count;
-  const strip = document.getElementById("piiBadgeStrip");
-  const tEl = document.getElementById("piiBadgeText");
-  if (count > 0) {
-    tEl.textContent = "🛡️ PII-Щит скрыл " + count + " фрагмент(а) личных данных в браузере до отправки";
-    strip.classList.remove("hidden");
-  } else {
-    strip.classList.add("hidden");
-  }
-  return txt;
+  return { masked: out, count: count };
 }
 
-function unmaskPiiLocally(text) {
+function restorePiiLocal(text) {
   let out = String(text || "");
-  Object.keys(APP.piiMap || {}).forEach(function(tok) {
-    out = out.split(tok).join(APP.piiMap[tok]);
+  Object.keys(STATE.piiVault).forEach(function(tok) {
+    out = out.split(tok).join(STATE.piiVault[tok]);
   });
   return out;
 }
 
-// ============================================================================
-// 3. 12-VOICE SPATIAL ACOUSTIC ENGINE (WEB AUDIO BIO-CHIME + 12 TTS PROFILES)
-// ============================================================================
-let audioCtx = null;
-function ensureAudioCtx() {
-  if (!audioCtx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audioCtx = new AC();
-  }
-  if (audioCtx && audioCtx.state === "suspended") {
-    try { audioCtx.resume(); } catch (e) {}
-  }
-  return audioCtx;
+// =========================================================================
+// 3. ACOUSTIC ENGINE: 12 DISTINCT VOICES + SPATIAL WEB AUDIO BIO-CHIMES
+// =========================================================================
+function initVoiceRoster() {
+  if (!("speechSynthesis" in window)) return;
+  const load = function() {
+    STATE.voices = window.speechSynthesis.getVoices() || [];
+  };
+  load();
+  window.speechSynthesis.onvoiceschanged = load;
 }
 
-function playOrganismBioChime(org) {
-  if (APP.audioMode === "mute") return;
-  const ctx = ensureAudioCtx();
-  if (!ctx) return;
+function ensureAudioCtx() {
+  if (!STATE.audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) STATE.audioCtx = new AC();
+  }
+  if (STATE.audioCtx && STATE.audioCtx.state === "suspended") {
+    STATE.audioCtx.resume().catch(function() {});
+  }
+  return STATE.audioCtx;
+}
+
+function playOrganismBioChime(orgMeta) {
+  if (!STATE.voiceEnabled || !orgMeta) return;
   try {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const osc2 = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = org.wave || "sine";
+    osc.type = orgMeta.wave || "sine";
     osc2.type = "sine";
-    osc.frequency.setValueAtTime(org.freq || 300, now);
-    osc.frequency.exponentialRampToValueAtTime((org.freq || 300) * 1.18, now + 0.19);
-    osc2.frequency.setValueAtTime((org.freq || 300) * 1.5, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.075, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+    const baseF = orgMeta.freq || 320;
+    osc.frequency.setValueAtTime(baseF, now);
+    osc.frequency.exponentialRampToValueAtTime(baseF * 1.18, now + 0.16);
+    osc2.frequency.setValueAtTime(baseF * 1.5, now);
+    osc2.frequency.exponentialRampToValueAtTime(baseF * 1.25, now + 0.22);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.08, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.30);
 
     osc.connect(gain);
     osc2.connect(gain);
     if (typeof ctx.createStereoPanner === "function") {
       const panner = ctx.createStereoPanner();
-      panner.pan.setValueAtTime(Math.max(-1, Math.min(1, org.pan || 0)), now);
+      panner.pan.setValueAtTime(orgMeta.pan || 0, now);
       gain.connect(panner);
       panner.connect(ctx.destination);
     } else {
       gain.connect(ctx.destination);
     }
     osc.start(now); osc2.start(now);
-    osc.stop(now + 0.30); osc2.stop(now + 0.30);
+    osc.stop(now + 0.32); osc2.stop(now + 0.32);
   } catch (e) {}
 }
 
-let cachedVoices = [];
-function refreshVoices() {
-  if (!window.speechSynthesis) return;
-  cachedVoices = window.speechSynthesis.getVoices() || [];
-}
-if (window.speechSynthesis) {
-  refreshVoices();
-  window.speechSynthesis.onvoiceschanged = refreshVoices;
-}
-
-function pickDistinctVoiceForOrganism(orgNum) {
-  if (!cachedVoices.length) refreshVoices();
-  const l2 = APP.lang.slice(0, 2).toLowerCase();
-  const matching = cachedVoices.filter(function(v) {
-    return String(v.lang || "").toLowerCase().indexOf(l2) === 0;
-  });
-  if (matching.length > 0) {
-    return matching[(orgNum - 1) % matching.length];
+function pickVoiceForOrganism(orgMeta) {
+  const all = STATE.voices || [];
+  if (!all.length) return null;
+  const pref = String(STATE.lang || "ru").slice(0, 2).toLowerCase();
+  let matched = all.filter(function(v) { return String(v.lang || "").toLowerCase().indexOf(pref) === 0; });
+  if (!matched.length && pref === "uk") {
+    matched = all.filter(function(v) { return String(v.lang || "").toLowerCase().indexOf("ru") === 0; });
   }
-  return cachedVoices.length ? cachedVoices[(orgNum - 1) % cachedVoices.length] : null;
+  if (!matched.length) matched = all;
+  return matched[(orgMeta.num - 1) % matched.length] || matched[0];
 }
 
-let speechPulseTimer = null;
-function stopAllSpeech() {
-  APP.debateRunning = false;
-  APP.debateQueue = [];
-  APP.speakingEnergy = 0;
-  clearInterval(speechPulseTimer);
-  if (window.speechSynthesis) {
+function stopSpeechNow() {
+  if ("speechSynthesis" in window) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
   }
+  STATE.speechPulse = 0;
 }
 
 function speakOrganismLine(orgId, text, onDone) {
-  const meta = ROSTER_12.find(function(o) { return o.id === orgId; }) || ROSTER_12[0];
-  APP.activeSpeakerId = orgId;
-  highlightSpeakerInDock(orgId);
+  stopSpeechNow();
+  const meta = ORGANISMS_META.find(function(o) { return o.id === orgId; }) || ORGANISMS_META[0];
+  STATE.speakingOrgId = meta.id;
+  updateActiveOrgHighlight();
   playOrganismBioChime(meta);
 
-  if (APP.audioMode === "mute" || !window.speechSynthesis || !text) {
-    APP.speakingEnergy = 0.7;
-    clearInterval(speechPulseTimer);
-    setTimeout(function() {
-      APP.speakingEnergy = 0;
-      if (onDone) onDone();
-    }, Math.max(2400, Math.min(5200, String(text || "").length * 36)));
+  if (!STATE.voiceEnabled || !("speechSynthesis" in window) || !text) {
+    const waitMs = Math.max(2400, Math.min(6200, String(text || "").length * 42));
+    clearTimeout(STATE._silentTimer);
+    STATE._silentTimer = setTimeout(function() { if (onDone) onDone(); }, waitMs);
     return;
   }
 
-  try { window.speechSynthesis.cancel(); } catch (e) {}
-  const ut = new SpeechSynthesisUtterance(String(text));
-  ut.lang = getLangBcp47();
-  const v = pickDistinctVoiceForOrganism(meta.num);
-  if (v) ut.voice = v;
-  ut.pitch = meta.pitch || 1.0;
-  ut.rate = meta.rate || 1.0;
+  const utt = new SpeechSynthesisUtterance(String(text));
+  const v = pickVoiceForOrganism(meta);
+  if (v) utt.voice = v;
+  utt.lang = (UI_TEXT[STATE.lang] && UI_TEXT[STATE.lang].langCode) || "ru-RU";
+  utt.pitch = meta.pitch || 1.0;
+  utt.rate = meta.rate || 1.0;
 
   let finished = false;
   const finishOnce = function() {
     if (finished) return;
     finished = true;
-    clearInterval(speechPulseTimer);
-    APP.speakingEnergy = 0;
+    STATE.speechPulse = 0;
     if (onDone) onDone();
   };
 
-  ut.onstart = function() {
-    APP.speakingEnergy = 0.85;
-    clearInterval(speechPulseTimer);
-    speechPulseTimer = setInterval(function() {
-      APP.speakingEnergy = 0.45 + Math.random() * 0.55;
-    }, 110);
-  };
-  ut.onboundary = function() {
-    APP.speakingEnergy = 1.0;
-  };
-  ut.onend = finishOnce;
-  ut.onerror = finishOnce;
+  utt.onstart = function() { STATE.speechPulse = 1.0; };
+  utt.onboundary = function() { STATE.speechPulse = 1.0; };
+  utt.onend = finishOnce;
+  utt.onerror = finishOnce;
 
-  setTimeout(function() {
-    try { window.speechSynthesis.speak(ut); } catch (e) { finishOnce(); }
-  }, 210);
-}
-
-function cycleAudioMode() {
-  const modes = ["spotlight", "all12", "mute"];
-  const idx = (modes.indexOf(APP.audioMode) + 1) % modes.length;
-  APP.audioMode = modes[idx];
-  const btn = document.getElementById("btnAudioMode");
-  const lbl = document.getElementById("audioModeLbl");
-  if (APP.audioMode === "spotlight") {
-    btn.classList.add("active"); lbl.textContent = "Эфир 5";
-    showToast("🔊 Режим: Острый спор (5 главных голосов)");
-  } else if (APP.audioMode === "all12") {
-    btn.classList.add("active"); lbl.textContent = "Все 12";
-    showToast("🔊 Режим: Выступят все 12 организмов подряд");
-  } else {
-    btn.classList.remove("active"); lbl.textContent = "Тихо";
-    stopAllSpeech();
-    showToast("🔇 Звук отключён (только 3D и субтитры)");
+  try {
+    window.speechSynthesis.speak(utt);
+  } catch (e) {
+    setTimeout(finishOnce, 3000);
   }
 }
 
-// ============================================================================
-// 4. LIVING 3D ARENA (THREE.JS 12 UNIQUE ORGANISMS + AUTOMATIC 2D FALLBACK)
-// ============================================================================
+function toggleVoiceAuto() {
+  STATE.voiceEnabled = !STATE.voiceEnabled;
+  const btn = document.getElementById("btnVoiceToggle");
+  btn.classList.toggle("active", STATE.voiceEnabled);
+  btn.textContent = STATE.voiceEnabled ? UI_TEXT[STATE.lang].voiceOn : UI_TEXT[STATE.lang].voiceOff;
+  if (!STATE.voiceEnabled) stopSpeechNow();
+}
+
+// =========================================================================
+// 4. PROCEDURAL 3D LIVING ORGANISMS ENGINE (THREE.JS + 2D CANVAS FALLBACK)
+// =========================================================================
 const ARENA = {
-  mode: "none", // "three" | "2d"
-  scene: null, camera: null, renderer: null, canvas: null,
-  organisms: {}, // id -> { group, baseAngle, radius, yOffset, speed, colorHex, voteColor, beam, meta }
-  coreGroup: null, coreMat: null, coreRing: null,
-  stars: null, raycaster: null, pointer: null,
-  dragX: 0, dragY: 0, rotTargetY: 0, rotTargetX: 0.22, dragging: false,
-  lastPx: 0, lastPy: 0, clock: 0, verdictColor: 0xfef08a
+  renderer: null, scene: null, camera: null,
+  groups: {}, beams: {}, stars: null,
+  raycaster: null, mouse: null,
+  rafId: null, tick: 0,
+  rotY: 0, targetRotY: 0, dragging: false, lastX: 0,
+  verdictColor: 0xfef08a,
+  votesMap: {}
 };
 
-function createProceduralOrganismMesh(meta) {
-  const g = new THREE.Group();
-  const col = new THREE.Color(meta.color);
+function hexToInt(hex) {
+  return parseInt(String(hex || "#38bdf8").replace("#", ""), 16);
+}
+
+function buildOrganismMesh3D(meta) {
+  const grp = new THREE.Group();
+  const col = hexToInt(meta.color);
   const coreMat = new THREE.MeshPhongMaterial({
-    color: col, emissive: col, emissiveIntensity: 0.42,
+    color: col, emissive: col, emissiveIntensity: 0.35,
     shininess: 90, transparent: true, opacity: 0.92
   });
   const wireMat = new THREE.MeshBasicMaterial({
     color: col, wireframe: true, transparent: true, opacity: 0.35
   });
-  const glowMat = new THREE.MeshBasicMaterial({
-    color: col, transparent: true, opacity: 0.22
-  });
 
-  const shape = meta.shape;
-  if (shape === "hydra") {
-    // Crimson Hydra: fierce core + 8 radial spikes
-    g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), coreMat));
-    const spikeGeo = new THREE.ConeGeometry(0.16, 0.72, 5);
-    const dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[0.7,0.7,0],[-0.7,-0.7,0]];
-    dirs.forEach(function(d) {
-      const sp = new THREE.Mesh(spikeGeo, coreMat);
-      sp.position.set(d[0]*0.78, d[1]*0.78, d[2]*0.78);
-      sp.lookAt(d[0]*2, d[1]*2, d[2]*2);
-      sp.rotateX(Math.PI / 2);
-      g.add(sp);
+  if (meta.shape === "hydra") {
+    grp.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.46, 0), coreMat));
+    for (let i = 0; i < 6; i++) {
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.52, 5), coreMat);
+      const a = (i / 6) * Math.PI * 2;
+      cone.position.set(Math.cos(a) * 0.55, Math.sin(a) * 0.55, (i % 2 ? 0.16 : -0.16));
+      cone.rotation.z = a - Math.PI / 2;
+      cone.userData.spike = true;
+      grp.add(cone);
+    }
+  } else if (meta.shape === "medusa") {
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.48, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), coreMat);
+    dome.position.y = 0.12;
+    grp.add(dome);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const tent = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.01, 0.72, 5), coreMat);
+      tent.position.set(Math.cos(a) * 0.24, -0.32, Math.sin(a) * 0.24);
+      tent.userData.tendril = i;
+      grp.add(tent);
+    }
+  } else if (meta.shape === "nautilus") {
+    grp.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), coreMat));
+    for (let i = 0; i < 3; i++) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.36 + i * 0.14, 0.032, 6, 22), coreMat);
+      ring.rotation.set(i * 0.8, i * 1.1, 0);
+      ring.userData.spinRing = i + 1;
+      grp.add(ring);
+    }
+  } else if (meta.shape === "ocular") {
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 14), coreMat));
+    const iris = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.04, 8, 26), coreMat);
+    iris.userData.spinRing = 2;
+    grp.add(iris);
+    const outer = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.68, 24), wireMat);
+    grp.add(outer);
+  } else if (meta.shape === "ray") {
+    const wing = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), coreMat);
+    wing.scale.set(1.45, 0.28, 1.0);
+    grp.add(wing);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.75, 5), coreMat);
+    tail.rotation.x = Math.PI / 2;
+    tail.position.z = -0.58;
+    grp.add(tail);
+  } else if (meta.shape === "synapse") {
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 12), coreMat));
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const b = (i % 2 === 0 ? 0.35 : -0.35);
+      const node = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), coreMat);
+      node.position.set(Math.cos(a) * 0.62, b, Math.sin(a) * 0.62);
+      grp.add(node);
+    }
+  } else if (meta.shape === "gyro") {
+    grp.add(new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.38, 0.38), coreMat));
+    [0, 1, 2].forEach(function(i) {
+      const gRing = new THREE.Mesh(new THREE.TorusGeometry(0.52 + i * 0.08, 0.024, 6, 24), coreMat);
+      gRing.rotation.set(i === 0 ? Math.PI / 2 : 0, i === 1 ? Math.PI / 2 : 0, 0);
+      gRing.userData.spinRing = i + 1;
+      grp.add(gRing);
     });
-  } else if (shape === "medusa") {
-    // Crystal Medusa: translucent dome + 6 hanging filaments
-    const bell = new THREE.Mesh(new THREE.SphereGeometry(0.75, 16, 12, 0, Math.PI*2, 0, Math.PI*0.62), coreMat);
-    bell.position.y = 0.15;
-    g.add(bell);
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2;
-      const tent = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.01, 1.05, 5), wireMat);
-      tent.position.set(Math.cos(a)*0.36, -0.45, Math.sin(a)*0.36);
-      tent.userData.tentIdx = i;
-      g.add(tent);
+  } else if (meta.shape === "swarm") {
+    for (let i = 0; i < 12; i++) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.10, 8, 8), coreMat);
+      const a = (i / 12) * Math.PI * 2;
+      const r = 0.28 + (i % 3) * 0.16;
+      sp.position.set(Math.cos(a) * r, ((i % 4) - 1.5) * 0.22, Math.sin(a) * r);
+      sp.userData.spore = i;
+      grp.add(sp);
     }
-  } else if (shape === "nautilus") {
-    // Golden Nautilus: spiral orbital rings
-    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.48, 0), coreMat));
-    for (let i = 0; i < 3; i++) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.65 + i*0.20, 0.045, 8, 24), coreMat);
-      ring.rotation.set(i*0.65, i*0.9, 0);
-      g.add(ring);
+  } else if (meta.shape === "comet") {
+    grp.add(new THREE.Mesh(new THREE.DodecahedronGeometry(0.38, 0), coreMat));
+    for (let i = 1; i <= 5; i++) {
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.14 - i * 0.02, 7, 7), coreMat);
+      p.position.set(-i * 0.18, Math.sin(i * 0.6) * 0.12, -i * 0.1);
+      grp.add(p);
     }
-  } else if (shape === "ocular") {
-    // Cyan Ocular: eye sphere + scanning iris ring
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.58, 16, 14), coreMat));
-    const iris = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.05, 8, 28), wireMat);
-    iris.rotation.x = Math.PI / 2;
-    g.add(iris);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    pupil.position.z = 0.52;
-    g.add(pupil);
-  } else if (shape === "ray") {
-    // Emerald Ray: organic gliding manta diamond
-    const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.82, 0), coreMat);
-    body.scale.set(1.45, 0.28, 1.05);
-    g.add(body);
-    const aura = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.05, 6), glowMat);
-    aura.rotation.x = Math.PI / 2;
-    g.add(aura);
-  } else if (shape === "synapse") {
-    // Violet Synapse: soma + 6 neural nodes
-    g.add(new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), coreMat));
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2;
-      const node = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), coreMat);
-      node.position.set(Math.cos(a)*0.95, Math.sin(a*2)*0.35, Math.sin(a)*0.95);
-      g.add(node);
-    }
-  } else if (shape === "gyro") {
-    // Steel Gyro-Cortex: 3 counter-rotating precision rings
-    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.46, 0), coreMat));
-    for (let i = 0; i < 3; i++) {
-      const r = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.04, 8, 24), i === 0 ? coreMat : wireMat);
-      r.rotation.set(i === 1 ? Math.PI/2 : 0, i === 2 ? Math.PI/2 : 0, 0);
-      g.add(r);
-    }
-  } else if (shape === "swarm") {
-    // Lime Spore Swarm: 14 breathing micro-cells
-    for (let i = 0; i < 14; i++) {
-      const phi = Math.acos(1 - 2 * (i + 0.5) / 14);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const rad = 0.45 + (i % 3) * 0.22;
-      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.13 + (i % 2)*0.05, 8, 8), coreMat);
-      sp.position.set(Math.sin(phi)*Math.cos(theta)*rad, Math.cos(phi)*rad, Math.sin(phi)*Math.sin(theta)*rad);
-      g.add(sp);
-    }
-  } else if (shape === "comet") {
-    // Indigo Comet: nucleus + luminous tail trail
-    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.56, 1), coreMat));
-    for (let i = 1; i <= 7; i++) {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.24 - i*0.025, 8, 8), glowMat);
-      b.position.set(-i*0.26, Math.sin(i*0.6)*0.12, -i*0.14);
-      g.add(b);
-    }
-  } else if (shape === "symbiont") {
-    // Amber Symbiont: dual counter-balancing cores
-    const a = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 12), coreMat);
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 12), wireMat);
-    a.position.x = -0.38; b.position.x = 0.42;
-    g.add(a); g.add(b);
-    g.add(new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.03, 6, 20), glowMat));
-  } else if (shape === "cocoon") {
-    // Pearl Cocoon: smooth warm breathing sphere + halo
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.62, 18, 16), coreMat));
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.88, 14, 12), glowMat));
+  } else if (meta.shape === "symbiont") {
+    const a = new THREE.Mesh(new THREE.SphereGeometry(0.30, 12, 12), coreMat);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), wireMat);
+    a.position.x = -0.28; b.position.x = 0.28;
+    grp.add(a); grp.add(b);
+  } else if (meta.shape === "cocoon") {
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.44, 16, 16), coreMat));
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.60, 0.02, 6, 26), wireMat);
+    halo.rotation.x = Math.PI / 2.4;
+    grp.add(halo);
   } else {
-    // #12 CORE ARBITER PRISM (Center of Arena)
-    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, 1), coreMat);
-    const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.68, 0), wireMat);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.045, 10, 48), glowMat);
-    ring.rotation.x = Math.PI / 2.4;
-    g.add(core); g.add(cage); g.add(ring);
-    ARENA.coreMat = coreMat;
-    ARENA.coreRing = ring;
+    // Center #12 Core Arbiter Prism
+    const prism = new THREE.Mesh(new THREE.OctahedronGeometry(0.88, 0), coreMat);
+    const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.18, 0), wireMat);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.025, 8, 40), coreMat);
+    ring.rotation.x = Math.PI / 2.2;
+    ring.userData.spinRing = 1;
+    grp.add(prism); grp.add(cage); grp.add(ring);
+    grp.userData.coreMat = coreMat;
   }
 
-  // Invisible larger hit-sphere for easy mobile/mouse clicking
-  const hit = new THREE.Mesh(
-    new THREE.SphereGeometry(shape === "prism" ? 2.1 : 1.25, 8, 8),
-    new THREE.MeshBasicMaterial({ visible: false })
-  );
-  hit.userData.orgId = meta.id;
-  g.add(hit);
-  g.userData.orgId = meta.id;
-  g.userData.coreMat = coreMat;
-  return g;
+  grp.userData.orgId = meta.id;
+  grp.userData.meta = meta;
+  return grp;
 }
 
-function initArena() {
-  const host = document.getElementById("arenaHost");
-  host.innerHTML = "";
-  let webglOk = false;
-  if (typeof THREE !== "undefined") {
-    try {
-      const testCanvas = document.createElement("canvas");
-      webglOk = Boolean(window.WebGLRenderingContext && (testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl")));
-    } catch (e) { webglOk = false; }
-  }
+function init3DArena() {
+  const cv = document.getElementById("arena3d");
+  if (!window.THREE) { switchTo2DFallback(); return; }
+  try {
+    const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setSize(window.innerWidth, window.innerHeight);
 
-  if (webglOk) {
-    try {
-      initThreeArena(host);
-      ARENA.mode = "three";
-      return;
-    } catch (e) { webglOk = false; }
-  }
-  init2DFallbackArena(host);
-  ARENA.mode = "2d";
-}
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0, 3.2, 13.8);
+    camera.lookAt(0, -0.2, 0);
 
-function initThreeArena(host) {
-  const w = host.clientWidth || window.innerWidth;
-  const h = host.clientHeight || window.innerHeight;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 140);
-  camera.position.set(0, 3.6, 17.5);
-  camera.lookAt(0, 0, 0);
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
+    const keyL = new THREE.PointLight(0x38bdf8, 1.5, 40);
+    keyL.position.set(8, 10, 12);
+    scene.add(keyL);
+    const rimL = new THREE.PointLight(0xa855f7, 1.2, 40);
+    rimL.position.set(-10, -5, -8);
+    scene.add(rimL);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(1.8, window.devicePixelRatio || 1));
-  renderer.setSize(w, h);
-  host.appendChild(renderer.domElement);
-
-  // Lights
-  scene.add(new THREE.AmbientLight(0x94a3b8, 0.85));
-  const p1 = new THREE.PointLight(0x34d399, 2.2, 42); p1.position.set(8, 10, 12); scene.add(p1);
-  const p2 = new THREE.PointLight(0x38bdf8, 1.8, 42); p2.position.set(-10, -6, 10); scene.add(p2);
-  const p3 = new THREE.PointLight(0xfef08a, 1.4, 30); p3.position.set(0, 0, 4); scene.add(p3);
-
-  // Subtle Cosmic Dust Starfield
-  const starGeo = new THREE.BufferGeometry();
-  const starPos = new Float32Array(260 * 3);
-  for (let i = 0; i < 260; i++) {
-    starPos[i*3]   = (Math.random() - 0.5) * 52;
-    starPos[i*3+1] = (Math.random() - 0.5) * 34;
-    starPos[i*3+2] = (Math.random() - 0.5) * 36 - 8;
-  }
-  starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.11, transparent: true, opacity: 0.45 }));
-  scene.add(stars);
-
-  // Orbit guide ring
-  const orbitRing = new THREE.Mesh(
-    new THREE.RingGeometry(7.25, 7.33, 64),
-    new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide, transparent: true, opacity: 0.14 })
-  );
-  orbitRing.rotation.x = Math.PI / 2;
-  scene.add(orbitRing);
-
-  const arenaGroup = new THREE.Group();
-  scene.add(arenaGroup);
-
-  ROSTER_12.forEach(function(meta, idx) {
-    const mesh = createProceduralOrganismMesh(meta);
-    const isCore = meta.id === "arbiter";
-    const angle = isCore ? 0 : (idx / 11) * Math.PI * 2;
-    const radius = isCore ? 0 : 7.3;
-    const yOff = isCore ? 0 : Math.sin(idx * 1.4) * 1.15;
-    mesh.position.set(Math.cos(angle) * radius, yOff, Math.sin(angle) * radius);
-    arenaGroup.add(mesh);
-
-    let beam = null;
-    if (!isCore) {
-      const bGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), mesh.position.clone()]);
-      const bMat = new THREE.LineBasicMaterial({ color: new THREE.Color(meta.color), transparent: true, opacity: 0.18 });
-      beam = new THREE.Line(bGeo, bMat);
-      arenaGroup.add(beam);
-    } else {
-      ARENA.coreGroup = mesh;
+    // Subtle cosmic dust particles
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = [];
+    for (let i = 0; i < 240; i++) {
+      starPos.push((Math.random() - 0.5) * 44, (Math.random() - 0.5) * 26, (Math.random() - 0.5) * 34 - 6);
     }
+    starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPos, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.08, transparent: true, opacity: 0.55 }));
+    scene.add(stars);
+    ARENA.stars = stars;
 
-    ARENA.organisms[meta.id] = {
-      group: mesh, beam: beam, meta: meta,
-      baseAngle: angle, radius: radius, yOffset: yOff,
-      speed: 0.11 + (idx % 3) * 0.015,
-      vote: null
-    };
-  });
-
-  ARENA.scene = scene;
-  ARENA.camera = camera;
-  ARENA.renderer = renderer;
-  ARENA.canvas = renderer.domElement;
-  ARENA.arenaGroup = arenaGroup;
-  ARENA.stars = stars;
-  ARENA.raycaster = new THREE.Raycaster();
-  ARENA.pointer = new THREE.Vector2();
-
-  // Drag rotation + click raycasting on 12 organisms
-  let downX = 0, downY = 0;
-  host.addEventListener("pointerdown", function(e) {
-    ARENA.dragging = true;
-    downX = ARENA.lastPx = e.clientX;
-    downY = ARENA.lastPy = e.clientY;
-  });
-  window.addEventListener("pointermove", function(e) {
-    if (!ARENA.dragging) return;
-    const dx = e.clientX - ARENA.lastPx;
-    const dy = e.clientY - ARENA.lastPy;
-    ARENA.lastPx = e.clientX; ARENA.lastPy = e.clientY;
-    ARENA.rotTargetY += dx * 0.0055;
-    ARENA.rotTargetX = Math.max(-0.45, Math.min(0.65, ARENA.rotTargetX + dy * 0.004));
-  });
-  window.addEventListener("pointerup", function(e) {
-    if (!ARENA.dragging) return;
-    ARENA.dragging = false;
-    if (Math.hypot(e.clientX - downX, e.clientY - downY) < 7) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      ARENA.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      ARENA.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      ARENA.raycaster.setFromCamera(ARENA.pointer, camera);
-      const hitList = [];
-      Object.keys(ARENA.organisms).forEach(function(k) { hitList.push(ARENA.organisms[k].group); });
-      const hits = ARENA.raycaster.intersectObjects(hitList, true);
-      if (hits.length) {
-        let obj = hits[0].object;
-        while (obj && !obj.userData.orgId && obj.parent) obj = obj.parent;
-        if (obj && obj.userData.orgId) onOrganismClicked(obj.userData.orgId);
-      }
-    }
-  });
-
-  window.addEventListener("resize", function() {
-    if (!ARENA.renderer || !ARENA.camera) return;
-    const nw = host.clientWidth || window.innerWidth;
-    const nh = host.clientHeight || window.innerHeight;
-    ARENA.camera.aspect = nw / nh;
-    ARENA.camera.updateProjectionMatrix();
-    ARENA.renderer.setSize(nw, nh);
-  });
-
-  function animate3D() {
-    requestAnimationFrame(animate3D);
-    ARENA.clock += 0.016;
-    const t = ARENA.clock;
-
-    if (!ARENA.dragging && !APP.activeSpeakerId) {
-      ARENA.rotTargetY += APP.busy ? 0.009 : 0.0018;
-    }
-    ARENA.arenaGroup.rotation.y += (ARENA.rotTargetY - ARENA.arenaGroup.rotation.y) * 0.06;
-    ARENA.arenaGroup.rotation.x += (ARENA.rotTargetX - ARENA.arenaGroup.rotation.x) * 0.06;
-    if (ARENA.stars) ARENA.stars.rotation.y = t * 0.012;
-
-    // Animate all 12 living organisms
-    ROSTER_12.forEach(function(meta, idx) {
-      const o = ARENA.organisms[meta.id];
-      if (!o) return;
-      const isSpeaking = APP.activeSpeakerId === meta.id;
-      const isCore = meta.id === "arbiter";
-
-      // Organic spin & breathing
-      const pulse = isSpeaking ? (1.42 + APP.speakingEnergy * 0.42 + Math.sin(t * 9) * 0.08) : (1.0 + Math.sin(t * 2.1 + idx) * 0.06);
-      o.group.scale.lerp(new THREE.Vector3(pulse, pulse, pulse), 0.12);
-      o.group.rotation.y += isSpeaking ? 0.045 : (APP.busy ? 0.032 : 0.011);
-      o.group.rotation.z = Math.sin(t * 1.4 + idx) * 0.16;
-
-      if (!isCore) {
-        const ang = o.baseAngle + t * (APP.busy ? 0.55 : 0.09);
-        let targetR = APP.busy ? 5.6 : o.radius;
-        let targetY = o.yOffset + Math.sin(t * 1.7 + idx) * 0.35;
-        let tx = Math.cos(ang) * targetR;
-        let tz = Math.sin(ang) * targetR;
-
-        // Glide active speaker toward spotlight front-center!
-        if (isSpeaking) {
-          const invY = -ARENA.arenaGroup.rotation.y;
-          tx = Math.sin(invY) * 4.4;
-          tz = Math.cos(invY) * 4.4;
-          targetY = -0.35;
-        }
-        o.group.position.lerp(new THREE.Vector3(tx, targetY, tz), 0.08);
-
-        if (o.beam) {
-          const posArr = o.beam.geometry.attributes.position.array;
-          posArr[3] = o.group.position.x;
-          posArr[4] = o.group.position.y;
-          posArr[5] = o.group.position.z;
-          o.beam.geometry.attributes.position.needsUpdate = true;
-          o.beam.material.opacity = isSpeaking ? 0.85 : (APP.busy ? (0.28 + Math.sin(t * 8 + idx) * 0.22) : 0.16);
-        }
+    // Create 11 orbiting organisms + #12 Arbiter at center
+    ORGANISMS_META.forEach(function(meta, idx) {
+      const grp = buildOrganismMesh3D(meta);
+      if (meta.id === "arbiter") {
+        grp.position.set(0, 0, 0);
       } else {
-        // Core Arbiter Prism
-        if (ARENA.coreRing) {
-          ARENA.coreRing.rotation.z = t * (APP.busy ? 1.4 : 0.35);
-          ARENA.coreRing.rotation.x = Math.PI / 2.4 + Math.sin(t * 0.7) * 0.18;
-        }
-        if (ARENA.coreMat) {
-          ARENA.coreMat.emissiveIntensity = isSpeaking ? (0.7 + APP.speakingEnergy * 0.5) : (APP.busy ? 0.65 : 0.38);
-        }
+        const ang = (idx / 11) * Math.PI * 2;
+        const rad = 5.4;
+        grp.position.set(Math.cos(ang) * rad, Math.sin(idx * 1.3) * 0.9, Math.sin(ang) * rad);
+        grp.userData.baseAngle = ang;
+        grp.userData.baseY = Math.sin(idx * 1.3) * 0.9;
+
+        // Neural energy filament to central Arbiter
+        const lGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), grp.position.clone()]);
+        const lMat = new THREE.LineBasicMaterial({ color: hexToInt(meta.color), transparent: true, opacity: 0.22 });
+        const line = new THREE.Line(lGeo, lMat);
+        scene.add(line);
+        ARENA.beams[meta.id] = line;
       }
+      scene.add(grp);
+      ARENA.groups[meta.id] = grp;
     });
 
-    renderer.render(scene, camera);
-  }
-  animate3D();
-}
+    ARENA.renderer = renderer;
+    ARENA.scene = scene;
+    ARENA.camera = camera;
+    ARENA.raycaster = new THREE.Raycaster();
+    ARENA.mouse = new THREE.Vector2();
 
-function init2DFallbackArena(host) {
-  const cv = document.createElement("canvas");
-  host.appendChild(cv);
-  ARENA.canvas = cv;
-  const ctx = cv.getContext("2d");
-
-  function resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = (host.clientWidth || window.innerWidth) * dpr;
-    cv.height = (host.clientHeight || window.innerHeight) * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  let positions = [];
-  cv.addEventListener("click", function(e) {
-    const r = cv.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    for (let i = 0; i < positions.length; i++) {
-      if (Math.hypot(x - positions[i].x, y - positions[i].y) < 34) {
-        onOrganismClicked(positions[i].id);
-        break;
-      }
-    }
-  });
-
-  function frame2D() {
-    requestAnimationFrame(frame2D);
-    ARENA.clock += 0.018;
-    const t = ARENA.clock;
-    const w = host.clientWidth || window.innerWidth;
-    const h = host.clientHeight || window.innerHeight;
-    const cx = w * 0.5, cy = h * 0.48;
-    const rx = Math.min(w * 0.36, 280), ry = Math.min(h * 0.25, 175);
-    ctx.clearRect(0, 0, w, h);
-
-    // Orbit ring
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(16,185,129,0.16)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    positions = [];
-    ROSTER_12.forEach(function(m, idx) {
-      const isCore = m.id === "arbiter";
-      const isSpk = APP.activeSpeakerId === m.id;
-      const ang = (idx / 11) * Math.PI * 2 + t * (APP.busy ? 0.55 : 0.14);
-      const px = isCore ? cx : (cx + Math.cos(ang) * rx);
-      const py = isCore ? cy : (cy + Math.sin(ang) * ry);
-      positions.push({ id: m.id, x: px, y: py });
-
-      if (!isCore) {
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py);
-        ctx.strokeStyle = isSpk ? m.color : "rgba(148,163,184,0.16)";
-        ctx.lineWidth = isSpk ? 2.4 : 1;
-        ctx.stroke();
-      }
-      const rad = (isCore ? 28 : 15) * (isSpk ? (1.35 + APP.speakingEnergy * 0.3) : (1 + Math.sin(t*2 + idx)*0.08));
-      ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2);
-      ctx.fillStyle = m.color;
-      ctx.shadowColor = m.color; ctx.shadowBlur = isSpk ? 28 : 12;
-      ctx.fill(); ctx.shadowBlur = 0;
+    // Pointer drag rotation + click raycast
+    cv.addEventListener("pointerdown", function(e) {
+      ARENA.dragging = true; ARENA.lastX = e.clientX; ARENA._downX = e.clientX; ARENA._downY = e.clientY;
     });
+    window.addEventListener("pointermove", function(e) {
+      if (!ARENA.dragging) return;
+      ARENA.targetRotY += (e.clientX - ARENA.lastX) * 0.0055;
+      ARENA.lastX = e.clientX;
+    });
+    window.addEventListener("pointerup", function(e) {
+      if (!ARENA.dragging) return;
+      ARENA.dragging = false;
+      const dist = Math.hypot(e.clientX - (ARENA._downX || 0), e.clientY - (ARENA._downY || 0));
+      if (dist < 6) handle3DClick(e);
+    });
+
+    buildFloatingLabels();
+    startArenaLoop();
+  } catch (err) {
+    switchTo2DFallback();
   }
-  frame2D();
 }
 
-function updateArenaVerdictColor(verdict) {
-  const hex = verdict === "RED" ? 0xff3b5c : (verdict === "GREEN" ? 0x10b981 : 0xf59e0b);
-  ARENA.verdictColor = hex;
-  if (ARENA.coreMat && typeof THREE !== "undefined") {
-    ARENA.coreMat.color.setHex(hex);
-    ARENA.coreMat.emissive.setHex(hex);
+function handle3DClick(e) {
+  if (!ARENA.camera || !ARENA.raycaster) return;
+  ARENA.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  ARENA.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  ARENA.raycaster.setFromCamera(ARENA.mouse, ARENA.camera);
+  const targets = [];
+  Object.keys(ARENA.groups).forEach(function(k) { targets.push(ARENA.groups[k]); });
+  const hits = ARENA.raycaster.intersectObjects(targets, true);
+  if (hits.length) {
+    let obj = hits[0].object;
+    while (obj && !obj.userData.orgId) obj = obj.parent;
+    if (obj && obj.userData.orgId) onOrganismSelected(obj.userData.orgId);
   }
 }
 
-// ============================================================================
-// 5. 12-ORGANISM DOCK & INTERACTION
-// ============================================================================
-function renderOrgDock() {
-  const dock = document.getElementById("orgDock");
-  if (!dock) return;
-  const opinionsMap = {};
-  if (APP.currentCase && Array.isArray(APP.currentCase.organisms)) {
-    APP.currentCase.organisms.forEach(function(o) { opinionsMap[o.id] = o; });
-  }
-  dock.innerHTML = ROSTER_12.map(function(m) {
-    const op = opinionsMap[m.id];
-    const isSpk = APP.activeSpeakerId === m.id;
-    const vBadge = op ? ('<span class="oc-vote ' + esc(op.vote) + '">' + (op.vote === "VETO" ? "ВЕТО" : (op.vote === "APPROVE" ? "ЗА" : "РИСК")) + '</span>') : '';
-    return '<button type="button" class="org-chip' + (isSpk ? ' speaking' : '') + '" data-oid="' + esc(m.id) + '" style="--oc:' + esc(m.color) + ';" onclick="onOrganismClicked(\'' + esc(m.id) + '\')">' +
-      '<span class="oc-dot"></span>' +
-      '<span>' + esc(getOrgName(m)) + '</span>' +
-      vBadge +
-    '</button>';
+function buildFloatingLabels() {
+  const wrap = document.getElementById("arenaLabels");
+  wrap.innerHTML = ORGANISMS_META.map(function(m) {
+    return '<div class="org-tag" id="tag_' + m.id + '" style="--org-col:' + m.color + ';" onclick="onOrganismSelected(\'' + m.id + '\')">' +
+      '<span class="odot"></span>' +
+      '<span class="oname">' + esc(getOrgName(m)) + '</span>' +
+      '<span class="ovote hidden" id="tvote_' + m.id + '"></span>' +
+      '</div>';
   }).join("");
 }
 
-function highlightSpeakerInDock(orgId) {
-  document.querySelectorAll("#orgDock .org-chip").forEach(function(el) {
-    el.classList.toggle("speaking", el.getAttribute("data-oid") === orgId);
+function switchTo2DFallback() {
+  STATE.use3D = false;
+  document.getElementById("arena3d").classList.add("hidden");
+  document.getElementById("arena2d").classList.remove("hidden");
+  document.getElementById("btnEngineToggle").textContent = "2D";
+  buildFloatingLabels();
+  startArenaLoop();
+}
+
+function toggleRenderEngine() {
+  if (STATE.use3D) {
+    STATE.use3D = false;
+    document.getElementById("arena3d").classList.add("hidden");
+    document.getElementById("arena2d").classList.remove("hidden");
+    document.getElementById("btnEngineToggle").textContent = "2D";
+  } else {
+    if (!ARENA.renderer && window.THREE) {
+      document.getElementById("arena2d").classList.add("hidden");
+      document.getElementById("arena3d").classList.remove("hidden");
+      STATE.use3D = true;
+      document.getElementById("btnEngineToggle").textContent = "3D";
+      init3DArena();
+      return;
+    }
+    if (ARENA.renderer) {
+      STATE.use3D = true;
+      document.getElementById("arena2d").classList.add("hidden");
+      document.getElementById("arena3d").classList.remove("hidden");
+      document.getElementById("btnEngineToggle").textContent = "3D";
+    } else {
+      showToast("WebGL недоступен — работает быстрый 2D-движок");
+    }
+  }
+}
+
+function startArenaLoop() {
+  if (ARENA.rafId) cancelAnimationFrame(ARENA.rafId);
+  function loop() {
+    ARENA.tick += STATE.scanning ? 0.036 : 0.012;
+    ARENA.rotY += (ARENA.targetRotY - ARENA.rotY) * 0.08;
+    if (!ARENA.dragging && !STATE.speakingOrgId) ARENA.targetRotY += STATE.scanning ? 0.008 : 0.0022;
+    STATE.speechPulse *= 0.92;
+    if (STATE.speakingOrgId && !STATE.debatePaused) {
+      STATE.speechPulse = Math.max(STATE.speechPulse, 0.35 + Math.sin(ARENA.tick * 9) * 0.25);
+    }
+
+    if (STATE.use3D && ARENA.renderer) {
+      renderFrame3D();
+    } else {
+      renderFrame2D();
+    }
+    ARENA.rafId = requestAnimationFrame(loop);
+  }
+  ARENA.rafId = requestAnimationFrame(loop);
+}
+
+function renderFrame3D() {
+  const t = ARENA.tick;
+  const w = window.innerWidth, h = window.innerHeight;
+  const radBase = w < 700 ? 4.3 : 5.5;
+
+  ORGANISMS_META.forEach(function(meta, idx) {
+    const grp = ARENA.groups[meta.id];
+    if (!grp) return;
+    const isSpk = STATE.speakingOrgId === meta.id;
+
+    if (meta.id === "arbiter") {
+      const s = (isSpk ? 1.25 + STATE.speechPulse * 0.28 : 1.0) + Math.sin(t * 2.2) * 0.05;
+      grp.scale.setScalar(s);
+      grp.rotation.y = t * 0.65;
+      grp.rotation.x = Math.sin(t * 0.4) * 0.25;
+      if (grp.userData.coreMat) {
+        grp.userData.coreMat.color.setHex(ARENA.verdictColor);
+        grp.userData.coreMat.emissive.setHex(ARENA.verdictColor);
+      }
+    } else {
+      const ang = grp.userData.baseAngle + ARENA.rotY;
+      const pullRad = isSpk ? radBase * 0.56 : (STATE.scanning ? radBase * (0.86 + Math.sin(t * 3 + idx) * 0.1) : radBase);
+      const tx = Math.cos(ang) * pullRad;
+      const ty = (isSpk ? 0.1 : grp.userData.baseY) + Math.sin(t * 2 + idx) * 0.22;
+      const tz = Math.sin(ang) * pullRad + (isSpk ? 2.4 : 0);
+      grp.position.x += (tx - grp.position.x) * 0.08;
+      grp.position.y += (ty - grp.position.y) * 0.08;
+      grp.position.z += (tz - grp.position.z) * 0.08;
+
+      const sc = isSpk ? (1.36 + STATE.speechPulse * 0.34) : (0.92 + Math.sin(t * 2.5 + idx) * 0.06);
+      grp.scale.setScalar(sc);
+      grp.rotation.y = t * (0.7 + (idx % 3) * 0.2);
+      grp.rotation.x = Math.sin(t + idx) * 0.3;
+
+      grp.children.forEach(function(ch) {
+        if (ch.userData.spinRing) ch.rotation.z += 0.02 * ch.userData.spinRing;
+        if (ch.userData.spike && isSpk) ch.scale.y = 1 + STATE.speechPulse * 0.65;
+      });
+
+      const beam = ARENA.beams[meta.id];
+      if (beam) {
+        const posArr = beam.geometry.attributes.position.array;
+        posArr[3] = grp.position.x; posArr[4] = grp.position.y; posArr[5] = grp.position.z;
+        beam.geometry.attributes.position.needsUpdate = true;
+        beam.material.opacity = isSpk ? 0.85 : (STATE.scanning ? 0.45 : 0.18);
+      }
+    }
+
+    // Project 3D position -> 2D screen floating label
+    const tag = document.getElementById("tag_" + meta.id);
+    if (tag) {
+      const p3 = grp.position.clone();
+      p3.y -= meta.id === "arbiter" ? 1.25 : 0.82;
+      p3.project(ARENA.camera);
+      const sx = (p3.x * 0.5 + 0.5) * w;
+      const sy = (-p3.y * 0.5 + 0.5) * h;
+      tag.style.left = sx.toFixed(1) + "px";
+      tag.style.top = sy.toFixed(1) + "px";
+      const depthAlpha = p3.z > 1 ? 0 : Math.max(0.42, Math.min(1, 1.15 - (p3.z - 0.82) * 3.5));
+      tag.style.opacity = isSpk ? "1" : depthAlpha.toFixed(2);
+    }
+  });
+
+  if (ARENA.stars) ARENA.stars.rotation.y = t * 0.04;
+  ARENA.renderer.render(ARENA.scene, ARENA.camera);
+}
+
+function renderFrame2D() {
+  const cv = document.getElementById("arena2d");
+  if (!cv) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w * 0.5, cy = h * 0.50;
+  const rx = Math.min(w * 0.38, 340), ry = Math.min(h * 0.25, 195);
+  const t = ARENA.tick;
+
+  ORGANISMS_META.forEach(function(meta, idx) {
+    const isSpk = STATE.speakingOrgId === meta.id;
+    let x = cx, y = cy, r = 24;
+    if (meta.id !== "arbiter") {
+      const ang = (idx / 11) * Math.PI * 2 + ARENA.rotY;
+      const mult = isSpk ? 0.52 : 1.0;
+      x = cx + Math.cos(ang) * rx * mult;
+      y = cy + Math.sin(ang) * ry * mult + Math.sin(t * 2 + idx) * 6;
+      r = isSpk ? (22 + STATE.speechPulse * 10) : 14;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+      ctx.strokeStyle = meta.color + (isSpk ? "cc" : "33");
+      ctx.lineWidth = isSpk ? 2.5 : 1;
+      ctx.stroke();
+    } else {
+      r = (isSpk ? 34 + STATE.speechPulse * 12 : 28) + Math.sin(t * 2) * 2;
+    }
+
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = meta.color + "44";
+    ctx.shadowColor = meta.color;
+    ctx.shadowBlur = isSpk ? 28 : 14;
+    ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = meta.color; ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    const tag = document.getElementById("tag_" + meta.id);
+    if (tag) {
+      tag.style.left = x.toFixed(1) + "px";
+      tag.style.top = (y + r + 15).toFixed(1) + "px";
+      tag.style.opacity = "1";
+    }
   });
 }
 
-function onOrganismClicked(orgId) {
-  bumpCinemaActivity();
-  const meta = ROSTER_12.find(function(o) { return o.id === orgId; });
-  if (!meta) return;
-  stopAllSpeech();
+window.addEventListener("resize", function() {
+  if (ARENA.renderer && ARENA.camera) {
+    ARENA.camera.aspect = window.innerWidth / window.innerHeight;
+    ARENA.camera.updateProjectionMatrix();
+    ARENA.renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+});
 
-  if (APP.currentCase && Array.isArray(APP.currentCase.organisms)) {
-    const op = APP.currentCase.organisms.find(function(o) { return o.id === orgId; });
+// =========================================================================
+// 5. ORGANISM STRIP, LIVE DEBATE PLAYBACK & 1-ON-1 INTERROGATION
+// =========================================================================
+function renderMindsStrip() {
+  const wrap = document.getElementById("mindsStrip");
+  const curOrgs = (STATE.currentCase && STATE.currentCase.organisms) || [];
+  const byId = {};
+  curOrgs.forEach(function(o) { byId[o.id] = o; });
+  wrap.innerHTML = ORGANISMS_META.map(function(m) {
+    const op = byId[m.id];
+    const vDot = op ? (op.vote === "VETO" ? "🔴" : (op.vote === "APPROVE" ? "🟢" : "🟡")) : "";
+    return '<button type="button" class="mind-chip' + (STATE.speakingOrgId === m.id ? ' speaking' : '') + '" id="mchip_' + m.id + '" style="--mc:' + m.color + ';" onclick="onOrganismSelected(\'' + m.id + '\')">' +
+      '<i></i><span>' + esc(getOrgName(m)) + '</span>' + (vDot ? ('<span>' + vDot + '</span>') : '') +
+      '</button>';
+  }).join("");
+}
+
+function updateActiveOrgHighlight() {
+  ORGANISMS_META.forEach(function(m) {
+    const active = STATE.speakingOrgId === m.id;
+    const tag = document.getElementById("tag_" + m.id);
+    const chip = document.getElementById("mchip_" + m.id);
+    if (tag) tag.classList.toggle("speaking", active);
+    if (chip) chip.classList.toggle("speaking", active);
+  });
+}
+
+function showSubtitleForOpinion(op) {
+  const card = document.getElementById("subtitleCard");
+  card.classList.remove("hidden");
+  card.style.setProperty("--spk-col", op.color || "#38bdf8");
+  document.getElementById("spkDot").style.background = op.color || "#38bdf8";
+  document.getElementById("spkDot").style.boxShadow = "0 0 12px " + (op.color || "#38bdf8");
+  document.getElementById("spkName").textContent = (op.name || op.id) + " · " + (op.organism || "");
+  document.getElementById("spkModelTag").textContent = op.model || op.provider || "AI";
+  document.getElementById("spkText").textContent = op.spoken || op.argument || "";
+  const vb = document.getElementById("spkVoteBadge");
+  if (op.vote) {
+    vb.textContent = op.vote + (op.confidence ? (" " + op.confidence + "%") : "");
+    vb.className = "ovote ovote-" + op.vote;
+    vb.classList.remove("hidden");
+  } else {
+    vb.classList.add("hidden");
+  }
+  document.getElementById("scanProgressWrap").classList.add("hidden");
+  document.getElementById("debateControls").classList.remove("hidden");
+}
+
+function startDebateQueue(idList) {
+  if (!STATE.currentCase || !Array.isArray(STATE.currentCase.organisms)) return;
+  const byId = {};
+  STATE.currentCase.organisms.forEach(function(o) { byId[o.id] = o; });
+  STATE.debateQueue = idList.map(function(id) { return byId[id]; }).filter(Boolean);
+  STATE.debateIdx = -1;
+  STATE.debatePaused = false;
+  document.getElementById("btnPlayPause").textContent = "⏸ Пауза";
+  nextDebateSpeaker();
+}
+
+function nextDebateSpeaker() {
+  if (!STATE.debateQueue.length) return;
+  STATE.debateIdx++;
+  if (STATE.debateIdx >= STATE.debateQueue.length) {
+    STATE.speakingOrgId = "arbiter";
+    updateActiveOrgHighlight();
+    return;
+  }
+  const op = STATE.debateQueue[STATE.debateIdx];
+  showSubtitleForOpinion(op);
+  speakOrganismLine(op.id, op.spoken || op.argument, function() {
+    if (!STATE.debatePaused && STATE.debateIdx < STATE.debateQueue.length - 1) {
+      nextDebateSpeaker();
+    }
+  });
+}
+
+function toggleDebatePlayback() {
+  STATE.debatePaused = !STATE.debatePaused;
+  const btn = document.getElementById("btnPlayPause");
+  if (STATE.debatePaused) {
+    stopSpeechNow();
+    btn.textContent = "▶ Продолжить";
+  } else {
+    btn.textContent = "⏸ Пауза";
+    if (STATE.debateIdx >= 0 && STATE.debateQueue[STATE.debateIdx]) {
+      const op = STATE.debateQueue[STATE.debateIdx];
+      speakOrganismLine(op.id, op.spoken || op.argument, function() {
+        if (!STATE.debatePaused) nextDebateSpeaker();
+      });
+    } else {
+      nextDebateSpeaker();
+    }
+  }
+}
+
+function playAll12Organisms() {
+  if (!STATE.currentCase) return;
+  const allIds = STATE.currentCase.organisms.map(function(o) { return o.id; });
+  showToast("🌀 Запущен полный круг выступлений всех 12 организмов!");
+  startDebateQueue(allIds);
+}
+
+function onOrganismSelected(orgId) {
+  const meta = ORGANISMS_META.find(function(o) { return o.id === orgId; });
+  if (!meta) return;
+  STATE.debatePaused = true;
+  document.getElementById("btnPlayPause").textContent = "▶ Продолжить";
+
+  if (STATE.currentCase && Array.isArray(STATE.currentCase.organisms)) {
+    const op = STATE.currentCase.organisms.find(function(o) { return o.id === orgId; });
     if (op) {
-      showSpeakerCard(op);
+      showSubtitleForOpinion(op);
       speakOrganismLine(op.id, op.spoken || op.argument);
       return;
     }
   }
-
-  // Before a scan exists: clicking an organism locks it for a direct 1-on-1 question!
-  APP.activeSpeakerId = orgId;
-  highlightSpeakerInDock(orgId);
+  // If no case yet, greet the user in that organism's voice and let them ask directly
+  STATE.speakingOrgId = meta.id;
+  updateActiveOrgHighlight();
   playOrganismBioChime(meta);
-  setDirectTarget(orgId);
-  showToast("🎯 " + getOrgName(meta) + " (" + meta.species + ") слушает вас — задайте вопрос!");
+  openOrganismChat(meta.id);
 }
 
-function setDirectTarget(orgId) {
-  const meta = ROSTER_12.find(function(o) { return o.id === orgId; });
-  if (!meta) return;
-  APP.directTargetId = orgId;
-  document.getElementById("directTargetName").textContent = "🎯 " + getOrgName(meta);
-  document.getElementById("directTargetBadge").classList.remove("hidden");
-  document.getElementById("btnLaunch").textContent = "Спросить";
-  document.getElementById("omniInput").focus();
+function openOrganismChat(orgId) {
+  const meta = ORGANISMS_META.find(function(o) { return o.id === orgId; }) || ORGANISMS_META[0];
+  const existing = (STATE.currentCase && STATE.currentCase.organisms)
+    ? STATE.currentCase.organisms.find(function(o) { return o.id === meta.id; })
+    : null;
+
+  const html =
+    '<div class="card-glass" style="border-left:4px solid ' + meta.color + ';margin-bottom:12px;">' +
+    '<div style="font-weight:800;color:' + meta.color + ';">' + esc(getOrgName(meta)) + ' · ' + esc(meta.bio) + ' (' + esc(meta.provider) + ')</div>' +
+    (existing ? ('<div style="font-size:13.5px;margin-top:6px;color:#e2e8f0;">' + esc(existing.argument || existing.spoken) + '</div>') : '<div style="font-size:13px;color:var(--muted);margin-top:4px;">Готов ответить лично в своём амплуа и своим голосом.</div>') +
+    '</div>' +
+    '<div id="orgDirectReply" class="hidden card-glass" style="margin-bottom:12px;border-color:' + meta.color + ';"></div>' +
+    '<textarea id="orgDirectInput" style="width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#050811;color:#fff;font-size:14px;outline:none;" placeholder="Задайте прямой вопрос этому организму..."></textarea>' +
+    '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">' +
+    '<button type="button" id="btnAskOrgSubmit" class="btn-sm primary" onclick="submitOrganismQuestion(\'' + meta.id + '\')">⚡ Спросить ' + esc(getOrgName(meta)) + '</button>' +
+    '</div>';
+  openModal("🧬 Личный допрос · " + getOrgName(meta), html);
+  setTimeout(function() { const el = document.getElementById("orgDirectInput"); if (el) el.focus(); }, 60);
 }
 
-function lockDirectOrganismTarget() {
-  if (APP.activeSpeakerId) setDirectTarget(APP.activeSpeakerId);
-}
-
-function clearDirectTarget() {
-  APP.directTargetId = "";
-  document.getElementById("directTargetBadge").classList.add("hidden");
-  document.getElementById("btnLaunch").textContent = "Залп 12 ИИ";
-}
-
-function showSpeakerCard(op) {
-  const card = document.getElementById("speakerCard");
-  const meta = ROSTER_12.find(function(m) { return m.id === op.id; }) || ROSTER_12[0];
-  card.style.borderLeftColor = op.color || meta.color;
-  const dot = document.getElementById("spkDot");
-  dot.style.background = op.color || meta.color;
-  dot.style.color = op.color || meta.color;
-  document.getElementById("spkName").textContent = op.name || getOrgName(meta);
-  document.getElementById("spkSpecies").textContent = "· " + (op.organism || meta.species);
-  document.getElementById("spkModel").textContent = op.model || meta.provider;
-  const vEl = document.getElementById("spkVote");
-  vEl.className = "spk-vote " + (op.vote || "CAUTION");
-  vEl.textContent = (op.vote === "VETO" ? "ВЕТО" : (op.vote === "APPROVE" ? "ЗА" : "ОСТОРОЖНО")) + (op.confidence ? (" · " + op.confidence + "%") : "");
-  document.getElementById("spkSpoken").textContent = op.spoken || "";
-  document.getElementById("spkArg").textContent = (op.argument && op.argument !== op.spoken) ? op.argument : "";
-  card.classList.remove("hidden");
-}
-
-function playDebateFromStart(all12) {
-  if (!APP.currentCase || !Array.isArray(APP.currentCase.organisms)) return;
-  stopAllSpeech();
-  const orgMap = {};
-  APP.currentCase.organisms.forEach(function(o) { orgMap[o.id] = o; });
-
-  let orderIds = [];
-  if (all12) {
-    orderIds = APP.currentCase.organisms.map(function(o) { return o.id; });
-  } else {
-    orderIds = (APP.currentCase.debateSpotlight || []).filter(function(id) { return Boolean(orgMap[id]); });
-    if (!orderIds.length) orderIds = APP.currentCase.organisms.slice(0, 5).map(function(o) { return o.id; });
+async function submitOrganismQuestion(orgId) {
+  const inp = document.getElementById("orgDirectInput");
+  const btn = document.getElementById("btnAskOrgSubmit");
+  const box = document.getElementById("orgDirectReply");
+  const q = inp ? inp.value.trim() : "";
+  if (!q) return;
+  const maskedQ = maskPiiLocal(q).masked;
+  btn.disabled = true; btn.textContent = "⏳ Думает...";
+  const ctxText = STATE.currentCase
+    ? ("Headline: " + STATE.currentCase.headline + "\nSummary: " + STATE.currentCase.summary)
+    : "";
+  try {
+    const r = await fetch(GAS_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "ask_organism", organismId: orgId, question: maskedQ,
+        caseContext: ctxText, language: STATE.lang
+      })
+    });
+    const j = await r.json();
+    if (j.status === "success" && j.data) {
+      const d = j.data;
+      box.classList.remove("hidden");
+      box.innerHTML =
+        '<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;">' +
+        '<strong style="color:' + esc(d.color || "#38bdf8") + ';">' + esc(d.name) + '</strong>' +
+        '<span class="spk-badge">' + esc(d.model || d.provider) + '</span></div>' +
+        '<div style="font-size:14px;color:#fff;margin-bottom:6px;">' + esc(d.spoken) + '</div>' +
+        (d.detail && d.detail !== d.spoken ? ('<div style="font-size:13px;color:var(--text-2);white-space:pre-wrap;">' + esc(d.detail) + '</div>') : '');
+      speakOrganismLine(orgId, d.spoken);
+      inp.value = "";
+    } else {
+      showToast(j.message || "Ошибка ответа организма");
+    }
+  } catch (e) {
+    showToast("Ошибка сети: " + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "⚡ Спросить ещё";
   }
-
-  APP.debateQueue = orderIds.map(function(id) { return orgMap[id]; }).filter(Boolean);
-  APP.debateRunning = true;
-  runNextDebateTurn();
 }
 
-function runNextDebateTurn() {
-  if (!APP.debateRunning || !APP.debateQueue.length) {
-    APP.debateRunning = false;
-    return;
-  }
-  const op = APP.debateQueue.shift();
-  showSpeakerCard(op);
-  speakOrganismLine(op.id, op.spoken || op.argument, function() {
-    if (APP.debateRunning) setTimeout(runNextDebateTurn, 320);
-  });
+// =========================================================================
+// 6. LAUNCH 12-ORGANISM COUNCIL (OMNI-DROP + PHOTO + LIVE TELEMETRY)
+// =========================================================================
+function fillDemoCase(idx) {
+  document.getElementById("omniInput").value = DEMO_CASES[idx] || DEMO_CASES[0];
+  launchCouncil12();
 }
 
-// ============================================================================
-// 6. PHOTO UPLOAD (CLIENT CANVAS COMPRESSION) & VOICE INPUT (ANTI-ECHO)
-// ============================================================================
 function onPhotoSelected(ev) {
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
@@ -1364,7 +1473,7 @@ function onPhotoSelected(ev) {
   reader.onload = function(re) {
     const img = new Image();
     img.onload = function() {
-      const maxDim = 1100;
+      const maxDim = 1280;
       let w = img.width, h = img.height;
       if (w > maxDim || h > maxDim) {
         if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
@@ -1373,11 +1482,10 @@ function onPhotoSelected(ev) {
       const cv = document.createElement("canvas");
       cv.width = w; cv.height = h;
       cv.getContext("2d").drawImage(img, 0, 0, w, h);
-      APP.photoBase64 = cv.toDataURL("image/jpeg", 0.82);
-      APP.photoName = f.name || "document.jpg";
-      document.getElementById("attachLabel").textContent = "📷 " + APP.photoName + " · готов к Vision OCR + PII-щит";
-      document.getElementById("attachStrip").classList.remove("hidden");
-      showToast("📷 Документ загружен — нажмите «Залп 12 ИИ»");
+      STATE.attachedPhotoB64 = cv.toDataURL("image/jpeg", 0.82);
+      document.getElementById("photoPreviewImg").src = STATE.attachedPhotoB64;
+      document.getElementById("photoPreviewBar").classList.remove("hidden");
+      showToast("📷 Фото готово к разбору (Vision OCR + PII-щит)");
     };
     img.src = re.target.result;
   };
@@ -1385,171 +1493,104 @@ function onPhotoSelected(ev) {
   ev.target.value = "";
 }
 
-function clearAttachment() {
-  APP.photoBase64 = "";
-  APP.photoName = "";
-  document.getElementById("attachStrip").classList.add("hidden");
+function clearAttachedPhoto() {
+  STATE.attachedPhotoB64 = "";
+  document.getElementById("photoPreviewBar").classList.add("hidden");
 }
 
-function toggleVoiceInput() {
+function toggleMicInput() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { showToast("Голосовой ввод поддерживается в Chrome / Edge / Android"); return; }
-  if (APP.micActive && APP.voiceRec) {
-    try { APP.voiceRec.stop(); } catch (e) {}
+  if (STATE.micActive && STATE.recognition) {
+    STATE.recognition.stop();
     return;
   }
-  stopAllSpeech(); // Auto-ducking: zero echo loop!
+  stopSpeechNow(); // Anti-echo guard!
+  ensureAudioCtx();
   const rec = new SR();
-  rec.lang = getLangBcp47();
+  rec.lang = (UI_TEXT[STATE.lang] && UI_TEXT[STATE.lang].langCode) || "ru-RU";
   rec.interimResults = true;
   rec.continuous = false;
-  APP.voiceRec = rec;
-  APP.micActive = true;
+  STATE.recognition = rec;
+  STATE.micActive = true;
   document.getElementById("btnMic").classList.add("mic-live");
-  showToast("🎙️ Говорите — я слушаю...");
 
-  rec.onresult = function(e) {
-    let transcript = "";
-    for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript;
-    document.getElementById("omniInput").value = transcript.trim();
+  let finalTranscript = "";
+  rec.onresult = function(ev) {
+    let interim = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      if (ev.results[i].isFinal) finalTranscript += ev.results[i][0].transcript + " ";
+      else interim += ev.results[i][0].transcript;
+    }
+    document.getElementById("omniInput").value = (finalTranscript + interim).trim();
   };
   rec.onend = function() {
-    APP.micActive = false;
+    STATE.micActive = false;
     document.getElementById("btnMic").classList.remove("mic-live");
-    const txt = (document.getElementById("omniInput").value || "").trim();
-    if (txt.length >= 4) submitOmni();
+    const spokenVal = document.getElementById("omniInput").value.trim();
+    if (!spokenVal) return;
+    // Check if user directly called an organism by name during an active case!
+    if (STATE.currentCase) {
+      const low = spokenVal.toLowerCase();
+      const called = ORGANISMS_META.find(function(m) {
+        const nm = getOrgName(m).toLowerCase().split(/[\s-]/)[0];
+        return nm.length > 3 && low.indexOf(nm) !== -1;
+      });
+      if (called) {
+        openOrganismChat(called.id);
+        setTimeout(function() {
+          const di = document.getElementById("orgDirectInput");
+          if (di) { di.value = spokenVal; submitOrganismQuestion(called.id); }
+        }, 80);
+        return;
+      }
+    }
+    launchCouncil12();
   };
   rec.onerror = function() {
-    APP.micActive = false;
+    STATE.micActive = false;
     document.getElementById("btnMic").classList.remove("mic-live");
   };
-  try { rec.start(); } catch (e) {}
+  rec.start();
 }
 
-function detectVoiceOrganismCallout(text) {
-  if (!APP.currentCase) return "";
-  const low = String(text || "").toLowerCase();
-  if (!/(слово|спроси|скажет|ответь|вызови|ask|hey|what says)/i.test(low)) return "";
-  for (let i = 0; i < ROSTER_12.length; i++) {
-    const aliases = ROSTER_12[i].aliases || [];
-    for (let j = 0; j < aliases.length; j++) {
-      if (low.indexOf(aliases[j]) !== -1) return ROSTER_12[i].id;
-    }
-  }
-  return "";
-}
-
-// ============================================================================
-// 7. MAIN ENGINE EXECUTION (12-ORGANISM VOLLEY + 1-ON-1 INTERROGATION)
-// ============================================================================
-function runQuickDemo(kind) {
-  const samples = {
-    workshop: "Автосервис в Германии устно оценил ремонт в 450 €, а при выдаче машины выставил счёт 1 180 € без моего письменного согласия и отказывается отдавать ключи. Что говорить и какой Widerspruch написать?",
-    inkasso: "Пришло письмо от Inkasso с требованием оплатить 284 € за парковку у супермаркета за 7 дней, иначе грозят судом и SCHUFA. Штраф изначально был 35 €. Законно ли это и что ответить?",
-    kleinanzeigen: "Продавец на Kleinanzeigen продаёт iPhone 15 Pro за 420 € (новый в коробке), просит перевести оплату через PayPal Freunde oder Familie и обещает отправить DHL сегодня же. Аккаунту 3 недели. Развод?",
-    landlord: "Арендодатель в NRW прислал письмо о повышении холодной аренды на 25% с 1-го числа следующего месяца без обоснования по Mietspiegel и просит подписать за 5 дней. Какие у меня права?"
-  };
-  document.getElementById("omniInput").value = samples[kind] || "";
-  clearDirectTarget();
-  submitOmni();
-}
-
-function startScanHud(msg) {
-  APP.busy = true;
-  APP.scanStartMs = Date.now();
-  document.getElementById("btnLaunch").disabled = true;
-  document.getElementById("heroHint").classList.add("hidden");
-  document.getElementById("scanStatusText").textContent = msg;
-  document.getElementById("scanStatusPill").classList.remove("hidden");
-  clearInterval(APP.scanTimerId);
-  APP.scanTimerId = setInterval(function() {
-    const s = ((Date.now() - APP.scanStartMs) / 1000).toFixed(1);
-    document.getElementById("scanTimer").textContent = s + "s";
-  }, 100);
-}
-
-function stopScanHud() {
-  APP.busy = false;
-  document.getElementById("btnLaunch").disabled = false;
-  document.getElementById("scanStatusPill").classList.add("hidden");
-  clearInterval(APP.scanTimerId);
-  clearTimeout(APP.pollTimer);
-}
-
-function startTelemetryPolling(jobId) {
-  let seq = 0;
-  async function tick() {
-    if (!APP.busy) return;
-    try {
-      const r = await fetch(GAS_URL + "?action=telemetry&jobId=" + encodeURIComponent(jobId) + "&sinceSeq=" + seq);
-      const j = await r.json();
-      if (j && Array.isArray(j.events) && j.events.length) {
-        j.events.forEach(function(ev) {
-          seq = Math.max(seq, Number(ev.seq) || seq);
-          if (ev.msg) document.getElementById("scanStatusText").textContent = ev.msg;
-        });
-      }
-    } catch (e) {}
-    if (APP.busy) APP.pollTimer = setTimeout(tick, 1800);
-  }
-  APP.pollTimer = setTimeout(tick, 1400);
-}
-
-async function submitOmni() {
-  if (APP.busy) return;
-  const inp = document.getElementById("omniInput");
-  const rawTxt = (inp.value || "").trim();
-  if (!rawTxt && !APP.photoBase64) { inp.focus(); return; }
-
-  stopAllSpeech();
-  ensureAudioCtx();
-  bumpCinemaActivity();
-
-  const calloutId = APP.directTargetId || detectVoiceOrganismCallout(rawTxt);
-  const safeText = maskPiiLocally(rawTxt);
-
-  // Route A: Direct 1-on-1 question to a specific living organism!
-  if (calloutId) {
-    const meta = ROSTER_12.find(function(m) { return m.id === calloutId; }) || ROSTER_12[0];
-    startScanHud("🎯 " + getOrgName(meta) + " (" + meta.species + ") готовит личный ответ...");
-    try {
-      const ctxBlob = APP.currentCase ? ("HEADLINE: " + APP.currentCase.headline + "\nSUMMARY: " + APP.currentCase.summary) : "";
-      const resp = await fetch(GAS_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "ask_organism",
-          organismId: calloutId,
-          question: safeText,
-          caseContext: ctxBlob,
-          language: APP.lang
-        })
-      });
-      const j = await resp.json();
-      stopScanHud();
-      if (j.status === "success" && j.data) {
-        inp.value = "";
-        const d = j.data;
-        showSpeakerCard({
-          id: d.organismId, name: d.name, organism: d.organism, color: d.color,
-          model: d.model, vote: d.vote, confidence: 90,
-          spoken: d.spoken, argument: d.detail
-        });
-        speakOrganismLine(d.organismId, d.spoken || d.detail);
-      } else {
-        showToast("⚠️ " + (j.message || "Ошибка ответа организма"));
-      }
-    } catch (e) {
-      stopScanHud();
-      showToast("Ошибка сети: " + e.message);
-    }
+async function launchCouncil12() {
+  if (STATE.scanning) return;
+  const rawTxt = document.getElementById("omniInput").value.trim();
+  if (!rawTxt && !STATE.attachedPhotoB64) {
+    document.getElementById("omniInput").focus();
+    showToast("Введите вопрос, ссылку или прикрепите фото");
     return;
   }
 
-  // Route B: Full 12-Organism Parallel Council Volley!
+  ensureAudioCtx();
+  stopSpeechNow();
+  const maskedRes = maskPiiLocal(rawTxt);
+  if (maskedRes.count > 0) {
+    document.getElementById("piiStatsNote").textContent = "🛡️ Защищено локально: " + maskedRes.count + " личных фрагм.";
+  }
+
   const jobId = "v12_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-  startScanHud("Пробуждение 12 организмов Ассамблеи...");
-  startTelemetryPolling(jobId);
+  STATE.scanning = true;
+  STATE.speakingOrgId = null;
+  ARENA.verdictColor = 0x38bdf8;
+  document.getElementById("btnLaunch").disabled = true;
+  document.getElementById("btnLaunch").textContent = "⏳ Залп 12...";
+  document.getElementById("heroIntro").classList.add("hidden");
+  document.getElementById("verdictBar").classList.add("hidden");
+
+  const card = document.getElementById("subtitleCard");
+  card.classList.remove("hidden");
+  card.style.setProperty("--spk-col", "#06b6d4");
+  document.getElementById("spkName").textContent = "Ассамблея VERITAS 12";
+  document.getElementById("spkModelTag").textContent = "12 Parallel Models";
+  document.getElementById("spkVoteBadge").classList.add("hidden");
+  document.getElementById("spkText").textContent = "Отправляем параллельный залп во все 12 моделей одновременно...";
+  document.getElementById("scanProgressWrap").classList.remove("hidden");
+  document.getElementById("debateControls").classList.add("hidden");
+  document.getElementById("scanBarFill").style.width = "16%";
+
+  startTelemetryPoll(jobId);
 
   try {
     const resp = await fetch(GAS_URL, {
@@ -1558,540 +1599,556 @@ async function submitOmni() {
       body: JSON.stringify({
         action: "veritas_council",
         jobId: jobId,
-        text: safeText,
-        imageBase64: APP.photoBase64 || "",
-        language: APP.lang
+        text: maskedRes.masked,
+        imageBase64: STATE.attachedPhotoB64 || "",
+        language: STATE.lang
       })
     });
     const j = await resp.json();
-    stopScanHud();
+    stopTelemetryPoll();
     if (j.status !== "success" || !j.data) {
-      showToast("⚠️ " + (j.message || "Ошибка запуска Ассамблеи"));
-      return;
+      throw new Error(j.message || "Ошибка ответа Ассамблеи");
     }
-    clearAttachment();
-    inp.value = "";
-    loadCaseIntoArena(j.data, true);
+    applyCouncilResult(j.data);
+    clearAttachedPhoto();
   } catch (err) {
-    stopScanHud();
-    showToast("Ошибка сети: " + err.message);
+    stopTelemetryPoll();
+    document.getElementById("spkText").textContent = "⚠️ " + String(err.message || err);
+    showToast("Ошибка: " + String(err.message || err));
+  } finally {
+    STATE.scanning = false;
+    document.getElementById("btnLaunch").disabled = false;
+    document.getElementById("btnLaunch").textContent = UI_TEXT[STATE.lang].launch;
   }
 }
 
-function loadCaseIntoArena(data, saveToVault) {
-  APP.currentCase = data;
-  document.getElementById("heroHint").classList.add("hidden");
-  document.getElementById("quickExamples").classList.add("hidden");
+function startTelemetryPoll(jobId) {
+  stopTelemetryPoll();
+  let seq = 0, fakePct = 18;
+  STATE.pollTimer = setInterval(async function() {
+    if (!STATE.scanning) return;
+    fakePct = Math.min(92, fakePct + 6);
+    document.getElementById("scanBarFill").style.width = fakePct + "%";
+    try {
+      const r = await fetch(GAS_URL + "?action=telemetry&jobId=" + encodeURIComponent(jobId) + "&sinceSeq=" + seq);
+      const j = await r.json();
+      if (j && Array.isArray(j.events) && j.events.length) {
+        j.events.forEach(function(ev) {
+          seq = Math.max(seq, Number(ev.seq) || seq);
+          if (ev.msg) document.getElementById("spkText").textContent = ev.msg;
+          if (ev.pct && Number(ev.pct) > fakePct) {
+            fakePct = Number(ev.pct);
+            document.getElementById("scanBarFill").style.width = fakePct + "%";
+          }
+        });
+      }
+    } catch (e) {}
+  }, 1900);
+}
 
+function stopTelemetryPoll() {
+  if (STATE.pollTimer) { clearInterval(STATE.pollTimer); STATE.pollTimer = null; }
+}
+
+function applyCouncilResult(data) {
+  STATE.currentCase = data;
+  saveCaseToLocalVault(data);
+
+  // Morph central Arbiter Prism color
+  ARENA.verdictColor = data.verdict === "RED" ? 0xff3b5c : (data.verdict === "GREEN" ? 0x10b981 : 0xf59e0b);
+
+  // Update 3D floating vote badges on all 12 organisms
+  (data.organisms || []).forEach(function(op) {
+    const vb = document.getElementById("tvote_" + op.id);
+    if (vb) {
+      vb.textContent = op.vote;
+      vb.className = "ovote ovote-" + op.vote;
+      vb.classList.remove("hidden");
+    }
+  });
+  renderMindsStrip();
+
+  // Show top Verdict Bar
   const vBar = document.getElementById("verdictBar");
-  vBar.className = "verdict-pill-bar v-" + (data.verdict || "YELLOW");
-  const st = document.getElementById("verdictStamp");
-  st.className = "v-stamp " + (data.verdict || "YELLOW");
-  st.textContent = data.verdict === "RED" ? "КРАСНЫЙ · ВЕТО" : (data.verdict === "GREEN" ? "ЗЕЛЁНЫЙ · ЧИСТО" : "ЖЁЛТЫЙ · РИСК");
-  document.getElementById("verdictHeadline").textContent = data.headline || "Вердикт вынесен";
+  vBar.classList.remove("hidden");
+  const stamp = document.getElementById("verdictStamp");
+  stamp.className = "v-stamp v-" + (data.verdict || "YELLOW");
+  stamp.textContent = data.verdict + " · " + (data.confidence || 80) + "%";
+  document.getElementById("verdictHeadline").textContent = data.headline || "Разбор завершён";
   const tl = data.tally || {};
   document.getElementById("verdictTally").textContent =
-    "ВЕТО " + (tl.VETO || 0) + " · РИСК " + (tl.CAUTION || 0) + " · ЗА " + (tl.APPROVE || 0) +
-    " (" + (data.activeMindsCount || 12) + " ИИ · " + (data.elapsedSec || 0) + "с)";
-  vBar.classList.remove("hidden");
+    "🟢 " + (tl.APPROVE || 0) + " · 🟡 " + (tl.CAUTION || 0) + " · 🔴 " + (tl.VETO || 0) +
+    " (" + (data.activeMindsCount || 12) + " умов · " + (data.elapsedSec || 0) + "с)";
 
-  updateArenaVerdictColor(data.verdict || "YELLOW");
-  renderOrgDock();
-
-  if (saveToVault) saveCaseToLocalVault(data);
-
-  // Automatically launch live voice debate!
-  playDebateFromStart(APP.audioMode === "all12");
+  renderDossierContent(data);
+  startDebateQueue(data.debateSpotlight || ["prosecutor", "financier", "lawyer", "advocate", "arbiter"]);
 }
 
-function resetToIdle() {
-  stopAllSpeech();
-  clearDirectTarget();
-  APP.currentCase = null;
-  APP.activeSpeakerId = "";
+function resetArenaHome() {
+  stopSpeechNow();
+  STATE.speakingOrgId = null;
+  STATE.debateQueue = [];
+  ARENA.verdictColor = 0xfef08a;
+  document.getElementById("heroIntro").classList.remove("hidden");
   document.getElementById("verdictBar").classList.add("hidden");
-  document.getElementById("speakerCard").classList.add("hidden");
-  document.getElementById("heroHint").classList.remove("hidden");
-  document.getElementById("quickExamples").classList.remove("hidden");
-  updateArenaVerdictColor("YELLOW");
-  renderOrgDock();
+  document.getElementById("subtitleCard").classList.add("hidden");
+  updateActiveOrgHighlight();
 }
 
-// ============================================================================
-// 8. VIRAL PNG EXPOSURE CARD GENERATOR (9:16 CANVAS — 0.2s, $0, PII-SAFE)
-// ============================================================================
-function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
-  const words = String(text || "").split(/\s+/);
-  let line = "", lines = [];
-  for (let i = 0; i < words.length; i++) {
-    const test = line ? (line + " " + words[i]) : words[i];
-    if (ctx.measureText(test).width > maxW && line) {
-      lines.push(line);
-      line = words[i];
-      if (lines.length >= maxLines) break;
-    } else {
-      line = test;
-    }
-  }
-  if (line && lines.length < maxLines) lines.push(line);
-  lines.forEach(function(ln, idx) { ctx.fillText(ln, x, y + idx * lineH); });
-  return y + lines.length * lineH;
-}
+// =========================================================================
+// 7. DOSSIER DRAWER, READY WIDERSPRUCH, PUBLIC SEO CASE & LOCAL VAULT
+// =========================================================================
+function renderDossierContent(d) {
+  document.getElementById("dossierSub").textContent =
+    (d.activeMindsCount || 12) + " организмов · " + (d.distinctProvidersCount || 1) + " провайдеров · " + (d.elapsedSec || 0) + "с";
 
-function generateViralPngCard() {
-  const c = APP.currentCase;
-  if (!c) { showToast("Сначала проведите разбор"); return; }
+  let html =
+    '<div class="card-glass" style="border-left:4px solid ' + (d.verdict === "RED" ? "#ff3b5c" : (d.verdict === "GREEN" ? "#10b981" : "#f59e0b")) + ';">' +
+    '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+    '<span class="v-stamp v-' + esc(d.verdict) + '">VERITAS ' + esc(d.verdict) + ' · ' + esc(d.confidence) + '%</span>' +
+    (d.moneyAtStake ? ('<span class="spk-badge" style="color:#fcd34d;">💰 ' + esc(d.moneyAtStake) + '</span>') : '') +
+    (d.deadline ? ('<span class="spk-badge" style="color:#fda4af;">⏰ ' + esc(d.deadline) + '</span>') : '') +
+    '</div>' +
+    '<h3 style="font-size:17px;font-weight:900;color:#fff;margin-bottom:6px;">' + esc(d.headline) + '</h3>' +
+    '<p style="font-size:13.5px;color:var(--text-2);line-height:1.55;">' + esc(d.summary) + '</p>' +
+    '<div class="btn-row" style="margin-top:11px;">' +
+    '<button type="button" class="btn-sm primary" onclick="downloadViralPngCard()">🖼️ PNG-карточка разоблачения</button>' +
+    '<button type="button" class="btn-sm" onclick="shareViralPngCard()">📤 Поделиться</button>' +
+    '<button type="button" class="btn-sm" id="btnPubSeo" onclick="publishPublicSeoCase()">🌐 Опубликовать кейс (SEO)</button>' +
+    '</div>' +
+    '</div>';
 
-  const cv = document.createElement("canvas");
-  cv.width = 1080; cv.height = 1920;
-  const ctx = cv.getContext("2d");
-
-  // Dark cosmic obsidian backdrop
-  const bg = ctx.createRadialGradient(540, 420, 80, 540, 960, 1280);
-  bg.addColorStop(0, "#102136");
-  bg.addColorStop(0.55, "#060c18");
-  bg.addColorStop(1, "#020408");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1080, 1920);
-
-  // Subtle glow aura matching verdict
-  const vCol = c.verdict === "RED" ? "#ff3b5c" : (c.verdict === "GREEN" ? "#10b981" : "#f59e0b");
-  const aura = ctx.createRadialGradient(540, 260, 20, 540, 260, 520);
-  aura.addColorStop(0, vCol + "44");
-  aura.addColorStop(1, "transparent");
-  ctx.fillStyle = aura;
-  ctx.fillRect(0, 0, 1080, 760);
-
-  // Brand top
-  ctx.fillStyle = "#34d399";
-  ctx.font = "900 34px -apple-system, Segoe UI, sans-serif";
-  ctx.fillText("VERITAS 12 · АССАМБЛЕЯ 12 РАЗУМОВ", 72, 118);
-
-  // Verdict stamp pill
-  ctx.fillStyle = vCol;
-  ctx.beginPath();
-  ctx.roundRect(72, 164, 460, 74, 37);
-  ctx.fill();
-  ctx.fillStyle = c.verdict === "RED" ? "#ffffff" : "#04120e";
-  ctx.font = "900 32px -apple-system, Segoe UI, sans-serif";
-  const vTxt = c.verdict === "RED" ? "КРАСНЫЙ: ВЕТО (" + c.confidence + "%)" : (c.verdict === "GREEN" ? "ЗЕЛЁНЫЙ: ЧИСТО (" + c.confidence + "%)" : "ЖЁЛТЫЙ: ОСТОРОЖНО (" + c.confidence + "%)");
-  ctx.fillText(vTxt, 104, 212);
-
-  // Headline
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "900 56px -apple-system, Segoe UI, sans-serif";
-  let curY = wrapCanvasText(ctx, c.headline || "Разбор 12 моделей", 72, 330, 936, 68, 3);
-
-  // Money & Vote tally bar
-  curY += 28;
-  const tl = c.tally || {};
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "700 30px -apple-system, Segoe UI, sans-serif";
-  ctx.fillText("Голоса 12 моделей:  ВЕТО " + (tl.VETO || 0) + "  ·  РИСК " + (tl.CAUTION || 0) + "  ·  ЗА " + (tl.APPROVE || 0), 72, curY);
-  if (c.moneyAtStake) {
-    curY += 46;
-    ctx.fillStyle = "#fef08a";
-    ctx.font = "800 32px -apple-system, Segoe UI, sans-serif";
-    ctx.fillText("На кону: " + c.moneyAtStake, 72, curY);
+  if (d.readyActionText) {
+    html +=
+      '<div class="card-glass" style="border-color:rgba(16,185,129,0.45);">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+      '<strong style="font-size:14px;color:#34d399;">✍️ ' + esc(d.actionTitle || "Готовый ответ / Претензия") + ' (' + esc(d.actionLang || "") + ')</strong>' +
+      '<button type="button" class="btn-sm primary" onclick="copyReadyActionText()">📋 Копировать</button>' +
+      '</div>' +
+      '<div class="action-pre">' + esc(d.readyActionText) + '</div>' +
+      '</div>';
   }
 
-  // Top 4 Clashing Organisms Cards
-  curY += 56;
-  const spotlightIds = (c.debateSpotlight || ["prosecutor","financier","lawyer","arbiter"]).slice(0, 4);
-  const picks = spotlightIds.map(function(id) {
-    return (c.organisms || []).find(function(o) { return o.id === id; });
-  }).filter(Boolean);
+  html += '<div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;">Голоса всех ' + (d.organisms || []).length + ' организмов (клик — личный допрос)</div>';
+  html += (d.organisms || []).map(function(o) {
+    return '<div class="org-card" style="--oc:' + esc(o.color || "#38bdf8") + ';" onclick="closeDossierDrawer();openOrganismChat(\'' + esc(o.id) + '\')">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
+      '<strong style="font-size:13.5px;color:' + esc(o.color || "#38bdf8") + ';">' + o.num + '. ' + esc(o.name) + ' · ' + esc(o.organism) + '</strong>' +
+      '<span class="ovote ovote-' + esc(o.vote) + '">' + esc(o.vote) + ' ' + esc(o.confidence) + '%</span>' +
+      '</div>' +
+      '<div style="font-size:13px;color:#f1f5f9;font-weight:600;margin-bottom:4px;">«' + esc(o.spoken) + '»</div>' +
+      '<div style="font-size:12.5px;color:var(--muted);">' + esc(o.argument) + '</div>' +
+      '<div style="font-size:10.5px;color:var(--soft);margin-top:5px;font-family:var(--mono);">' + esc(o.model || o.provider) + '</div>' +
+      '</div>';
+  }).join("");
 
-  picks.forEach(function(op) {
-    if (curY > 1520) return;
-    ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
-    ctx.strokeStyle = op.color || "#34d399";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.roundRect(72, curY, 936, 235, 26);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = op.color || "#34d399";
-    ctx.font = "900 30px -apple-system, Segoe UI, sans-serif";
-    ctx.fillText((op.name || "") + " · " + (op.vote === "VETO" ? "ВЕТО" : (op.vote === "APPROVE" ? "ЗА" : "РИСК")) + " (" + op.confidence + "%)", 106, curY + 52);
-
-    ctx.fillStyle = "#f1f5f9";
-    ctx.font = "600 28px -apple-system, Segoe UI, sans-serif";
-    wrapCanvasText(ctx, op.spoken || op.argument || "", 106, curY + 102, 868, 38, 3);
-    curY += 262;
-  });
-
-  // Footer viral CTA
-  ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
-  ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(72, 1690, 936, 156, 28);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 32px -apple-system, Segoe UI, sans-serif";
-  ctx.fillText("Проверь своё письмо, чек или сделку за 10 сек", 110, 1756);
-  ctx.fillStyle = "#34d399";
-  ctx.font = "800 28px ui-monospace, monospace";
-  ctx.fillText("tretyak1976.github.io/B2B  ·  12 ИИ · Бесплатно", 110, 1808);
-
-  cv.toBlob(function(blob) {
-    if (!blob) return;
-    const file = new File([blob], "veritas12-verdict.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: "VERITAS 12 · " + (c.headline || ""), text: "12 ИИ-моделей разобрали ситуацию за " + (c.elapsedSec || 10) + " сек" }).catch(function() {
-        downloadBlob(blob, "veritas12-verdict.png");
-      });
-    } else {
-      downloadBlob(blob, "veritas12-verdict.png");
-    }
-    showToast("🖼️ Карточка-разоблачение PNG готова (без личных данных)!");
-  }, "image/png");
-}
-
-function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click();
-  document.body.removeChild(a);
-  setTimeout(function() { URL.revokeObjectURL(url); }, 3000);
-}
-
-// ============================================================================
-// 9. BUILT-IN REELS 9:16 LIVE RECORDER (MEDIA RECORDER API)
-// ============================================================================
-function toggleReelsRecording() {
-  const btn = document.getElementById("btnReelsRec");
-  if (APP.reelsActive) {
-    APP.reelsActive = false;
-    cancelAnimationFrame(APP.reelsRaf);
-    if (APP.reelsRecorder && APP.reelsRecorder.state !== "inactive") APP.reelsRecorder.stop();
-    btn.classList.remove("rec-on");
-    showToast("🎬 Запись Reels завершена — скачиваю видео!");
-    return;
-  }
-  if (!ARENA.canvas || typeof MediaRecorder === "undefined") {
-    showToast("Запись Reels доступна в Chrome / Edge на ПК и Android");
-    return;
-  }
-
-  // Create hidden 720x1280 vertical compositor canvas (3D Arena + Live Subtitles + Verdict)
-  const recCv = document.createElement("canvas");
-  recCv.width = 720; recCv.height = 1280;
-  const rctx = recCv.getContext("2d");
-
-  function drawReelsFrame() {
-    if (!APP.reelsActive) return;
-    rctx.fillStyle = "#04070d";
-    rctx.fillRect(0, 0, 720, 1280);
-
-    // Center-crop live 3D arena canvas onto 9:16
-    const src = ARENA.canvas;
-    if (src && src.width && src.height) {
-      const scale = Math.max(720 / src.width, 1280 / src.height);
-      const dw = src.width * scale, dh = src.height * scale;
-      rctx.drawImage(src, (720 - dw) / 2, (1280 - dh) / 2, dw, dh);
-    }
-
-    // Overlay VERITAS 12 title + active speaker subtitle
-    rctx.fillStyle = "rgba(4,7,13,0.68)";
-    rctx.fillRect(0, 0, 720, 118);
-    rctx.fillStyle = "#34d399";
-    rctx.font = "900 28px -apple-system, sans-serif";
-    rctx.fillText("VERITAS 12 · СПОР 12 ИИ-ОРГАНИЗМОВ", 36, 62);
-    if (APP.currentCase) {
-      rctx.fillStyle = "#fef08a";
-      rctx.font = "800 22px -apple-system, sans-serif";
-      rctx.fillText(String(APP.currentCase.headline || "").slice(0, 46), 36, 98);
-    }
-
-    const spkTxt = document.getElementById("spkSpoken").textContent || "";
-    const spkNm = document.getElementById("spkName").textContent || "";
-    if (spkTxt) {
-      rctx.fillStyle = "rgba(6, 11, 20, 0.86)";
-      rctx.beginPath();
-      rctx.roundRect(28, 920, 664, 290, 24);
-      rctx.fill();
-      rctx.fillStyle = "#34d399";
-      rctx.font = "900 26px -apple-system, sans-serif";
-      rctx.fillText(spkNm, 52, 968);
-      rctx.fillStyle = "#ffffff";
-      rctx.font = "700 25px -apple-system, sans-serif";
-      wrapCanvasText(rctx, spkTxt, 52, 1016, 616, 36, 5);
-    }
-
-    APP.reelsRaf = requestAnimationFrame(drawReelsFrame);
-  }
-
-  try {
-    APP.reelsActive = true;
-    APP.reelsChunks = [];
-    drawReelsFrame();
-    const stream = recCv.captureStream(30);
-    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
-    const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3200000 });
-    mr.ondataavailable = function(e) { if (e.data && e.data.size) APP.reelsChunks.push(e.data); };
-    mr.onstop = function() {
-      const blob = new Blob(APP.reelsChunks, { type: "video/webm" });
-      downloadBlob(blob, "veritas12-reels-9x16.webm");
-    };
-    APP.reelsRecorder = mr;
-    mr.start();
-    btn.classList.add("rec-on");
-    showToast("🔴 Идёт запись Reels 9:16 — запустите спор или нажмите ещё раз для сохранения");
-    if (APP.currentCase && !APP.debateRunning) playDebateFromStart(false);
-  } catch (e) {
-    APP.reelsActive = false;
-    showToast("Не удалось запустить запись: " + e.message);
-  }
-}
-
-// ============================================================================
-// 10. DRAWERS: FULL DOSSIER & LETTER, DAILY CASE, LOCAL VAULT, 12-AI HEALTH
-// ============================================================================
-function openDrawer(title, bodyHtml) {
-  document.getElementById("drawerTitle").textContent = title;
-  document.getElementById("drawerBody").innerHTML = bodyHtml;
-  document.getElementById("drawerBackdrop").classList.remove("hidden");
-}
-
-function closeDrawer() {
-  document.getElementById("drawerBackdrop").classList.add("hidden");
+  document.getElementById("dossierBody").innerHTML = html;
 }
 
 function openDossierDrawer() {
-  const c = APP.currentCase;
-  if (!c) return;
-  const tl = c.tally || {};
-  let html = "";
+  if (!STATE.currentCase) { showToast("Сначала запустите разбор 12 моделей"); return; }
+  document.getElementById("dossierBackdrop").classList.remove("hidden");
+}
+function closeDossierDrawer() { document.getElementById("dossierBackdrop").classList.add("hidden"); }
 
-  // Summary card
-  html += '<div class="d-card">' +
-    '<div class="d-card-title">Вердикт Арбитра-Сердца (' + esc(c.verdict) + ' · ' + esc(c.confidence) + '%)</div>' +
-    '<div style="font-size:16px;font-weight:900;margin-bottom:8px;">' + esc(c.headline) + '</div>' +
-    '<div style="font-size:13.5px;color:#cbd5e1;line-height:1.55;">' + esc(c.summary) + '</div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;">' +
-      (c.moneyAtStake ? ('<span class="mini-btn" style="border-color:#f59e0b;color:#fde68a;">💰 ' + esc(c.moneyAtStake) + '</span>') : '') +
-      (c.deadline ? ('<span class="mini-btn" style="border-color:#ff3b5c;color:#fda4af;">⏰ Дедлайн: ' + esc(c.deadline) + '</span>') : '') +
-      '<span class="mini-btn">⚡ ' + esc(c.distinctProvidersCount || 1) + ' провайдеров · ' + esc(c.elapsedSec) + 'с</span>' +
-    '</div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
-      '<button type="button" class="mini-btn primary" onclick="generateViralPngCard()">🖼️ Карточка PNG (9:16)</button>' +
-      '<button type="button" id="btnPubCase" class="mini-btn" onclick="publishCasePublicly()">🌐 Опубликовать SEO-кейс</button>' +
-    '</div>' +
-  '</div>';
-
-  // Ready-to-send official reply / Widerspruch
-  if (c.readyActionText) {
-    html += '<div class="d-card">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
-        '<div class="d-card-title" style="margin:0;color:#34d399;">✉️ ' + esc(c.actionTitle || "Готовый ответ / Претензия") + ' (' + esc(c.actionLang || "") + ')</div>' +
-      '</div>' +
-      '<div id="readyLetterBox" class="action-letter-box">' + esc(c.readyActionText) + '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
-        '<button type="button" class="mini-btn primary" onclick="copyText(document.getElementById(\'readyLetterBox\').textContent)">📋 Скопировать текст</button>' +
-        (APP.piiCount > 0 ? '<button type="button" class="mini-btn" onclick="restorePiiIntoLetter()">🔓 Подставить мои данные локально</button>' : '') +
-      '</div>' +
-    '</div>';
-  }
-
-  // All 12 Organisms full breakdown
-  html += '<div class="d-card">' +
-    '<div class="d-card-title">Голоса всех 12 организмов (ВЕТО ' + (tl.VETO||0) + ' · РИСК ' + (tl.CAUTION||0) + ' · ЗА ' + (tl.APPROVE||0) + ')</div>' +
-    (c.organisms || []).map(function(o) {
-      return '<div class="mind-list-item" style="--mc:' + esc(o.color || "#34d399") + ';" onclick="closeDrawer();onOrganismClicked(\'' + esc(o.id) + '\')">' +
-        '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;">' +
-          '<strong style="font-size:13.5px;color:' + esc(o.color) + ';">' + o.num + '. ' + esc(o.name) + '</strong>' +
-          '<span class="spk-vote ' + esc(o.vote) + '">' + esc(o.vote) + ' · ' + esc(o.confidence) + '%</span>' +
-        '</div>' +
-        '<div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;">' + esc(o.spoken) + '</div>' +
-        '<div style="font-size:12px;color:#94a3b8;line-height:1.45;">' + esc(o.argument) + '</div>' +
-        '<div style="font-size:10.5px;color:#64748b;margin-top:4px;font-family:monospace;">' + esc(o.model) + ' · ' + esc(o.organism) + '</div>' +
-      '</div>';
-    }).join("") +
-  '</div>';
-
-  openDrawer("📋 Полное досье VERITAS 12", html);
+function copyReadyActionText() {
+  if (!STATE.currentCase || !STATE.currentCase.readyActionText) return;
+  const restored = restorePiiLocal(STATE.currentCase.readyActionText);
+  if (navigator.clipboard) navigator.clipboard.writeText(restored);
+  showToast("✓ Текст скопирован (личные данные восстановлены локально)");
 }
 
-function restorePiiIntoLetter() {
-  const el = document.getElementById("readyLetterBox");
-  if (!el) return;
-  el.textContent = unmaskPiiLocally(el.textContent);
-  showToast("🔓 Данные восстановлены только в вашем браузере");
-}
-
-async function publishCasePublicly() {
-  const c = APP.currentCase;
-  const btn = document.getElementById("btnPubCase");
-  if (!c || !btn) return;
-  btn.disabled = true; btn.textContent = "⏳ Публикую на GitHub Pages...";
+async function publishPublicSeoCase() {
+  if (!STATE.currentCase) return;
+  const btn = document.getElementById("btnPubSeo");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Публикую на GitHub..."; }
   try {
     const r = await fetch(GAS_URL, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         action: "publish_case",
-        headline: c.headline, verdict: c.verdict, summary: c.summary,
-        moneyAtStake: c.moneyAtStake, organisms: c.organisms
+        headline: STATE.currentCase.headline,
+        verdict: STATE.currentCase.verdict,
+        summary: STATE.currentCase.summary,
+        moneyAtStake: STATE.currentCase.moneyAtStake,
+        organisms: STATE.currentCase.organisms
       })
     });
     const j = await r.json();
     if (j.status === "success" && j.published && j.published.url) {
-      copyText(j.published.url);
-      btn.textContent = "✓ Ссылка скопирована!";
-      showToast("🌐 Обезличенный SEO-кейс опубликован на GitHub Pages!");
+      if (navigator.clipboard) navigator.clipboard.writeText(j.published.url);
+      showToast("🌐 Опубликовано! Ссылка скопирована: " + j.published.slug);
+      openModal("🌐 Публичная SEO-карточка создана", '<p style="margin-bottom:10px;color:var(--text-2);">Обезличенный разбор опубликован прямо на GitHub Pages (станет доступен через 30–60 сек):</p><a href="' + esc(j.published.url) + '" target="_blank" rel="noopener" style="color:var(--cyan);word-break:break-all;font-weight:700;">' + esc(j.published.url) + '</a>');
     } else {
-      btn.disabled = false; btn.textContent = "🌐 Опубликовать SEO-кейс";
       showToast(j.message || "Ошибка публикации");
     }
   } catch (e) {
-    btn.disabled = false; btn.textContent = "🌐 Опубликовать SEO-кейс";
     showToast("Ошибка сети: " + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "🌐 Опубликовать кейс (SEO)"; }
   }
 }
 
-// LOCAL VAULT (localStorage)
+// =========================================================================
+// 8. VIRAL PNG CARD GENERATOR (9:16 CANVAS, $0 SERVER LOAD, 100% PII-SAFE)
+// =========================================================================
+function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
+  const words = String(text || "").split(/\s+/);
+  let line = "", lines = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? (line + " " + words[i]) : words[i];
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line, x, y + lines * lineH);
+      line = words[i]; lines++;
+      if (maxLines && lines >= maxLines) return y + lines * lineH;
+    } else {
+      line = test;
+    }
+  }
+  if (line) { ctx.fillText(line, x, y + lines * lineH); lines++; }
+  return y + lines * lineH;
+}
+
+function buildViralCardCanvas(d) {
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1920;
+  const ctx = cv.getContext("2d");
+
+  const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
+  bgGrad.addColorStop(0, "#050a14"); bgGrad.addColorStop(0.5, "#0b1326"); bgGrad.addColorStop(1, "#04070e");
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, 1080, 1920);
+
+  const vCol = d.verdict === "RED" ? "#ff3b5c" : (d.verdict === "GREEN" ? "#10b981" : "#f59e0b");
+  const glow = ctx.createRadialGradient(540, 260, 40, 540, 260, 520);
+  glow.addColorStop(0, vCol + "44"); glow.addColorStop(1, "transparent");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, 1080, 900);
+
+  // Header brand
+  ctx.fillStyle = "#94a3b8"; ctx.font = "800 32px -apple-system,Segoe UI,sans-serif";
+  ctx.fillText("VERITAS 12 · LIVING AI ASSEMBLY", 76, 118);
+
+  // Verdict badge
+  ctx.fillStyle = vCol;
+  ctx.fillRect(76, 164, 420, 74);
+  ctx.fillStyle = "#04070e"; ctx.font = "900 38px -apple-system,Segoe UI,sans-serif";
+  ctx.fillText(d.verdict + " · " + (d.confidence || 85) + "%", 104, 214);
+
+  if (d.moneyAtStake) {
+    ctx.fillStyle = "#fcd34d"; ctx.font = "800 36px -apple-system,Segoe UI,sans-serif";
+    ctx.fillText("💰 " + d.moneyAtStake, 530, 214);
+  }
+
+  // Headline
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 58px -apple-system,Segoe UI,sans-serif";
+  let cy = wrapCanvasText(ctx, d.headline || "ВЕРДИКТ 12 МОДЕЛЕЙ", 76, 330, 928, 72, 3);
+
+  // Vote bar
+  const tl = d.tally || {};
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "700 30px -apple-system,Segoe UI,sans-serif";
+  ctx.fillText("ГОЛОСА 12 УМОВ:   🟢 ЗА " + (tl.APPROVE || 0) + "   ·   🟡 ОСТОРОЖНО " + (tl.CAUTION || 0) + "   ·   🔴 ВЕТО " + (tl.VETO || 0), 76, cy + 44);
+
+  // Top 4 organism strikes
+  const picks = (d.debateSpotlight || ["prosecutor", "financier", "lawyer", "arbiter"]).slice(0, 4);
+  const byId = {};
+  (d.organisms || []).forEach(function(o) { byId[o.id] = o; });
+  let cardY = cy + 96;
+  picks.forEach(function(pid) {
+    const o = byId[pid];
+    if (!o) return;
+    ctx.fillStyle = "rgba(15,23,42,0.88)";
+    ctx.fillRect(76, cardY, 928, 255);
+    ctx.fillStyle = o.color || "#38bdf8";
+    ctx.fillRect(76, cardY, 12, 255);
+
+    ctx.fillStyle = o.color || "#38bdf8";
+    ctx.font = "800 30px -apple-system,Segoe UI,sans-serif";
+    ctx.fillText(o.name.toUpperCase() + "  ·  " + o.vote + " (" + o.confidence + "%)", 114, cardY + 52);
+
+    ctx.fillStyle = "#f1f5f9";
+    ctx.font = "600 33px -apple-system,Segoe UI,sans-serif";
+    wrapCanvasText(ctx, "«" + (o.spoken || o.argument) + "»", 114, cardY + 108, 860, 44, 3);
+    cardY += 284;
+  });
+
+  // Footer CTA
+  ctx.fillStyle = "rgba(16,185,129,0.18)";
+  ctx.fillRect(76, 1715, 928, 130);
+  ctx.fillStyle = "#34d399"; ctx.font = "900 34px -apple-system,Segoe UI,sans-serif";
+  ctx.fillText("Проверь своё письмо, счёт или сделку за 10 сек (Бесплатно)", 106, 1772);
+  ctx.fillStyle = "#ffffff"; ctx.font = "700 28px monospace";
+  ctx.fillText("tretyak1976.github.io/B2B/  ·  🛡️ PII-Щит: личные данные скрыты", 106, 1820);
+  return cv;
+}
+
+function downloadViralPngCard() {
+  if (!STATE.currentCase) return;
+  const cv = buildViralCardCanvas(STATE.currentCase);
+  const a = document.createElement("a");
+  a.download = "VERITAS12_" + (STATE.currentCase.verdict || "CARD") + ".png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+  showToast("🖼️ PNG-карточка разоблачения 9:16 скачана!");
+}
+
+async function shareViralPngCard() {
+  if (!STATE.currentCase) return;
+  const cv = buildViralCardCanvas(STATE.currentCase);
+  if (navigator.share && cv.toBlob) {
+    cv.toBlob(async function(blob) {
+      try {
+        const file = new File([blob], "VERITAS12_Card.png", { type: "image/png" });
+        await navigator.share({ title: "VERITAS 12 — " + STATE.currentCase.headline, text: STATE.currentCase.summary, files: [file] });
+      } catch (e) { downloadViralPngCard(); }
+    });
+  } else {
+    downloadViralPngCard();
+  }
+}
+
+// =========================================================================
+// 9. BUILT-IN REELS 9:16 VIDEO RECORDER (MEDIARECORDER API — $0)
+// =========================================================================
+function startReelsRecording() {
+  if (!STATE.currentCase) { showToast("Сначала проведите разбор"); return; }
+  if (STATE.reelsRecording) { stopReelsRecording(); return; }
+  if (typeof MediaRecorder === "undefined") { showToast("Запись видео поддерживается в Chrome / Edge"); return; }
+
+  const cv = document.createElement("canvas");
+  cv.width = 720; cv.height = 1280;
+  const ctx = cv.getContext("2d");
+  const d = STATE.currentCase;
+  const stream = cv.captureStream(30);
+  let mime = "video/webm;codecs=vp9";
+  if (!MediaRecorder.isTypeSupported(mime)) mime = "video/webm";
+  const rec = new MediaRecorder(stream, { mimeType: mime });
+  STATE.reelsChunks = [];
+  STATE.reelsRecorder = rec;
+  STATE.reelsRecording = true;
+
+  document.getElementById("reelsRecBadge").classList.remove("hidden");
+  document.getElementById("btnReelsRec").classList.add("rec");
+  showToast("🎬 Идёт запись Reels 9:16 — 12 организмов спорят в эфире!");
+
+  rec.ondataavailable = function(e) { if (e.data && e.data.size > 0) STATE.reelsChunks.push(e.data); };
+  rec.onstop = function() {
+    clearInterval(STATE.reelsTimer);
+    STATE.reelsRecording = false;
+    document.getElementById("reelsRecBadge").classList.add("hidden");
+    document.getElementById("btnReelsRec").classList.remove("rec");
+    const blob = new Blob(STATE.reelsChunks, { type: "video/webm" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "VERITAS12_Reels_9x16.webm";
+    a.click();
+    showToast("🎬 Видео Reels 9:16 сохранено!");
+  };
+
+  rec.start();
+  startDebateQueue(d.debateSpotlight || ["prosecutor", "financier", "lawyer", "arbiter"]);
+
+  let frameTick = 0;
+  STATE.reelsTimer = setInterval(function() {
+    frameTick += 0.06;
+    ctx.fillStyle = "#040812"; ctx.fillRect(0, 0, 720, 1280);
+    // Draw live 3D/2D arena center crop onto Reels canvas
+    const srcCanvas = STATE.use3D ? document.getElementById("arena3d") : document.getElementById("arena2d");
+    if (srcCanvas && srcCanvas.width > 0) {
+      const sSize = Math.min(srcCanvas.width, srcCanvas.height);
+      ctx.drawImage(srcCanvas, (srcCanvas.width - sSize) / 2, (srcCanvas.height - sSize) / 2, sSize, sSize, 0, 210, 720, 720);
+    }
+    // Top Viral Hook Banner
+    const vCol = d.verdict === "RED" ? "#ff3b5c" : (d.verdict === "GREEN" ? "#10b981" : "#f59e0b");
+    ctx.fillStyle = vCol; ctx.fillRect(40, 48, 250, 46);
+    ctx.fillStyle = "#04070e"; ctx.font = "900 24px -apple-system,sans-serif";
+    ctx.fillText("VERITAS 12 · " + d.verdict, 56, 79);
+    ctx.fillStyle = "#fff"; ctx.font = "900 32px -apple-system,sans-serif";
+    wrapCanvasText(ctx, d.headline || "", 40, 136, 640, 38, 2);
+
+    // Dynamic Speaker Subtitles at bottom
+    const spkName = document.getElementById("spkName").textContent || "VERITAS 12";
+    const spkText = document.getElementById("spkText").textContent || "";
+    ctx.fillStyle = "rgba(8,14,27,0.92)"; ctx.fillRect(36, 930, 648, 250);
+    ctx.fillStyle = "#38bdf8"; ctx.fillRect(36, 930, 8, 250);
+    ctx.fillStyle = "#fef08a"; ctx.font = "800 24px -apple-system,sans-serif";
+    ctx.fillText(spkName, 62, 974);
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 27px -apple-system,sans-serif";
+    wrapCanvasText(ctx, spkText, 62, 1020, 598, 36, 4);
+
+    ctx.fillStyle = "#34d399"; ctx.font = "800 21px monospace";
+    ctx.fillText("tretyak1976.github.io/B2B/ · 12 AI FREE", 130, 1234);
+  }, 33);
+}
+
+function stopReelsRecording() {
+  if (STATE.reelsRecorder && STATE.reelsRecording) {
+    STATE.reelsRecorder.stop();
+  }
+}
+
+// =========================================================================
+// 10. DAILY CASE, LOCAL VAULT & 12-PROVIDER LIVE DIAGNOSTICS
+// =========================================================================
 function saveCaseToLocalVault(data) {
   try {
     let arr = JSON.parse(localStorage.getItem("v12_vault") || "[]");
     if (!Array.isArray(arr)) arr = [];
     arr = arr.filter(function(x) { return x && x.caseId !== data.caseId; });
     arr.unshift(data);
-    localStorage.setItem("v12_vault", JSON.stringify(arr.slice(0, 20)));
+    localStorage.setItem("v12_vault", JSON.stringify(arr.slice(0, 15)));
   } catch (e) {}
 }
 
-function openVaultDrawer() {
+function openSafeModal() {
   let arr = [];
   try { arr = JSON.parse(localStorage.getItem("v12_vault") || "[]"); } catch (e) {}
   if (!arr.length) {
-    openDrawer("🗂️ Личный Сейф дел", '<div class="d-card" style="color:#94a3b8;font-size:13.5px;">Ваш сейф пока пуст. Все проверенные письма, счета и сделки сохраняются строго локально в вашем браузере.</div>');
+    openModal("📁 Сейф дел (локально в браузере)", '<p style="color:var(--muted);">Пока пусто. Все ваши разборы и дедлайны автоматически сохраняются здесь — 100% приватно на вашем устройстве.</p>');
     return;
   }
   const html = arr.map(function(c, idx) {
-    return '<div class="mind-list-item" style="--mc:' + (c.verdict === "RED" ? "#ff3b5c" : (c.verdict === "GREEN" ? "#10b981" : "#f59e0b")) + ';" onclick="openVaultItem(' + idx + ')">' +
-      '<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
-        '<span class="v-stamp ' + esc(c.verdict) + '" style="font-size:10px;padding:2px 8px;">' + esc(c.verdict) + '</span>' +
-        '<span style="font-size:11px;color:#64748b;">' + esc(String(c.createdAt || "").slice(0, 10)) + '</span>' +
-      '</div>' +
-      '<div style="font-size:14px;font-weight:800;color:#fff;">' + esc(c.headline || "Дело") + '</div>' +
-      (c.deadline ? ('<div style="font-size:11.5px;color:#fda4af;margin-top:3px;">⏰ Дедлайн: ' + esc(c.deadline) + '</div>') : '') +
-    '</div>';
+    return '<div class="org-card" style="--oc:' + (c.verdict === "RED" ? "#ff3b5c" : (c.verdict === "GREEN" ? "#10b981" : "#f59e0b")) + ';margin-bottom:8px;" onclick="loadVaultCase(' + idx + ')">' +
+      '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+      '<strong>' + esc(c.headline || "Разбор") + '</strong>' +
+      '<span class="v-stamp v-' + esc(c.verdict) + '" style="font-size:10px;padding:2px 7px;">' + esc(c.verdict) + '</span></div>' +
+      '<div style="font-size:12px;color:var(--muted);margin-top:4px;">' + esc(String(c.createdAt || "").slice(0, 10)) + (c.deadline ? (' · ⏰ ' + esc(c.deadline)) : '') + (c.moneyAtStake ? (' · 💰 ' + esc(c.moneyAtStake)) : '') + '</div>' +
+      '</div>';
   }).join("");
-  openDrawer("🗂️ Личный Сейф дел (" + arr.length + ")", html);
+  openModal("📁 Сейф дел (" + arr.length + ")", html);
 }
 
-function openVaultItem(idx) {
+function loadVaultCase(idx) {
   try {
     const arr = JSON.parse(localStorage.getItem("v12_vault") || "[]");
-    if (arr[idx]) { closeDrawer(); loadCaseIntoArena(arr[idx], false); }
+    if (arr[idx]) { closeModal(); applyCouncilResult(arr[idx]); }
   } catch (e) {}
 }
 
-// DAILY CASE ("ДЕЛО ДНЯ")
-async function openDailyDrawer() {
-  openDrawer("🔥 Дело дня (Живое голосование)", '<div class="d-card" style="text-align:center;color:#94a3b8;">⏳ Загружаю сегодняшнее Дело дня...</div>');
+async function openDailyCaseModal() {
+  openModal("📅 Дело дня · VERITAS 12", '<div style="text-align:center;padding:24px;color:var(--muted);">⏳ Загружаю сегодняшнее дело...</div>');
   try {
-    const r = await fetch(GAS_URL + "?action=daily_case&lang=" + encodeURIComponent(APP.lang));
+    const r = await fetch(GAS_URL + "?action=daily_case&lang=" + encodeURIComponent(STATE.lang));
     const j = await r.json();
     if (j.status === "success" && j.daily) {
-      APP.dailyCache = j.daily;
-      renderDailyDrawerContent(j.daily);
-    } else {
-      document.getElementById("drawerBody").innerHTML = '<div class="d-card">Не удалось загрузить Дело дня.</div>';
+      STATE.dailyCache = j.daily;
+      renderDailyModalBody(j.daily);
     }
   } catch (e) {
-    document.getElementById("drawerBody").innerHTML = '<div class="d-card">Ошибка сети: ' + esc(e.message) + '</div>';
+    document.getElementById("modalBody").innerHTML = '<p style="color:var(--red);">Ошибка загрузки дела дня</p>';
   }
 }
 
-function renderDailyDrawerContent(d) {
-  const vp = Number(d.votesProsecutor) || 1;
-  const va = Number(d.votesAdvocate) || 1;
-  const pctP = Math.round((vp / (vp + va)) * 100);
+function renderDailyModalBody(d) {
+  const tot = Math.max(1, (Number(d.votesProsecutor) || 0) + (Number(d.votesAdvocate) || 0));
+  const pPct = Math.round(((Number(d.votesProsecutor) || 0) / tot) * 100);
   const html =
-    '<div class="d-card">' +
-      '<div class="d-card-title">📅 ' + esc(d.date) + ' · Кейс дня</div>' +
-      '<div style="font-size:17px;font-weight:900;margin-bottom:8px;">' + esc(d.title) + '</div>' +
-      '<div style="font-size:13.5px;color:#cbd5e1;line-height:1.55;margin-bottom:14px;">' + esc(d.situation) + '</div>' +
-      '<div class="mind-list-item" style="--mc:#ff3b5c;"><strong style="color:#ff3b5c;">Прокурор:</strong> ' + esc(d.prosecutorTake) + '</div>' +
-      '<div class="mind-list-item" style="--mc:#fb923c;"><strong style="color:#fb923c;">Адвокат Оппонента:</strong> ' + esc(d.advocateTake) + '</div>' +
-      '<div style="display:flex;gap:8px;margin-top:12px;">' +
-        '<button type="button" class="mini-btn" style="flex:1;justify-content:center;border-color:#ff3b5c;" onclick="voteDaily(\'prosecutor\')">🔴 Прав Прокурор (' + pctP + '%)</button>' +
-        '<button type="button" class="mini-btn" style="flex:1;justify-content:center;border-color:#fb923c;" onclick="voteDaily(\'advocate\')">🟠 Прав Адвокат (' + (100 - pctP) + '%)</button>' +
-      '</div>' +
-      '<button type="button" class="launch-btn" style="width:100%;margin-top:12px;" onclick="launchDailyInArena()">⚡ Запустить все 12 организмов на это дело</button>' +
+    '<h4 style="font-size:16px;font-weight:900;color:#fff;margin-bottom:6px;">' + esc(d.title) + '</h4>' +
+    '<p style="font-size:13.5px;color:var(--text-2);margin-bottom:12px;">' + esc(d.situation) + '</p>' +
+    '<div class="org-card" style="--oc:#ff3b5c;margin-bottom:8px;"><strong style="color:#ff3b5c;">🔴 Прокурор:</strong> ' + esc(d.prosecutorTake) + '</div>' +
+    '<div class="org-card" style="--oc:#fb923c;margin-bottom:12px;"><strong style="color:#fb923c;">🟠 Адвокат:</strong> ' + esc(d.advocateTake) + '</div>' +
+    '<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Голоса людей: Прокурор ' + pPct + '% (' + d.votesProsecutor + ') · Адвокат ' + (100 - pPct) + '% (' + d.votesAdvocate + ')</div>' +
+    '<div class="btn-row">' +
+    '<button type="button" class="btn-sm danger" onclick="voteDaily(\'prosecutor\')">🔴 Прав Прокурор</button>' +
+    '<button type="button" class="btn-sm" onclick="voteDaily(\'advocate\')">🟠 Прав Адвокат</button>' +
+    '<button type="button" class="btn-sm primary" onclick="runDailyWith12()">⚡ Созвать всех 12 на это дело</button>' +
     '</div>';
-  document.getElementById("drawerBody").innerHTML = html;
+  document.getElementById("modalBody").innerHTML = html;
 }
 
 async function voteDaily(side) {
   try {
     const r = await fetch(GAS_URL, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "vote_daily", language: APP.lang, side: side })
+      body: JSON.stringify({ action: "vote_daily", language: STATE.lang, side: side })
     });
     const j = await r.json();
     if (j.status === "success" && j.daily) {
-      APP.dailyCache = j.daily;
-      renderDailyDrawerContent(j.daily);
+      STATE.dailyCache = j.daily;
+      renderDailyModalBody(j.daily);
       showToast("✓ Ваш голос учтён!");
     }
   } catch (e) {}
 }
 
-function launchDailyInArena() {
-  if (!APP.dailyCache) return;
-  closeDrawer();
-  document.getElementById("omniInput").value = APP.dailyCache.promptToTest || APP.dailyCache.situation;
-  clearDirectTarget();
-  submitOmni();
+function runDailyWith12() {
+  if (!STATE.dailyCache) return;
+  closeModal();
+  document.getElementById("omniInput").value = STATE.dailyCache.promptToTest || STATE.dailyCache.situation;
+  launchCouncil12();
 }
 
-// 12-PROVIDER SWARM LIVE HEALTH CHECK
-async function openSwarmHealthDrawer() {
-  openDrawer("⚡ Пульс 12 ИИ-Провайдеров", '<div class="d-card" style="text-align:center;color:#94a3b8;">⏳ Опрашиваю все 12 провайдеров параллельно...</div>');
+async function pingBackendOnLoad() {
   try {
-    const r = await fetch(GAS_URL + "?action=test_swarm_live");
+    const r = await fetch(GAS_URL + "?action=ping");
     const j = await r.json();
-    if (j.status === "success" && j.swarm) {
-      const sw = j.swarm;
-      let okCnt = 0;
-      const rows = ROSTER_12.map(function(m) {
-        const st = sw[m.provider] || {};
-        if (st.ok) okCnt++;
-        const badge = st.ok
-          ? '<span class="spk-vote APPROVE">ONLINE · 200</span>'
-          : (st.configured ? ('<span class="spk-vote VETO">HTTP ' + esc(st.http || "ERR") + '</span>') : '<span class="spk-vote CAUTION">NO KEY</span>');
-        return '<div class="mind-list-item" style="--mc:' + esc(m.color) + ';">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-            '<strong style="color:' + esc(m.color) + ';">' + m.num + '. ' + esc(getOrgName(m)) + ' (' + esc(m.provider) + ')</strong>' + badge +
-          '</div>' +
-          '<div style="font-size:11.5px;color:#94a3b8;font-family:monospace;margin-top:3px;">' + esc(st.model || "резерв из пула") + (st.batchTime ? (' · ' + esc(st.batchTime)) : '') + '</div>' +
-        '</div>';
-      }).join("");
-      document.getElementById("drawerBody").innerHTML =
-        '<div class="d-card"><div class="d-card-title">Итог живого пинга</div><div style="font-size:15px;font-weight:800;">Активных прямых провайдеров: <span style="color:#34d399;">' + okCnt + ' / 12</span></div><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Если какой-то провайдер на паузе или 429, его организм мгновенно подхватывает живой резерв из пула — на сцене всегда говорят все 12.</div></div>' +
-        '<div class="d-card">' + rows + '</div>';
+    if (j && j.status === "ok") {
+      const provs = j.providers || {};
+      const activeCnt = Object.keys(provs).filter(function(k) { return k !== "githubDeploy" && provs[k]; }).length;
+      document.getElementById("swarmDot").className = "status-dot ok";
+      document.getElementById("swarmStatusTxt").textContent = activeCnt + "/12 онлайн";
     }
   } catch (e) {
-    document.getElementById("drawerBody").innerHTML = '<div class="d-card">Ошибка сети: ' + esc(e.message) + '</div>';
+    document.getElementById("swarmDot").className = "status-dot err";
+    document.getElementById("swarmStatusTxt").textContent = "Оффлайн";
   }
 }
 
-// ============================================================================
-// BOOT
-// ============================================================================
-document.getElementById("langSelect").value = APP.lang;
-document.documentElement.lang = APP.lang;
-renderOrgDock();
-initArena();
-// Gentle silent wake-up ping to keep GAS warm
-fetch(GAS_URL + "?action=ping").catch(function() {});
+async function openSwarmDiagModal() {
+  openModal("⚡ Живой пинг всех 12 провайдеров ИИ", '<div style="text-align:center;padding:24px;color:var(--muted);">⏳ Посылаю тестовый импульс во все 12 провайдеров одновременно...</div>');
+  try {
+    const r = await fetch(GAS_URL + "?action=test_swarm_live");
+    const j = await r.json();
+    const sw = (j && j.swarm) || {};
+    const keys = Object.keys(sw);
+    const okCnt = keys.filter(function(k) { return sw[k] && sw[k].ok; }).length;
+    const rows = ORGANISMS_META.map(function(m) {
+      const st = sw[m.provider] || {};
+      const badge = st.ok ? '<span class="ovote ovote-APPROVE">OK · HTTP 200</span>' : ('<span class="ovote ovote-VETO">' + esc(st.http ? ("HTTP " + st.http) : (st.status || "OFF")) + '</span>');
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;">' +
+        '<div><strong style="color:' + m.color + ';">' + m.num + '. ' + esc(getOrgName(m)) + '</strong> <span style="color:var(--muted);">(' + esc(m.provider) + ')</span><div style="font-size:11px;color:var(--soft);font-family:var(--mono);">' + esc(st.model || "—") + '</div></div>' +
+        badge + '</div>';
+    }).join("");
+    document.getElementById("modalBody").innerHTML =
+      '<div style="margin-bottom:10px;font-weight:800;color:#34d399;">Живых провайдеров прямо сейчас: ' + okCnt + ' / 12 (резервный перехват закрывает все 12 слотов)</div>' + rows;
+  } catch (e) {
+    document.getElementById("modalBody").innerHTML = '<p style="color:var(--red);">Ошибка пинга: ' + esc(e.message) + '</p>';
+  }
+}
+
+function openModal(title, html) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = html;
+  document.getElementById("modalBg").classList.remove("hidden");
+}
+function closeModal() { document.getElementById("modalBg").classList.add("hidden"); }
+
+function setLanguage(lang) {
+  if (!UI_TEXT[lang]) return;
+  STATE.lang = lang;
+  localStorage.setItem("v12_lang", lang);
+  document.getElementById("langSelect").value = lang;
+  const tx = UI_TEXT[lang];
+  document.getElementById("heroTitle").textContent = tx.heroTitle;
+  document.getElementById("heroSub").textContent = tx.heroSub;
+  document.getElementById("btnLaunch").textContent = tx.launch;
+  document.getElementById("btnDailyTop").textContent = tx.daily;
+  document.getElementById("btnSafeTop").textContent = tx.safe;
+  document.getElementById("btnVoiceToggle").textContent = STATE.voiceEnabled ? tx.voiceOn : tx.voiceOff;
+  document.getElementById("omniInput").placeholder = tx.ph;
+  buildFloatingLabels();
+  renderMindsStrip();
+}
+
+// =========================================================================
+// BOOTSTRAP
+// =========================================================================
+(function boot() {
+  initVoiceRoster();
+  setLanguage(STATE.lang);
+  init3DArena();
+  renderMindsStrip();
+  pingBackendOnLoad();
+  wakeChrome();
+})();
 </script>
 </body>
 </html>
